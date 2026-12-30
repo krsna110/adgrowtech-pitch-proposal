@@ -19,17 +19,17 @@ export function mountSignalField(canvas, options = {}) {
     const elapsed = Math.max(0, seconds - startTime);
     const settle = Math.min(1, elapsed / 0.45);
     const mobile = width < config.mobileBreakpoint;
-    const startX = (mobile ? width * 0.06 : width * 0.42) + (mobile ? 0 : currentPx * 8);
-    const spanX = mobile ? width * 0.88 : width * 0.54;
-    const baseY = (mobile ? height * 0.78 : height * 0.72) + (mobile ? 0 : currentPy * 6);
-    const riseY = mobile ? height * 0.24 : height * 0.48;
+    const startX = (mobile ? width * 0.05 : width * 0.42) + (mobile ? 0 : currentPx * 8);
+    const spanX = mobile ? width * 0.90 : width * 0.54;
+    const baseY = (mobile ? height * 0.84 : height * 0.72) + (mobile ? 0 : currentPy * 6);
+    const riseY = mobile ? height * 0.16 : height * 0.48;
     const time = seconds * 0.26;
 
     // Three coherent rising paths (Marketing, Digital Products, AI Automation) with fine 2-3px print particles
     const paths = [
-      { offset: -0.09, freq: 3.1, amp: 0.075, color: 'rgba(168,176,156,', maxAlpha: 0.55, size: 2 },
-      { offset: 0.0, freq: 3.6, amp: 0.095, color: 'rgba(255,122,56,', maxAlpha: 0.92, size: 3 },
-      { offset: 0.09, freq: 2.7, amp: 0.065, color: 'rgba(245,243,237,', maxAlpha: 0.36, size: 2 },
+      { offset: -0.06, freq: 3.1, amp: 0.055, color: 'rgba(168,176,156,', maxAlpha: 0.62, size: 2 },
+      { offset: 0.0, freq: 3.6, amp: 0.075, color: 'rgba(255,122,56,', maxAlpha: 0.95, size: 3 },
+      { offset: 0.06, freq: 2.7, amp: 0.045, color: 'rgba(245,243,237,', maxAlpha: 0.42, size: 2 },
     ];
 
     const cols = mobile ? 72 : 130;
