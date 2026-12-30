@@ -3,27 +3,25 @@
   /* Core palette */
   --ink: #151714;
   --dark: #111310;
-  --dark-surface: #1B1E19;
-  --paper: #F4F1E8;
-  --white: #FFFDFA;
-  --accent: #FF7A38;
-  --accent-hover: #FF9562;
-  --accent-text: #A33E11;
-  --text-on-dark: #F5F3ED;
-  --secondary-dark: #C1C4B9;
-  --text-secondary: #51554E;
-  --sage: #A8B09C;
-  --line-light: #D3D0C7;
-  --line-dark: #3B4037;
-  --error-light: #9E2A1C;
-  --error-dark: #FF8C7A;
-  --success-light: #1F5B3A;
+  --dark-surface: #1b1e19;
+  --paper: #f4f1e8;
+  --white: #fffdfa;
+  --accent: #ff7a38;
+  --accent-hover: #ff9562;
+  --accent-text: #a33e11;
+  --text-on-dark: #f5f3ed;
+  --secondary-dark: #c1c4b9;
+  --text-secondary: #51554e;
+  --sage: #a8b09c;
+  --line-light: #d3d0c7;
+  --line-dark: #3b4037;
+  --error-light: #9e2a1c;
+  --error-dark: #ff8c7a;
+  --success-light: #1f5b3a;
 
   /* Typography */
-  --font-display: "AG Manrope", system-ui, -apple-system, Arial, sans-serif;
-  --font-body: "AG Inter", system-ui, -apple-system, Arial, sans-serif;
-  --font-serif: "AG Serif", Georgia, "Times New Roman", serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: 'AG Manrope', system-ui, -apple-system, Arial, sans-serif;
+  --font-body: 'AG Inter', system-ui, -apple-system, Arial, sans-serif;
 
   /* Layout & spacing */
   --content-max: 1280px;

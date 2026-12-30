@@ -1,260 +1,136 @@
 ---
 import type { ServicePillar } from '../data/services';
 import { withBase } from '../lib/url';
-
 interface Props {
   service: ServicePillar;
-  index?: number;
-  stacked?: boolean;
+  expanded?: boolean;
 }
-
-const { service, index = 0, stacked = false } = Astro.props;
+const { service: s, expanded } = Astro.props;
 ---
 
-<article
-  class={`service-row ${stacked ? 'service-row--stacked' : ''}`}
-  style={stacked ? `--stack-index: ${index};` : undefined}
-  data-reveal
->
-  <div class="service-row__num">
-    <span>{service.number}</span>
-  </div>
-
-  <div class="service-row__content">
-    <p class="eyebrow eyebrow--paper">{service.shortTitle}</p>
-    <h3 class="section-h3 service-row__title">
-      {service.slug === 'growth-marketing' && (<>Grow <em class="serif-emphasis">demand.</em></>)}
-      {service.slug === 'digital-products' && (<>Build digital <em class="serif-emphasis">experiences.</em></>)}
-      {service.slug === 'ai-automation' && (<>Automate the <em class="serif-emphasis">repeated.</em></>)}
-    </h3>
-    <p class="service-row__desc">{service.homeSummary}</p>
-    <a class="text-link text-link--paper" href={withBase(`/services/${service.slug}`)}>
-      {service.ctaLabel} <span class="link-arrow" aria-hidden="true">→</span>
-    </a>
-  </div>
-
-  <figure class="service-row__media">
-    <div class="service-row__frame">
-      {service.visualType === 'growth-svg' && (
-        <svg
-          class="service-svg service-svg--growth"
-          viewBox="0 0 600 400"
-          fill="none"
-          aria-hidden="true"
-          data-svg-draw
-        >
-          <rect width="600" height="400" fill="#FFFDFA" />
-          <line x1="60" y1="320" x2="540" y2="320" stroke="#D3D0C7" stroke-width="1.5" />
-          <line x1="60" y1="240" x2="540" y2="240" stroke="#EAE7DF" stroke-width="1" />
-          <line x1="60" y1="160" x2="540" y2="160" stroke="#EAE7DF" stroke-width="1" />
-          <path
-            class="draw-path draw-path--secondary"
-            d="M60 300 C160 295, 220 260, 310 230 C400 200, 470 185, 540 165"
-            stroke="#A8B09C"
-            stroke-width="2"
-            stroke-dasharray="6 6"
-          />
-          <path
-            class="draw-path draw-path--primary"
-            d="M60 310 C150 300, 210 250, 290 195 C370 140, 450 115, 540 82"
-            stroke="#151714"
-            stroke-width="3"
-          />
-          <circle class="draw-node" cx="290" cy="195" r="6" fill="#FF7A38" />
-          <circle class="draw-node" cx="540" cy="82" r="7" fill="#151714" />
-        </svg>
-      )}
-
-      {service.visualType === 'photo' && (
-        <img
-          src={withBase(service.visualSrc)}
-          alt={service.visualAlt}
-          loading="lazy"
-          width="1000"
-          height="666"
-          data-settle
-        />
-      )}
-
-      {service.visualType === 'systems-svg' && (
-        <svg
-          class="service-svg service-svg--systems"
-          viewBox="0 0 600 400"
-          fill="none"
-          aria-hidden="true"
-          data-svg-draw
-        >
-          <rect width="600" height="400" fill="#111310" />
-          <rect class="sys-node sys-node--1" x="56" y="152" width="136" height="96" rx="4" stroke="#C1C4B9" stroke-width="1.5" />
-          <text x="124" y="205" text-anchor="middle" fill="#F5F3ED" font-size="13" font-family="AG Inter, sans-serif">INPUT</text>
-
-          <path class="draw-path draw-path--accent" d="M192 200 L232 200" stroke="#FF7A38" stroke-width="2" />
-
-          <rect class="sys-node sys-node--2" x="232" y="152" width="136" height="96" rx="4" stroke="#FF7A38" stroke-width="2" />
-          <text x="300" y="205" text-anchor="middle" fill="#FF7A38" font-size="13" font-family="AG Inter, sans-serif">REVIEW</text>
-
-          <path class="draw-path draw-path--accent" d="M368 200 L408 200" stroke="#FF7A38" stroke-width="2" />
-
-          <rect class="sys-node sys-node--3" x="408" y="152" width="136" height="96" rx="4" stroke="#C1C4B9" stroke-width="1.5" />
-          <text x="476" y="205" text-anchor="middle" fill="#F5F3ED" font-size="13" font-family="AG Inter, sans-serif">OUTPUT</text>
-        </svg>
-      )}
+<div data-motion="service" class="service">
+  <a href={withBase('/services/' + s.slug)} class="text-link">
+    <span>{s.number}</span> {s.shortTitle} ↗
+  </a>
+  <details open={expanded}>
+    <summary>{s.title}</summary>
+    <div class="answer">
+      <p>{s.homeSummary}</p>
+      <ul>
+        {s.deliverables.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
     </div>
-    <figcaption>{service.visualCaption}</figcaption>
-  </figure>
-</article>
-
+  </details>
+</div>
 <style>
-  .service-row {
-    display: grid;
-    grid-template-columns: 80px 1.2fr 1fr;
-    gap: 32px;
-    padding-block: 44px;
-    border-top: 1px solid var(--line-light);
-    align-items: start;
-    background: var(--paper);
+  .service {
+    position: relative;
   }
-
-  .service-row:last-child {
-    border-bottom: 1px solid var(--line-light);
+  .service:before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    height: 3px;
+    width: 30%;
+    background: var(--accent-text);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.52s var(--ease-out);
   }
-
-  @media (min-width: 961px) {
-    .service-row--stacked {
-      position: sticky;
-      top: calc(92px + var(--stack-index, 0) * 18px);
-      z-index: calc(2 + var(--stack-index, 0));
-      padding-block: 48px 56px;
-      margin-bottom: 24px;
-    }
+  .service:has(details[open]):before {
+    transform: scaleX(1);
   }
-
-  .service-row__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 28px;
-    letter-spacing: -0.04em;
+  summary {
+    transition: color 0.25s;
+  }
+  summary:hover {
     color: var(--accent-text);
   }
-
-  .service-row__title {
-    margin: 10px 0 14px;
+  .service {
+    border-top: 1px solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+    padding: 24px 0;
   }
-
-  .service-row__desc {
-    margin: 0 0 20px;
-    font-size: 16px;
-    line-height: 1.62;
-    color: var(--text-secondary);
-    max-width: 54ch;
+  .service:last-child {
+    border-bottom: 1px solid var(--ink);
   }
-
-  .service-row__media {
-    margin: 0;
+  .text-link {
+    justify-self: start;
+    border: 0;
+    gap: 14px;
   }
-
-  .service-row__frame {
-    overflow: hidden;
-    border-radius: 4px;
-    border: 1px solid var(--line-light);
-    background: var(--white);
-    aspect-ratio: 3 / 2;
-  }
-
-  .service-row__frame img,
-  .service-svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  /* 1.04-to-1 settle on digital products photo */
-  .js-motion [data-settle="pending"] {
-    transform: scale(1.04);
-  }
-
-  .js-motion [data-settle="visible"] {
-    transform: scale(1);
-    transition: transform 750ms var(--ease-out);
-  }
-
-  .service-row:hover .service-row__frame img {
-    transform: scale(1.02);
-  }
-
-  /* SVG path draw & node reveal */
-  .draw-path--primary {
-    stroke-dasharray: 640;
-    stroke-dashoffset: 0;
-  }
-
-  .js-motion [data-svg-draw="pending"] .draw-path--primary {
-    stroke-dashoffset: 640;
-  }
-
-  .js-motion [data-svg-draw="visible"] .draw-path--primary {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 900ms var(--ease-out);
-  }
-
-  .draw-path--accent {
-    stroke-dasharray: 44;
-    stroke-dashoffset: 0;
-  }
-
-  .js-motion [data-svg-draw="pending"] .draw-path--accent {
-    stroke-dashoffset: 44;
-  }
-
-  .js-motion [data-svg-draw="visible"] .draw-path--accent {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset 550ms var(--ease-out) 150ms;
-  }
-
-  .js-motion [data-svg-draw="pending"] .sys-node,
-  .js-motion [data-svg-draw="pending"] .draw-node {
-    opacity: 0;
-  }
-
-  .js-motion [data-svg-draw="visible"] .sys-node,
-  .js-motion [data-svg-draw="visible"] .draw-node {
-    opacity: 1;
-    transition: opacity 420ms var(--ease-out) 220ms;
-  }
-
-  .service-row__media figcaption {
-    margin-top: 10px;
+  .text-link span {
+    color: var(--accent-text);
     font-size: 12px;
-    color: var(--text-secondary);
   }
-
-  @media (max-width: 960px) {
-    .service-row {
-      grid-template-columns: 1fr;
-      gap: 20px;
-      padding-block: 32px;
-    }
+  details {
+    border: 0;
   }
-
-  @media (prefers-reduced-motion: reduce) {
-    .service-row--stacked {
-      position: static;
+  summary {
+    font: 700 clamp(25px, 3vw, 44px)/1.16 var(--font-display);
+    letter-spacing: -0.05em;
+    padding: 0;
+    min-height: 44px;
+  }
+  .answer {
+    padding: 24px 0 6px;
+  }
+  p {
+    font-size: 18px;
+    max-width: 50ch;
+  }
+  ul {
+    padding-left: 20px;
+    margin: 0;
+    columns: 2;
+    column-gap: 36px;
+  }
+  li {
+    break-inside: avoid;
+    padding: 3px 0;
+  }
+  li::marker {
+    color: var(--accent-text);
+  }
+  @media (max-width: 767px) {
+    .service {
+      position: relative;
     }
-
-    .service-row:hover .service-row__frame img,
-    .js-motion [data-settle="pending"] {
-      transform: none;
+    .service:before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 0;
+      height: 3px;
+      width: 30%;
+      background: var(--accent-text);
+      transform-origin: left;
+      transform: scaleX(0);
+      transition: transform 0.52s var(--ease-out);
     }
-
-    .js-motion [data-svg-draw="pending"] .draw-path--primary,
-    .js-motion [data-svg-draw="pending"] .draw-path--accent {
-      stroke-dashoffset: 0;
+    .service:has(details[open]):before {
+      transform: scaleX(1);
     }
-
-    .js-motion [data-svg-draw="pending"] .sys-node,
-    .js-motion [data-svg-draw="pending"] .draw-node {
-      opacity: 1;
+    summary {
+      transition: color 0.25s;
+    }
+    summary:hover {
+      color: var(--accent-text);
+    }
+    .service {
+      display: block;
+      padding: 12px 0 20px;
+    }
+    ul {
+      columns: 1;
+    }
+    p {
+      font-size: 16px;
     }
   }
 </style>

@@ -1,0 +1,2094 @@
+[
+ {
+  "path": "404.html",
+  "status": 200,
+  "height": 1380,
+  "width": 768,
+  "h1": 1,
+  "title": "Page Not Found \u2014 AdGrowTech Proposal",
+  "description": "The requested route could not be found in this private redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/404/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/404.html#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper not-found",
+    137,
+    614
+   ],
+   [
+    "site-footer",
+    751,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    13788
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    19116
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/404.DF6eiMya.css",
+    513
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    647
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    3603
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    1175
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    19660
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    480
+   ],
+   [
+    "first-contentful-paint",
+    480
+   ]
+  ]
+ },
+ {
+  "path": "",
+  "status": 200,
+  "height": 10562,
+  "width": 768,
+  "h1": 1,
+  "title": "AdGrowTech \u2014 Signal / Studio Private Redesign Proposal",
+  "description": "Private redesign concept for AdGrowTech: growth marketing, digital products and intelligent workflows from one team in Bhopal, India.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/homely-decor",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/janta-kumari",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/frozen-bottle",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/design-aspirants",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/palm-leylines",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/zerone-fit",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "hero analog-grain",
+    137,
+    700
+   ],
+   [
+    "proof-strip",
+    837,
+    75
+   ],
+   [
+    "section-paper work-preview",
+    912,
+    1105
+   ],
+   [
+    "section-paper services-preview",
+    2017,
+    2946
+   ],
+   [
+    "section-dark workflow analog-grain",
+    4963,
+    1118
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "section-paper process",
+    6082,
+    1064
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "section-paper studio-note",
+    7146,
+    911
+   ],
+   [
+    "section-paper faq",
+    8057,
+    601
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    8658,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    9933,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BENPLM_u.css",
+    1188
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BsNuU9D5.css",
+    3218
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.BuWbI0LM.css",
+    1228
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.Sfz76hrL.css",
+    857
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    1177
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/SignalField.astro_astro_type_script_index_0_lang.B4tFlYU9.js",
+    2204
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/WorkShowcase.astro_astro_type_script_index_0_lang.rcrtz_ju.js",
+    896
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/ProcessSteps.astro_astro_type_script_index_0_lang.BO-s-nPo.js",
+    763
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/FAQ.astro_astro_type_script_index_0_lang.E5IxNlc-.js",
+    512
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    982
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/graphics/signal-field.svg",
+    11826
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    21828
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/working-detail.webp",
+    22388
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    898
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/studio-desk.webp",
+    54400
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/quiet-concrete.webp",
+    53088
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    868
+   ],
+   [
+    "first-contentful-paint",
+    868
+   ]
+  ]
+ },
+ {
+  "path": "about/",
+  "status": 200,
+  "height": 4517,
+  "width": 768,
+  "h1": 1,
+  "title": "About \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "AdGrowTech studio positioning: digital marketing, product development and AI automation from Bhopal, India.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/about/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper about-hero",
+    137,
+    797
+   ],
+   [
+    "section-paper about-truth",
+    933,
+    615
+   ],
+   [
+    "section-paper process",
+    1548,
+    1064
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    2613,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    3889,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.BuWbI0LM.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.m9C0vtVX.css",
+    744
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/studio-desk.webp",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/ProcessSteps.astro_astro_type_script_index_0_lang.BO-s-nPo.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    612
+   ],
+   [
+    "first-contentful-paint",
+    612
+   ]
+  ]
+ },
+ {
+  "path": "contact/",
+  "status": 200,
+  "height": 2314,
+  "width": 768,
+  "h1": 1,
+  "title": "Contact \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "Private preview enquiry form for the AdGrowTech redesign proposal. Validates locally without transmitting data.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/contact/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper contact-page-hero",
+    137,
+    273
+   ],
+   [
+    "contact-band",
+    410,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    1685,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/contact.RJDHfSo9.css",
+    555
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    576
+   ],
+   [
+    "first-contentful-paint",
+    576
+   ]
+  ]
+ },
+ {
+  "path": "services/",
+  "status": 200,
+  "height": 6128,
+  "width": 768,
+  "h1": 1,
+  "title": "Services \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "Three integrated capability pillars: growth marketing, digital products and AI automation.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/services/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper page-hero",
+    137,
+    285
+   ],
+   [
+    "section-paper services-listing",
+    422,
+    2737
+   ],
+   [
+    "section-paper process",
+    3159,
+    1064
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    4223,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    5499,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BENPLM_u.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.BuWbI0LM.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.B84FTiz3.css",
+    480
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/ProcessSteps.astro_astro_type_script_index_0_lang.BO-s-nPo.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/working-detail.webp",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    732
+   ],
+   [
+    "first-contentful-paint",
+    732
+   ]
+  ]
+ },
+ {
+  "path": "work/",
+  "status": 200,
+  "height": 3989,
+  "width": 768,
+  "h1": 1,
+  "title": "Work \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "Six public-source engagement summaries listed by AdGrowTech across growth marketing, brand content and web development.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/homely-decor",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/janta-kumari",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/frozen-bottle",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/design-aspirants",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/palm-leylines",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/zerone-fit",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper page-hero",
+    137,
+    355
+   ],
+   [
+    "section-paper work-listing",
+    492,
+    1592
+   ],
+   [
+    "contact-band",
+    2084,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    3360,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.DDcnl0Fy.css",
+    814
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BNxeCEDW.css",
+    881
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/WorkIndex.astro_astro_type_script_index_0_lang.BDnPoNvp.js",
+    789
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    608
+   ],
+   [
+    "first-contentful-paint",
+    608
+   ]
+  ]
+ },
+ {
+  "path": "work/design-aspirants/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Design Aspirants \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Design Aspirants (Education): Search visibility, social media and web presence. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/design-aspirants/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/design-aspirants/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    898
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    628
+   ],
+   [
+    "first-contentful-paint",
+    628
+   ]
+  ]
+ },
+ {
+  "path": "work/frozen-bottle/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Frozen Bottle \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Frozen Bottle (Food & Beverage): Analytics and search visibility. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/frozen-bottle/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/frozen-bottle/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    352
+   ],
+   [
+    "first-contentful-paint",
+    352
+   ]
+  ]
+ },
+ {
+  "path": "work/homely-decor/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Homely Decor \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Homely Decor (Interior & Home): Website development and e-commerce UX. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/homely-decor/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/homely-decor/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    380
+   ],
+   [
+    "first-contentful-paint",
+    380
+   ]
+  ]
+ },
+ {
+  "path": "work/janta-kumari/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Janta Kumari \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Janta Kumari (Fashion & Lifestyle): Social media, content and brand identity. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/janta-kumari/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/janta-kumari/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    300
+   ],
+   [
+    "first-contentful-paint",
+    300
+   ]
+  ]
+ },
+ {
+  "path": "work/palm-leylines/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Palm Leylines \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Palm Leylines (Real Estate / Lifestyle): Social media and content strategy. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/palm-leylines/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/palm-leylines/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    472
+   ],
+   [
+    "first-contentful-paint",
+    472
+   ]
+  ]
+ },
+ {
+  "path": "work/zerone-fit/",
+  "status": 200,
+  "height": 3240,
+  "width": 768,
+  "h1": 1,
+  "title": "Zerone Fit \u2014 Engagement Scope | AdGrowTech Proposal",
+  "description": "Zerone Fit (Fitness & Wearable Tech): Brand content and social. Public-source engagement overview in the private AdGrowTech redesign proposal.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/work/zerone-fit/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/zerone-fit/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper case-hero",
+    137,
+    370
+   ],
+   [
+    "section-paper case-body",
+    506,
+    829
+   ],
+   [
+    "contact-band",
+    1336,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    2611,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.Cp9bx7tI.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    360
+   ],
+   [
+    "first-contentful-paint",
+    360
+   ]
+  ]
+ },
+ {
+  "path": "services/ai-automation/",
+  "status": 200,
+  "height": 4455,
+  "width": 768,
+  "h1": 1,
+  "title": "AI automation \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "Practical workflow automation connects your enquiry channels, CRM and internal tools\u2014removing repetitive copy-paste work while keeping people in control of customer commitments.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation/#contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper service-hero",
+    137,
+    982
+   ],
+   [
+    "section-paper service-detail",
+    1119,
+    1014
+   ],
+   [
+    "section-paper faq",
+    2133,
+    417
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    2550,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    3826,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.Sfz76hrL.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BNxeCEDW.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.CEap0Iq3.css",
+    937
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/graphics/systems-pattern.svg",
+    724
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/FAQ.astro_astro_type_script_index_0_lang.E5IxNlc-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    512
+   ],
+   [
+    "first-contentful-paint",
+    512
+   ]
+  ]
+ },
+ {
+  "path": "services/digital-products/",
+  "status": 200,
+  "height": 5134,
+  "width": 768,
+  "h1": 1,
+  "title": "Digital products \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "From focused marketing websites and online storefronts to custom web applications and integrations, we design and engineer products people can actually use.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products/#contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/homely-decor",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper service-hero",
+    137,
+    982
+   ],
+   [
+    "section-paper service-detail",
+    1119,
+    1014
+   ],
+   [
+    "section-paper related-work",
+    2133,
+    679
+   ],
+   [
+    "section-paper faq",
+    2812,
+    417
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    3229,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    4505,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.Sfz76hrL.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BNxeCEDW.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.CEap0Iq3.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/photos/working-detail.webp",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/FAQ.astro_astro_type_script_index_0_lang.E5IxNlc-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    324
+   ],
+   [
+    "first-contentful-paint",
+    324
+   ]
+  ]
+ },
+ {
+  "path": "services/growth-marketing/",
+  "status": 200,
+  "height": 6128,
+  "width": 768,
+  "h1": 1,
+  "title": "Growth marketing \u2014 AdGrowTech Private Redesign Proposal",
+  "description": "We connect search visibility, paid acquisition, social content and conversion tracking so marketing effort compounds instead of fragmenting across disconnected vendors.",
+  "robots": "noindex, nofollow",
+  "canonical": "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing/",
+  "links": [
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing/#main-content",
+   "https://www.adgrowtech.com/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing/#contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/janta-kumari",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/frozen-bottle",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/design-aspirants",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/palm-leylines",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work/zerone-fit",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/work",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/about",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/contact",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/growth-marketing",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/digital-products",
+   "https://krsna110.github.io/adgrowtech-pitch-proposal/services/ai-automation",
+   "https://www.adgrowtech.com/privacy-policy/",
+   "https://www.adgrowtech.com/terms/"
+  ],
+  "bad": 0,
+  "pending": 0,
+  "sections": [
+   [
+    "section-paper service-hero",
+    137,
+    982
+   ],
+   [
+    "section-paper service-detail",
+    1119,
+    1099
+   ],
+   [
+    "section-paper related-work",
+    2218,
+    1589
+   ],
+   [
+    "section-paper faq",
+    3806,
+    417
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "contact-band",
+    4223,
+    1276
+   ],
+   [
+    "",
+    0,
+    0
+   ],
+   [
+    "site-footer",
+    5499,
+    629
+   ]
+  ],
+  "resources": [
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/manrope-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-400.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.Dnj24D2r.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.Sfz76hrL.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/index.BNxeCEDW.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/about.zbpOJPAS.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/_slug_.CEap0Iq3.css",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/Header.astro_astro_type_script_index_0_lang.C4q760Ap.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/graphics/growth-pattern.svg",
+    681
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/FAQ.astro_astro_type_script_index_0_lang.E5IxNlc-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/EnquiryForm.astro_astro_type_script_index_0_lang.DkFl0n1-.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/BaseLayout.astro_astro_type_script_index_0_lang.D4tfRlLp.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/_astro/validation.B62IddA3.js",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/inter-700.woff2",
+    0
+   ],
+   [
+    "https://krsna110.github.io/adgrowtech-pitch-proposal/assets/fonts/instrument-serif-400-italic.woff2",
+    0
+   ]
+  ],
+  "paint": [
+   [
+    "first-paint",
+    292
+   ],
+   [
+    "first-contentful-paint",
+    292
+   ]
+  ]
+ }
+]

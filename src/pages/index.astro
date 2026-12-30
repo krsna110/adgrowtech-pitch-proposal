@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { withBase } from '../lib/url';
 import Hero from '../components/Hero.astro';
 import WorkShowcase from '../components/WorkShowcase.astro';
 import ServiceRow from '../components/ServiceRow.astro';
@@ -8,266 +7,76 @@ import WorkflowDemo from '../components/WorkflowDemo.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import FAQ from '../components/FAQ.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import { HOME_FAQS, PROOF_STRIP } from '../data/home';
 import { SERVICES } from '../data/services';
+import { HOME_FAQS } from '../data/home';
+import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
-  title="AdGrowTech — Signal / Studio Private Redesign Proposal"
-  description="Private redesign concept for AdGrowTech: growth marketing, digital products and intelligent workflows from one team in Bhopal, India."
-  headerVariant="dark"
+  title="AdGrowTech — Digital growth studio in Bhopal | Redesign concept"
+  description="Explore AdGrowTech’s marketing, digital products and AI automation services in this private redesign concept."
 >
   <Hero />
-
-  <div class="proof-strip">
-    <div class="wrap proof-strip__inner">
-      <span class="proof-strip__label">{PROOF_STRIP.label}</span>
-      <p class="proof-strip__items">
-        {PROOF_STRIP.disciplines.map((item, idx) => (
-          <>
-            <span>{item}</span>
-            {idx < PROOF_STRIP.disciplines.length - 1 && (
-              <span class="proof-strip__sep" aria-hidden="true">/</span>
-            )}
-          </>
-        ))}
-      </p>
-    </div>
-  </div>
-
-  <section class="section-paper work-preview" aria-labelledby="work-preview-title">
+  <WorkShowcase />
+  <section class="chapter">
     <div class="wrap">
-      <div class="chapter-head" data-reveal>
-        <div>
-          <p class="eyebrow eyebrow--paper">02 / Selected engagements</p>
-          <h2 id="work-preview-title" class="chapter-h2 chapter-head__title">
-            Good work starts with the right problem.
-          </h2>
-          <p class="body-lead chapter-head__lead">
-            Explore the engagement areas that AdGrowTech lists across marketing and digital
-            development. Detailed deliverables and results require owner confirmation before public
-            case studies.
-          </p>
-        </div>
-        <a class="text-link text-link--paper" href={withBase('/work')}>
-          View all six engagements <span class="link-arrow" aria-hidden="true">→</span>
+      <p class="kicker">Services</p>
+      <div class="row heading">
+        <h2>Where do you need help?</h2>
+        <a class="text-link" href={withBase('/services')}>
+          All services <span aria-hidden="true">→</span>
         </a>
       </div>
-
-      <WorkShowcase />
+      {SERVICES.map((service, i) => (
+        <ServiceRow service={service} expanded={i === 0} />
+      ))}
     </div>
   </section>
-
-  <section class="section-paper services-preview" aria-labelledby="services-preview-title">
-    <div class="wrap">
-      <div class="chapter-head" data-reveal>
-        <div>
-          <p class="eyebrow eyebrow--paper">03 / Capabilities</p>
-          <h2 id="services-preview-title" class="chapter-h2 chapter-head__title">
-            Three ways to move forward.
-          </h2>
-        </div>
-        <a class="text-link text-link--paper" href={withBase('/services')}>
-          Explore all services <span class="link-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-
-      <div class="services-stack">
-        {SERVICES.map((service, idx) => (
-          <ServiceRow service={service} index={idx} stacked={true} />
-        ))}
-      </div>
-    </div>
-  </section>
-
   <WorkflowDemo />
-
   <ProcessSteps />
-
-  <section class="section-paper studio-note" aria-labelledby="studio-note-title">
-    <div class="wrap">
-      <div class="chapter-head" data-reveal>
-        <div>
-          <p class="eyebrow eyebrow--paper">06 / Studio &amp; evidence standard</p>
-          <h2 id="studio-note-title" class="chapter-h2 chapter-head__title">
-            Clarity is our creative advantage.
-          </h2>
-          <p class="body-lead chapter-head__lead">
-            AdGrowTech brings digital marketing, web/app engineering and AI automation together from
-            Bhopal, India. This private pitch intentionally omits unverified testimonials, fake
-            metrics and placeholder logos until owner-approved proof is supplied.
-          </p>
-        </div>
-        <a class="text-link text-link--paper" href={withBase('/about')}>
-          About the studio <span class="link-arrow" aria-hidden="true">→</span>
-        </a>
+  <section class="studio" data-motion="studio">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">About AdGrowTech / Bhopal</p>
+        <h2>
+          After the click<span>.</span>
+        </h2>
       </div>
-
-      <div class="editorial-photos">
-        <figure class="editorial-photo editorial-photo--wide" data-mask-reveal>
-          <img
-            src={withBase('/assets/photos/studio-desk.webp')}
-            alt="A laptop, blank notebook and pen on a wooden table"
-            loading="lazy"
-            width="1000"
-            height="666"
-          />
-          <figcaption>
-            <span class="photo-cat">Illustrative editorial photo · Not client work</span>
-            Thoughtful planning, careful execution.
-          </figcaption>
-        </figure>
-        <figure class="editorial-photo editorial-photo--offset" data-mask-reveal>
-          <img
-            src={withBase('/assets/photos/quiet-concrete.webp')}
-            alt="Long shadows across a concrete wall"
-            loading="lazy"
-            width="1000"
-            height="666"
-          />
-          <figcaption>
-            <span class="photo-cat">Illustrative architectural photo · CC0</span>
-            Structure, restraint and a tactile visual language.
-          </figcaption>
-        </figure>
+      <div>
+        <p>
+          A campaign brings someone to a product page. Can they find the right size? If they ask
+          about delivery, who sees the question?
+        </p>
+        <p>
+          That’s where AdGrowTech’s three disciplines meet. Marketing brings the customer in,
+          product design shapes the experience, and automation helps the right person follow up.
+        </p>
+        <a class="text-link" href={withBase('/about')}>
+          About the studio <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
-
   <FAQ items={HOME_FAQS} />
-
   <EnquiryForm />
 </BaseLayout>
-
 <style>
-  .proof-strip {
-    background: var(--paper);
-    color: var(--ink);
-    border-bottom: 1px solid var(--line-light);
-    padding-block: 26px;
-  }
-
-  .proof-strip__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    flex-wrap: wrap;
-  }
-
-  .proof-strip__label {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-    font-weight: 700;
-    color: var(--text-secondary);
-  }
-
-  .proof-strip__items {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-    font-size: 14px;
-    font-weight: 700;
-  }
-
-  .proof-strip__sep {
-    color: var(--accent-text);
-  }
-
-  .chapter-head {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
+  .heading {
     margin-bottom: 40px;
   }
-
-  .chapter-head__title {
-    margin-top: 12px;
+  .studio {
+    background: var(--accent);
+    padding-block: clamp(52px, 6vw, 96px);
   }
-
-  .chapter-head__lead {
-    margin: 16px 0 0;
-    color: var(--text-secondary);
+  .studio h2 {
+    font-size: clamp(54px, 7.5vw, 116px);
+    letter-spacing: -0.075em;
   }
-
-  .work-preview {
-    border-bottom: 1px solid var(--line-light);
+  .studio .kicker {
+    color: var(--ink);
   }
-
-  .studio-note {
-    border-top: 1px solid var(--line-light);
-  }
-
-  .editorial-photos {
-    display: grid;
-    grid-template-columns: 1.35fr 0.65fr;
-    gap: 28px;
-    align-items: start;
-  }
-
-  .editorial-photo {
-    margin: 0;
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .editorial-photo--offset {
-    margin-top: 48px;
-  }
-
-  .editorial-photo img {
-    width: 100%;
-    height: 320px;
-    object-fit: cover;
-  }
-
-  .editorial-photo--offset img {
-    height: 240px;
-  }
-
-  .editorial-photo figcaption {
-    padding: 16px 18px;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-
-  .photo-cat {
-    display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text-secondary);
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  @media (max-width: 767px) {
-    .proof-strip__items {
-      gap: 8px 16px;
-    }
-
-    .proof-strip__sep {
-      display: none;
-    }
-
-    .editorial-photos {
-      grid-template-columns: 1fr;
-    }
-
-    .editorial-photo--offset {
-      margin-top: 0;
-    }
-
-    .editorial-photo img,
-    .editorial-photo--offset img {
-      height: 220px;
-    }
+  .studio p:not(.kicker) {
+    font-size: clamp(17px, 1.45vw, 22px);
+    margin: 0 0 18px;
   }
 </style>

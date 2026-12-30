@@ -1,143 +1,73 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
-import EnquiryForm from '../components/EnquiryForm.astro';
-import { SITE } from '../data/site';
+import Invitation from '../components/Invitation.astro';
 import { withBase } from '../lib/url';
 ---
 
 <BaseLayout
-  title="About — AdGrowTech Private Redesign Proposal"
-  description="AdGrowTech studio positioning: digital marketing, product development and AI automation from Bhopal, India."
+  title="About — AdGrowTech, Bhopal"
+  description="A Bhopal studio combining digital marketing, web and application development and AI automation."
 >
-  <section class="section-paper about-hero">
-    <div class="wrap about-hero__grid">
-      <div>
-        <p class="eyebrow eyebrow--paper">About / Studio positioning</p>
-        <h1 class="display-h1 about-hero__title">One team across growth, engineering and automation.</h1>
-        <p class="body-lead about-hero__lead">
-          AdGrowTech operates from {SITE.contact.location}, combining digital marketing, custom
-          web and application development, and practical AI workflow automation. Rather than
-          splitting acquisition from product execution, both sit under one roof.
-        </p>
-      </div>
-
-      <figure class="about-hero__media">
-        <img
-          src={withBase('/assets/photos/studio-desk.webp')}
-          alt="A laptop, blank notebook and pen on a wooden table"
-          width="1000"
-          height="666"
-        />
-        <figcaption>
-          Illustrative editorial photo (CC0, Startup Stock Photos) — not AdGrowTech's actual office
-          or team.
-        </figcaption>
+  <section class="chapter wrap">
+    <p class="kicker">About / Bhopal, India</p>
+    <h1>
+      AdGrowTech<span class="punct">.</span>
+    </h1>
+    <div class="split">
+      <figure>
+        <div>
+          <img
+            data-motion="photo"
+            width="1000"
+            height="666"
+            src={withBase('/assets/photos/studio-desk.webp')}
+            alt="A notebook and pen beside a laptop on a wooden desk"
+          />
+        </div>
+        <figcaption>Illustrative photograph · Eric Bailey / Startup Stock Photos</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section-paper about-truth">
-    <div class="wrap about-truth__grid">
-      <div class="truth-card">
-        <h2 class="section-h3">What this pitch intentionally omits</h2>
-        <p>
-          To keep this proposal honest and ready for owner review, unverified claims from the
-          current site—such as placeholder testimonials, unattributed experience counters and
-          empty social links—have been removed.
+      <div>
+        <h2>One customer journey, three disciplines.</h2>
+        <p class="intro">
+          AdGrowTech brings digital marketing, web and app development, and AI automation together
+          in Bhopal.
         </p>
-      </div>
-
-      <div class="truth-card">
-        <h2 class="section-h3">Owner approvals needed for production</h2>
-        <ul>
-          <li>Official vector logo and brand guidelines</li>
-          <li>Client-cleared project screenshots, metrics and testimonials</li>
-          <li>Authentic team/studio photography (if desired)</li>
-          <li>Verified enquiry inbox, CRM endpoint and legal review</li>
-        </ul>
+        <p class="intro">
+          Take a shop launching a new collection. A search campaign might lead to a page where
+          visitors can compare products. A stock question could go straight to the person who
+          handles inventory.
+        </p>
+        <p class="intro">
+          Each handoff raises a design question. What did the customer expect, and what should
+          happen next?
+        </p>
+        <a class="text-link" href={withBase('/services')}>
+          Explore services <span aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
   </section>
-
   <ProcessSteps />
-
-  <EnquiryForm />
+  <Invitation />
 </BaseLayout>
-
 <style>
-  .about-hero {
-    border-bottom: 1px solid var(--line-light);
+  .split {
+    margin-top: 52px;
   }
-
-  .about-hero__grid {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .about-hero__title {
-    margin: 14px 0 18px;
-    font-size: clamp(38px, 5vw, 70px);
-  }
-
-  .about-hero__lead {
+  figure {
     margin: 0;
-    color: var(--text-secondary);
   }
-
-  .about-hero__media {
-    margin: 0;
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 6px;
+  figure div {
     overflow: hidden;
   }
-
-  .about-hero__media img {
+  img {
+    height: auto;
     width: 100%;
-    height: 300px;
-    object-fit: cover;
   }
-
-  .about-hero__media figcaption {
-    padding: 14px 16px;
-    font-size: 12px;
+  figcaption {
+    font-size: 13px;
+    margin-top: 10px;
     color: var(--text-secondary);
-  }
-
-  .about-truth__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-  }
-
-  .truth-card {
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 6px;
-    padding: 28px;
-  }
-
-  .truth-card p {
-    margin: 12px 0 0;
-    color: var(--text-secondary);
-    line-height: 1.62;
-  }
-
-  .truth-card ul {
-    margin: 12px 0 0;
-    padding-left: 20px;
-    display: grid;
-    gap: 8px;
-    color: var(--text-secondary);
-  }
-
-  @media (max-width: 900px) {
-    .about-hero__grid,
-    .about-truth__grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

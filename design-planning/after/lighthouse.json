@@ -1,0 +1,168 @@
+{
+  "settings": {
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "requestLatencyMs": 562.5,
+    "downloadThroughputKbps": 1474.5600000000002,
+    "uploadThroughputKbps": 675,
+    "cpuSlowdownMultiplier": 4
+  },
+  "rows": [
+    {
+      "path": "",
+      "i": 1,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 81,
+      "metrics": {
+        "largest-contentful-paint": 1890.9024,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 725.3984,
+        "total-byte-weight": 119026
+      }
+    },
+    {
+      "path": "",
+      "i": 2,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 99,
+      "metrics": {
+        "largest-contentful-paint": 1808.31945,
+        "cumulative-layout-shift": 0.0002824911181680836,
+        "total-blocking-time": 0,
+        "total-byte-weight": 119026
+      }
+    },
+    {
+      "path": "",
+      "i": 3,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 99,
+      "metrics": {
+        "largest-contentful-paint": 1805.2025737962638,
+        "cumulative-layout-shift": 0.0002824911181680836,
+        "total-blocking-time": 0,
+        "total-byte-weight": 119026
+      }
+    },
+    {
+      "path": "work/",
+      "i": 1,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1503.5687,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "total-byte-weight": 78252
+      }
+    },
+    {
+      "path": "work/",
+      "i": 2,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1507.9350999999997,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "total-byte-weight": 78252
+      }
+    },
+    {
+      "path": "work/",
+      "i": 3,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1504.0753,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "total-byte-weight": 78252
+      }
+    },
+    {
+      "path": "services/digital-products/",
+      "i": 1,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1355.2799,
+        "cumulative-layout-shift": 0.0002061925507024758,
+        "total-blocking-time": 0,
+        "total-byte-weight": 72399
+      }
+    },
+    {
+      "path": "services/digital-products/",
+      "i": 2,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1353.6222000000002,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "total-byte-weight": 72399
+      }
+    },
+    {
+      "path": "services/digital-products/",
+      "i": 3,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1353.4425,
+        "cumulative-layout-shift": 0.0002061925507024758,
+        "total-blocking-time": 0,
+        "total-byte-weight": 72399
+      }
+    },
+    {
+      "path": "contact/",
+      "i": 1,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 66,
+      "metrics": {
+        "largest-contentful-paint": 1561.0981,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 6597.676425,
+        "total-byte-weight": 76673
+      }
+    },
+    {
+      "path": "contact/",
+      "i": 2,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 100,
+      "metrics": {
+        "largest-contentful-paint": 1505.3458,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 0,
+        "total-byte-weight": 76673
+      }
+    },
+    {
+      "path": "contact/",
+      "i": 3,
+      "version": "12.8.2",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/151.0.0.0 Safari/537.36",
+      "score": 90,
+      "metrics": {
+        "largest-contentful-paint": 1564.214,
+        "cumulative-layout-shift": 0,
+        "total-blocking-time": 368.33950000000004,
+        "total-byte-weight": 76673
+      }
+    }
+  ]
+}

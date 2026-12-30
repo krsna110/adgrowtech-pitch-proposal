@@ -1,361 +1,189 @@
 ---
-import { WORKFLOW_DEMO } from '../data/home';
+import { WORKFLOW_DEMO as steps } from '../data/home';
 ---
 
-<section class="section-dark workflow analog-grain" aria-labelledby="workflow-title">
+<section id="workflow" class="chapter dark">
   <div class="wrap">
-    <div class="workflow__header">
-      <div>
-        <p class="eyebrow eyebrow--dark">{WORKFLOW_DEMO.eyebrow}</p>
-        <h2 id="workflow-title" class="chapter-h2 workflow__title">
-          Give repetitive work a <em class="serif-emphasis workflow__serif">better path.</em>
-        </h2>
-        <p class="body-lead workflow__intro">{WORKFLOW_DEMO.intro}</p>
-      </div>
-      <p class="workflow__badge mono-label">{WORKFLOW_DEMO.badge}</p>
+    <p class="kicker">Example workflow · Illustrative data only</p>
+    <div class="row">
+      <h2>
+        From an enquiry
+        <br />
+        to a reviewed reply.
+      </h2>
+      <p class="intro">
+        Follow one shop owner’s question through six stages. This example runs locally without a
+        live integration.
+      </p>
     </div>
-
-    <div class="workflow__diagram" data-workflow-root>
-      <div class="workflow__track" aria-hidden="true">
-        <span class="workflow__track-fill" id="wf-connector-fill"></span>
-      </div>
-
-      <div class="workflow__nodes" role="group" aria-label="Example workflow stages">
-        {WORKFLOW_DEMO.steps.map((step, idx) => (
-          <button
-            type="button"
-            class={`wf-node ${idx === 0 ? 'is-active' : ''}`}
-            data-wf-step={idx}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            <span class="wf-node__circle" aria-hidden="true">
-              <span class="wf-node__num mono-label">{step.step}</span>
-            </span>
-            <span class="wf-node__label">{step.label}</span>
-            <span class="wf-node__actor mono-label">{step.actor}</span>
-          </button>
+    <div class="flow" data-motion="workflow">
+      <ol>
+        {steps.map((s, i) => (
+          <li>
+            <button hidden data-wf-step={i} aria-pressed={i === 0}>
+              <span>0{i + 1}</span>
+              {s.label}
+            </button>
+            <div class="step">
+              <h3>
+                0{i + 1} / {s.label}
+              </h3>
+              <p class="kicker">{s.actor}</p>
+              <p class="message">{s.summary}</p>
+              <p class="intro">{s.rule}</p>
+            </div>
+          </li>
         ))}
+      </ol>
+      <div class="stage" hidden>
+        <div aria-live="polite" aria-atomic="true" id="current-step"></div>
+        <button class="text-link" id="wf-next-btn">
+          Next stage →
+        </button>
       </div>
-    </div>
-
-    <div class="workflow__detail" aria-live="polite" id="workflow-detail-panel">
-      <div class="wf-detail__left">
-        <div class="wf-detail__meta">
-          <span class="wf-detail__badge mono-label" id="wf-detail-actor">{WORKFLOW_DEMO.steps[0].actor}</span>
-          <span class="wf-detail__step mono-label" id="wf-detail-step">Stage {WORKFLOW_DEMO.steps[0].step} of 06</span>
-        </div>
-        <h3 class="section-h3 wf-detail__title" id="wf-detail-title">{WORKFLOW_DEMO.steps[0].label}</h3>
-        <p class="wf-detail__summary" id="wf-detail-summary">{WORKFLOW_DEMO.steps[0].summary}</p>
-      </div>
-
-      <div class="wf-detail__right">
-        <div class="wf-detail__item">
-          <span class="wf-detail__item-label mono-label">Illustrative input</span>
-          <p id="wf-detail-payload">{WORKFLOW_DEMO.steps[0].samplePayload}</p>
-        </div>
-        <div class="wf-detail__item">
-          <span class="wf-detail__item-label mono-label">Safety &amp; fallback rule</span>
-          <p id="wf-detail-fallback">{WORKFLOW_DEMO.steps[0].fallbackRule}</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="workflow__controls">
-      <button type="button" class="btn-secondary workflow__next" id="wf-next-btn">
-        Advance example stage →
-      </button>
-      <p class="workflow__disclaimer">{WORKFLOW_DEMO.disclaimer}</p>
     </div>
   </div>
 </section>
-
-<script define:vars={{ steps: WORKFLOW_DEMO.steps }}>
-  (function initWorkflowDemo() {
-    const buttons = Array.from(document.querySelectorAll('[data-wf-step]'));
-    const nextBtn = document.getElementById('wf-next-btn');
-    const detailPanel = document.getElementById('workflow-detail-panel');
-    const connectorFill = document.getElementById('wf-connector-fill');
-    const actorEl = document.getElementById('wf-detail-actor');
-    const stepEl = document.getElementById('wf-detail-step');
-    const titleEl = document.getElementById('wf-detail-title');
-    const summaryEl = document.getElementById('wf-detail-summary');
-    const payloadEl = document.getElementById('wf-detail-payload');
-    const fallbackEl = document.getElementById('wf-detail-fallback');
-    if (buttons.length === 0 || !titleEl) return;
-
-    let currentIndex = 0;
-
-    function applyStep(index) {
-      currentIndex = index % steps.length;
-      const s = steps[currentIndex];
-      buttons.forEach((btn, i) => {
-        const active = i === currentIndex;
-        btn.classList.toggle('is-active', active);
-        btn.classList.toggle('is-complete', i < currentIndex);
-        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      if (connectorFill) {
-        const pct = (currentIndex / (steps.length - 1)) * 100;
-        connectorFill.style.width = `${pct}%`;
-      }
-      if (actorEl) actorEl.textContent = s.actor;
-      if (stepEl) stepEl.textContent = `Stage ${s.step} of 0${steps.length}`;
-      titleEl.textContent = s.label;
-      if (summaryEl) summaryEl.textContent = s.summary;
-      if (payloadEl) payloadEl.textContent = s.samplePayload;
-      if (fallbackEl) fallbackEl.textContent = s.fallbackRule;
-    }
-
-    function selectStep(index) {
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduced || !detailPanel) {
-        applyStep(index);
-        return;
-      }
-      detailPanel.classList.add('is-transitioning');
-      window.setTimeout(() => {
-        applyStep(index);
-        detailPanel.classList.remove('is-transitioning');
-      }, 100);
-    }
-
-    buttons.forEach((btn, idx) => {
-      btn.addEventListener('click', () => selectStep(idx));
-    });
-
-    nextBtn?.addEventListener('click', () => selectStep(currentIndex + 1));
-  })();
+<script>
+  const root = document.querySelector<HTMLElement>('.flow')!;
+  const controls = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-wf-step]'));
+  const steps = Array.from(root.querySelectorAll<HTMLElement>('.step'));
+  const next = root.querySelector<HTMLButtonElement>('#wf-next-btn')!;
+  const display = root.querySelector<HTMLElement>('#current-step')!;
+  let index = 0;
+  function select(i: number) {
+    index = i;
+    root.style.setProperty('--progress', String((i + 1) / steps.length));
+    controls.forEach((control, j) => control.setAttribute('aria-pressed', String(i === j)));
+    display.replaceChildren(...Array.from(steps[i].children, (child) => child.cloneNode(true)));
+    next.textContent = i === steps.length - 1 ? 'Restart example ↺' : 'Next stage →';
+  }
+  controls.forEach((button, i) => {
+    button.onclick = () => select(i);
+    button.hidden = false;
+    steps[i].hidden = true;
+  });
+  next.onclick = () => select((index + 1) % steps.length);
+  select(0);
+  root.querySelector<HTMLElement>('.stage')!.hidden = false;
+  root.classList.add('ready');
 </script>
-
 <style>
-  .workflow {
-    background: var(--dark);
-    border-top: 1px solid var(--line-dark);
+  @media (prefers-reduced-motion: no-preference) {
+    #current-step > * {
+      animation: stage-change 430ms var(--ease-out) backwards;
+    }
+  }
+  @keyframes stage-change {
+    from {
+      opacity: 0.45;
+      transform: translateY(15px);
+    }
   }
 
-  .workflow__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
+  .row .intro {
+    max-width: 38ch;
   }
-
-  .workflow__title {
-    margin: 14px 0 16px;
+  .flow {
+    margin-top: 48px;
   }
-
-  .workflow__serif {
-    color: var(--accent);
-  }
-
-  .workflow__intro {
-    color: var(--secondary-dark);
-    margin: 0;
-  }
-
-  .workflow__badge {
-    margin: 0;
-    color: var(--secondary-dark);
-    padding-bottom: 4px;
-    border-bottom: 1px solid var(--line-dark);
-  }
-
-  .workflow__diagram {
-    position: relative;
-    padding-block: 8px 36px;
-  }
-
-  .workflow__track {
-    position: absolute;
-    left: 24px;
-    right: 24px;
-    top: 30px;
-    height: 1px;
-    background: #4E5449;
-    z-index: 0;
-  }
-
-  .workflow__track-fill {
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 0%;
-    background: var(--accent);
-    transition: width 260ms var(--ease-out);
-  }
-
-  .workflow__nodes {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .wf-node {
-    background: transparent;
-    border: 0;
+  ol {
     padding: 0;
-    text-align: left;
-    cursor: pointer;
-    display: grid;
-    gap: 10px;
-    align-content: start;
-    min-height: 44px;
+    margin: 0;
+    list-style: none;
   }
-
-  .wf-node__circle {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--dark);
-    border: 1px solid #596053;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color var(--fast) var(--ease-out), background-color var(--fast) var(--ease-out);
-  }
-
-  .wf-node__num {
-    color: var(--secondary-dark);
-    font-weight: 700;
-  }
-
-  .wf-node:hover .wf-node__circle {
-    border-color: var(--text-on-dark);
-  }
-
-  .wf-node.is-complete .wf-node__circle {
-    border-color: var(--accent);
-  }
-
-  .wf-node.is-complete .wf-node__num {
-    color: var(--accent);
-  }
-
-  .wf-node.is-active .wf-node__circle {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .wf-node.is-active .wf-node__num {
-    color: var(--ink);
-  }
-
-  .wf-node__label {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 15px;
-    line-height: 1.25;
-    color: var(--text-on-dark);
-  }
-
-  .wf-node__actor {
-    color: var(--secondary-dark);
-  }
-
-  .workflow__detail {
+  li {
     border-top: 1px solid var(--line-dark);
+  }
+  li:last-child {
     border-bottom: 1px solid var(--line-dark);
-    padding-block: 32px;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 40px;
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
   }
-
-  .workflow__detail.is-transitioning {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-
-  .wf-detail__meta {
+  li button {
     display: flex;
+    gap: 24px;
     align-items: center;
-    gap: 16px;
-    margin-bottom: 12px;
-    color: var(--secondary-dark);
-  }
-
-  .wf-detail__badge {
-    color: var(--accent);
+    width: 100%;
+    min-height: 58px;
+    text-align: left;
     font-weight: 700;
-  }
-
-  .wf-detail__title {
-    margin-bottom: 10px;
-  }
-
-  .wf-detail__summary {
-    margin: 0;
     color: var(--secondary-dark);
-    max-width: 56ch;
+    transition: color 0.2s;
   }
-
-  .wf-detail__right {
-    display: grid;
-    gap: 20px;
-    align-content: start;
-  }
-
-  .wf-detail__item {
-    padding-left: 16px;
-    border-left: 1px solid var(--line-dark);
-  }
-
-  .wf-detail__item-label {
-    display: block;
-    color: var(--sage);
-    margin-bottom: 6px;
-    font-weight: 700;
-  }
-
-  .wf-detail__item p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.55;
-    color: var(--text-on-dark);
-  }
-
-  .workflow__controls {
-    margin-top: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-
-  .workflow__disclaimer {
-    margin: 0;
+  li span {
     font-size: 12px;
-    color: var(--secondary-dark);
   }
-
-  @media (max-width: 960px) {
-    .workflow__track {
-      display: none;
-    }
-
-    .workflow__nodes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px 16px;
-    }
-
-    .workflow__detail {
-      grid-template-columns: 1fr;
-      gap: 24px;
+  li button:is([aria-pressed='true'], :hover) {
+    color: var(--accent);
+  }
+  li button[aria-pressed='true']::after {
+    content: '→';
+    margin-left: auto;
+  }
+  .step,
+  .stage {
+    padding-top: 24px;
+  }
+  h3 {
+    margin-bottom: 22px;
+  }
+  .message {
+    font: 700 clamp(23px, 2.1vw, 34px)/1.33 var(--font-display);
+    letter-spacing: -0.035em;
+    max-width: 34ch;
+    margin: 0;
+  }
+  .stage:before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-out);
+  }
+  #current-step .message {
+    animation-delay: 0.06s;
+  }
+  #current-step .intro {
+    animation-delay: 0.1s;
+  }
+  .stage {
+    position: relative;
+    border-top: 2px solid var(--line-dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  @media (min-width: 768px) {
+    .ready {
+      display: grid;
+      grid-template-columns: 4fr 7fr;
+      gap: 8.33%;
     }
   }
-
-  @media (max-width: 600px) {
-    .workflow__nodes {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (max-width: 767px) {
+    .flow {
+      margin-top: 16px;
+    }
+    .ready ol {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 12px;
+    }
+    li button {
+      font-size: 14px;
+      gap: 8px;
+      line-height: 1.2;
+    }
+    li button[aria-pressed='true']::after {
+      content: '✓';
+    }
+    .stage {
+      min-height: 330px;
     }
   }
 </style>

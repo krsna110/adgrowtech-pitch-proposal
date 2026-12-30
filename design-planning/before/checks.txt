@@ -1,0 +1,28 @@
+151.0.7922.34
+cold mobile [500, 0.00046752214202862497, 140924]
+320 [320, ['h1', 280, 116, '46px', 'rgb(245, 243, 237)'], ['.pitch-strip', 320, 101, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 280, 483, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 246, 471, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 246, 471, '16px', 'rgb(21, 23, 20)'], ['.hero p', 280, 31, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 44, 44, '16px', 'rgb(245, 243, 237)']]
+360 [360, ['h1', 320, 122, '48.6px', 'rgb(245, 243, 237)'], ['.pitch-strip', 360, 101, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 320, 505, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 282, 493, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 282, 493, '16px', 'rgb(21, 23, 20)'], ['.hero p', 320, 31, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 44, 44, '16px', 'rgb(245, 243, 237)']]
+390 [390, ['h1', 350, 131, '52.65px', 'rgb(245, 243, 237)'], ['.pitch-strip', 390, 101, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 350, 499, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 308, 487, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 308, 487, '16px', 'rgb(21, 23, 20)'], ['.hero p', 341, 16, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 44, 44, '16px', 'rgb(245, 243, 237)']]
+430 [430, ['h1', 390, 142, '58.05px', 'rgb(245, 243, 237)'], ['.pitch-strip', 430, 84, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 390, 476, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 343, 464, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 343, 464, '16px', 'rgb(21, 23, 20)'], ['.hero p', 341, 16, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 44, 44, '16px', 'rgb(245, 243, 237)']]
+768 [768, ['h1', 696, 143, '58.368px', 'rgb(245, 243, 237)'], ['.pitch-strip', 768, 68, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 696, 574, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 612, 562, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 612, 562, '16px', 'rgb(21, 23, 20)'], ['.hero p', 341, 16, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 44, 44, '16px', 'rgb(245, 243, 237)']]
+1024 [1024, ['h1', 541, 185, '77.824px', 'rgb(245, 243, 237)'], ['.pitch-strip', 1024, 35, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 952, 572, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 609, 560, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 609, 560, '16px', 'rgb(21, 23, 20)'], ['.hero p', 341, 16, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 0, 0, '16px', 'rgb(245, 243, 237)']]
+1440 [1440, ['h1', 733, 252, '109.44px', 'rgb(245, 243, 237)'], ['.pitch-strip', 1440, 35, '12px', 'rgb(193, 196, 185)'], ['.showcase__rail', 1280, 596, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel', 640, 584, '16px', 'rgb(21, 23, 20)'], ['.showcase__panel:last-child', 640, 584, '16px', 'rgb(21, 23, 20)'], ['.hero p', 341, 16, '12px', 'rgb(193, 196, 185)'], ['.menu-toggle', 0, 0, '16px', 'rgb(245, 243, 237)']]
+tab ['BUTTON', 'menu-close', 'Close ✕']
+tab ['A', 'is-active', 'Home']
+tab ['A', '', 'Work']
+tab ['A', '', 'Services']
+tab ['A', '', 'About']
+tab ['A', '', 'Contact']
+tab ['A', 'btn-primary mobile-cta', 'Discuss a project\n↗']
+tab ['A', 'btn-primary', 'Discuss your project\n↗']
+escape menu-toggle
+reduced signal-field STAGE 02 OF 06
+faq true
+empty 4 f-name
+Preview validated; nothing sent. In production, this enquiry will route to the owner-approved inbox.
+blocked https://krsna110.github.io/adgrowtech-pitch-proposal/contact/?name=DUMMY&email=&interest=&company=&phone=&budget=&timeline=&message=
+missing 404 Page Not Found — AdGrowTech Proposal
+All engagements 6
+Growth & search 4
+Web & commerce 2
+Social & brand 3

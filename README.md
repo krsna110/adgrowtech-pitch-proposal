@@ -1,4 +1,14 @@
-# AdGrowTech — Pitch Kit v2
+# AdGrowTech · Signal / Studio
+
+Concept A is implemented as a local Astro proposal. The older kit notes below describe the starting materials. See the [implementation report](design-planning/IMPLEMENTATION.md), [audit](design-planning/WEBSITE_AUDIT.md) and [asset inventory](ASSET_MANIFEST.md).
+
+Use Node 22.20 or compatible and npm. Run `npm ci` in a clean checkout, then `npm run dev`. Open the loopback URL printed by Astro. Run `npm test` for unit tests, Astro checks, TypeScript and the static build. Run `npm run preview` to serve the build.
+
+Browser verification requires Python 3.10+ with Playwright and its Chromium browser. After building, run `npm run test:browser`. Set ENGINES to chromium,firefox,webkit for all three installed engines. For a project-path check, build with GITHUB_PAGES=true and run browser QA with PITCH_BASE=/adgrowtech-pitch-proposal. These commands are local. The existing main branch workflow publishes to GitHub Pages on push.
+
+Use synthetic details in the local preview. No form delivery, CRM, tracking or owner approval is implied. Keep evidence and client materials out of public and dist.
+
+## Original pitch kit v2
 **Concept: Signal / Studio** · Private concept preparation · 30 Dec 2026
 
 This pack is for Krishna to use with Codex before pitching an unsolicited redesign to AdGrowTech. It is not a published website, approval from AdGrowTech, or proof of client relationships. This kit supersedes the visual direction in the base PRD where the two differ; keep the original audit and functional requirements.

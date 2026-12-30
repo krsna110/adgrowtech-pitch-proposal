@@ -4,7 +4,7 @@ import WorkFeature from './WorkFeature.astro';
 ---
 
 <div class="work-index">
-  <div class="work-filters" role="group" aria-label="Filter engagements by capability">
+  <div class="work-filters" hidden role="group" aria-label="Filter engagements by capability">
     {WORK_CATEGORIES.map((cat, idx) => (
       <button
         type="button"
@@ -39,6 +39,7 @@ import WorkFeature from './WorkFeature.astro';
     const status = document.getElementById('work-filter-status');
     if (buttons.length === 0 || items.length === 0) return;
 
+    document.querySelector<HTMLElement>('.work-filters')!.hidden = false;
     const itemRecords = items.map((el, idx) => ({
       slug: String(idx),
       el,
@@ -87,7 +88,9 @@ import WorkFeature from './WorkFeature.astro';
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    transition: background-color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out);
+    transition:
+      background-color var(--fast) var(--ease-out),
+      border-color var(--fast) var(--ease-out);
   }
 
   .filter-btn:hover {
@@ -104,31 +107,5 @@ import WorkFeature from './WorkFeature.astro';
     margin: 0 0 28px;
     font-size: 13px;
     color: var(--text-secondary);
-  }
-
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .work-grid__item {
-    display: flex;
-  }
-
-  .work-grid__item > :global(*) {
-    width: 100%;
-  }
-
-  @media (max-width: 1024px) {
-    .work-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 680px) {
-    .work-grid {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

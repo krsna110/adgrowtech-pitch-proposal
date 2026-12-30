@@ -1,149 +1,20 @@
 ---
 interface Props {
   items: { q: string; a: string }[];
-  eyebrow?: string;
-  heading?: string;
 }
-
-const {
-  items,
-  eyebrow = '07 / Common questions',
-  heading = 'Straight answers before we start.',
-} = Astro.props;
+const { items } = Astro.props;
 ---
 
-<section class="section-paper faq" aria-labelledby="faq-title">
-  <div class="wrap faq__grid">
-    <div class="faq__intro" data-reveal>
-      <p class="eyebrow eyebrow--paper">{eyebrow}</p>
-      <h2 id="faq-title" class="chapter-h2 faq__title">{heading}</h2>
-    </div>
-
-    <div class="faq__list">
-      {items.map((item, idx) => (
-        <div class="faq__item">
-          <button
-            type="button"
-            class="faq__question"
-            aria-expanded="false"
-            aria-controls={`faq-panel-${idx}`}
-            id={`faq-btn-${idx}`}
-          >
-            <span>{item.q}</span>
-            <span class="faq__icon" aria-hidden="true">+</span>
-          </button>
-          <div
-            class="faq__answer-wrap"
-            id={`faq-panel-${idx}`}
-            role="region"
-            aria-labelledby={`faq-btn-${idx}`}
-          >
-            <div class="faq__answer">
-              <p>{item.a}</p>
-            </div>
-          </div>
-        </div>
+<section class="chapter">
+  <div class="wrap split">
+    <h2>Common questions</h2>
+    <div>
+      {items.map((item) => (
+        <details>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
       ))}
     </div>
   </div>
 </section>
-
-<script>
-  (function initFaq() {
-    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.faq__question'));
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const expanded = btn.getAttribute('aria-expanded') === 'true';
-        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-        btn.parentElement?.classList.toggle('is-open', !expanded);
-      });
-    });
-  })();
-</script>
-
-<style>
-  .faq {
-    border-top: 1px solid var(--line-light);
-  }
-
-  .faq__grid {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 48px;
-    align-items: start;
-  }
-
-  .faq__title {
-    margin-top: 12px;
-  }
-
-  .faq__list {
-    border-top: 1px solid var(--line-light);
-  }
-
-  .faq__item {
-    border-bottom: 1px solid var(--line-light);
-  }
-
-  .faq__question {
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: 0;
-    min-height: 56px;
-    padding: 18px 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    cursor: pointer;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 18px;
-    line-height: 1.35;
-  }
-
-  .faq__icon {
-    font-size: 22px;
-    line-height: 1;
-    color: var(--accent-text);
-    transition: transform 220ms var(--ease-out);
-    flex-shrink: 0;
-  }
-
-  .faq__item.is-open .faq__icon {
-    transform: rotate(45deg);
-  }
-
-  .faq__answer-wrap {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 240ms var(--ease-out), opacity 200ms var(--ease-out);
-  }
-
-  .faq__item.is-open .faq__answer-wrap {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .faq__answer {
-    overflow: hidden;
-  }
-
-  .faq__answer p {
-    margin: 0;
-    padding-bottom: 20px;
-    font-size: 15px;
-    line-height: 1.65;
-    color: var(--text-secondary);
-    max-width: 62ch;
-  }
-
-  @media (max-width: 900px) {
-    .faq__grid {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-  }
-</style>
