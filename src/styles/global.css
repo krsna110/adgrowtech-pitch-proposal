@@ -317,6 +317,34 @@ textarea {
   transition: clip-path 720ms var(--ease-out);
 }
 
+.craft-underline {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.craft-underline path {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 0;
+}
+
+.js-motion [data-svg-draw="pending"].craft-underline path {
+  stroke-dashoffset: 260;
+}
+
+.js-motion [data-svg-draw="visible"].craft-underline path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 700ms var(--ease-out) 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-motion [data-svg-draw="pending"].craft-underline path {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Screen-reader only */
 .sr-only {
   position: absolute;

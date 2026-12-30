@@ -43,8 +43,8 @@ const PIXEL_CELLS = Array.from({ length: 32 }, (_, i) => i);
     tabindex="0"
   >
     {CASES.map((item, idx) => (
-      <article class="showcase__panel" data-panel-index={idx} data-reveal>
-        <figure class="showcase__artwork" data-pixel-grid>
+      <article class="showcase__panel" data-panel-index={idx}>
+        <figure class="showcase__artwork" data-pixel-grid={idx === 0 ? '' : 'visible'}>
           <div class="showcase__canvas">
             {idx === 0 && (
               <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
