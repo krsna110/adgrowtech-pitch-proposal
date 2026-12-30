@@ -8,38 +8,46 @@ import { PROCESS_STEPS } from '../data/home';
       <div>
         <p class="eyebrow eyebrow--paper">{PROCESS_STEPS.eyebrow}</p>
         <h2 id="process-title" class="chapter-h2 process__title">
-          Clear decisions. <em class="serif-emphasis">Carefully</em> executed.
+          Clear decisions. <span class="craft-word"><em class="serif-emphasis">Carefully</em><svg class="craft-underline" viewBox="0 0 160 12" fill="none" aria-hidden="true" data-svg-draw><path d="M2 9 C48 3, 112 3, 158 8" stroke="#A33E11" stroke-width="2.2" stroke-linecap="round" /></svg></span> executed.
         </h2>
       </div>
       <p class="process__note">{PROCESS_STEPS.note}</p>
     </div>
 
-    <div class="process__progress-track" aria-hidden="true">
-      <span class="process__progress-fill" id="process-progress-fill">
-        <span class="process__dither-tip"></span>
-      </span>
-    </div>
+    <div class="process__timeline">
+      <div class="process__progress-track" aria-hidden="true">
+        <span class="process__progress-fill" id="process-progress-fill"></span>
+      </div>
 
-    <ol class="process__list">
-      {PROCESS_STEPS.stages.map((stage, idx) => (
-        <li
-          class="process__item"
-          style={`transition-delay: ${idx * 80}ms;`}
-          data-process-item={idx}
-          data-reveal
-        >
-          <span class="process__num-wrap" aria-hidden="true">
-            <span class="process__node-dot"></span>
-            <span class="process__num mono-label">{stage.number}</span>
-          </span>
-          <div class="process__body">
-            <h3 class="section-h3 process__item-title">{stage.title}</h3>
-            <p class="process__item-desc">{stage.description}</p>
-            <p class="process__item-output">{stage.output}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
+      <ol class="process__list">
+        {PROCESS_STEPS.stages.map((stage, idx) => (
+          <li
+            class="process__item"
+            style={`transition-delay: ${idx * 80}ms;`}
+            data-process-item={idx}
+            data-reveal
+          >
+            <div class="process__marker" aria-hidden="true">
+              <span class="process__node-dot">
+                <span class="mono-label">{stage.number}</span>
+              </span>
+            </div>
+
+            <div class="process__body">
+              <h3 class="section-h3 process__item-title">{stage.title}</h3>
+              <p class="process__item-desc">{stage.description}</p>
+            </div>
+
+            <div class="process__output">
+              <span class="process__output-label mono-label">Output</span>
+              <span class="process__output-val">
+                {stage.output.replace(/^Proposed output:\s*/i, '')}
+              </span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -61,7 +69,7 @@ import { PROCESS_STEPS } from '../data/home';
       const rect = section.getBoundingClientRect();
       const vh = window.innerHeight;
       const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.55, 220);
-      const progress = Math.max(0.15, Math.min(1, raw));
+      const progress = Math.max(0.2, Math.min(1, raw));
       fill.style.transform = `scaleX(${progress.toFixed(3)})`;
       items.forEach((el, idx) => {
         const threshold = (idx + 1) / (items.length + 0.5);
@@ -85,25 +93,38 @@ import { PROCESS_STEPS } from '../data/home';
     align-items: flex-end;
     gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 32px;
+    margin-bottom: 48px;
   }
 
   .process__title {
     margin-top: 12px;
   }
 
+  .craft-word {
+    display: inline-block;
+    vertical-align: top;
+  }
+
   .process__note {
     margin: 0;
     font-size: 13px;
     color: var(--text-secondary);
-    max-width: 38ch;
+    max-width: 36ch;
+  }
+
+  .process__timeline {
+    position: relative;
   }
 
   .process__progress-track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 20px;
     height: 1px;
     background: var(--line-light);
-    position: relative;
     overflow: hidden;
+    z-index: 0;
   }
 
   .process__progress-fill {
@@ -116,49 +137,67 @@ import { PROCESS_STEPS } from '../data/home';
   }
 
   .process__list {
+    position: relative;
+    z-index: 1;
     list-style: none;
     margin: 0;
-    padding: 32px 0 0;
+    padding: 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
+    gap: 0;
   }
 
   .process__item {
-    position: relative;
-    padding-top: 16px;
-    border-top: 2px solid transparent;
-    transition: border-color var(--fast) var(--ease-out), opacity var(--reveal) var(--ease-out), transform var(--reveal) var(--ease-out);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-right: 28px;
+    padding-left: 24px;
+    border-left: 1px solid var(--line-light);
   }
 
-  .process__item.is-lit,
-  .process__item:hover,
-  .process__item:focus-within {
-    border-top-color: var(--accent-text);
+  .process__item:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
 
-  .process__num-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 14px;
+  .process__item:last-child {
+    padding-right: 0;
+  }
+
+  .process__marker {
+    margin-bottom: 24px;
   }
 
   .process__node-dot {
-    width: 8px;
-    height: 8px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: var(--line-light);
-    transition: background-color 220ms var(--ease-out);
-  }
-
-  .process__item.is-lit .process__node-dot {
-    background: var(--accent);
-  }
-
-  .process__num {
+    background: var(--paper);
+    border: 1px solid var(--line-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
     font-weight: 700;
-    color: var(--accent-text);
+    transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+  }
+
+  .process__item.is-lit .process__node-dot,
+  .process__item:hover .process__node-dot {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .process__item:first-child.is-lit .process__node-dot {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .process__body {
+    margin-bottom: 24px;
   }
 
   .process__item-title {
@@ -166,29 +205,65 @@ import { PROCESS_STEPS } from '../data/home';
   }
 
   .process__item-desc {
-    margin: 0 0 14px;
+    margin: 0;
     font-size: 15px;
-    line-height: 1.55;
+    line-height: 1.58;
     color: var(--text-secondary);
   }
 
-  .process__item-output {
-    margin: 0;
-    font-size: 12px;
+  .process__output {
+    padding-top: 14px;
+    border-top: 1px solid var(--line-light);
+    display: grid;
+    gap: 4px;
+  }
+
+  .process__output-label {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .process__output-val {
+    font-size: 13px;
     font-weight: 700;
     color: var(--ink);
   }
 
   @media (max-width: 960px) {
-    .process__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .process__progress-track {
+      display: none;
     }
-  }
 
-  @media (max-width: 600px) {
     .process__list {
       grid-template-columns: 1fr;
-      gap: 20px;
+      gap: 0;
+      border-left: 1px solid var(--line-light);
+      margin-left: 20px;
+    }
+
+    .process__item {
+      position: relative;
+      padding: 0 0 32px 32px;
+      border-left: 0;
+    }
+
+    .process__item:first-child {
+      padding-left: 32px;
+    }
+
+    .process__item:last-child {
+      padding-bottom: 0;
+    }
+
+    .process__marker {
+      position: absolute;
+      left: -20px;
+      top: 0;
+      margin-bottom: 0;
+    }
+
+    .process__body {
+      margin-bottom: 14px;
     }
   }
 

@@ -80,6 +80,7 @@ export function initMotion(): () => void {
       scrollRaf = 0;
       for (const { el, attr } of tracked) {
         if (el.getAttribute(attr) === 'pending' && revealIfNearViewport(el, attr)) {
+          el.style.transitionDelay = '0ms';
           io.unobserve(el);
         }
       }
