@@ -1,0 +1,135 @@
+---
+import type { CaseStudy } from '../data/work';
+import { withBase } from '../lib/url';
+
+interface Props {
+  item: CaseStudy;
+  featuredLayout?: boolean;
+}
+
+const { item, featuredLayout = false } = Astro.props;
+---
+
+<article class={`case-tile ${featuredLayout ? 'case-tile--featured' : ''}`} data-reveal>
+  <div class="case-tile__top">
+    <span class="case-tile__index">{item.index}</span>
+    <span class="case-tile__sector">{item.sector}</span>
+  </div>
+
+  <div class="case-tile__body">
+    <h3 class="case-tile__title">{item.title}</h3>
+    <p class="case-tile__scope-label">Scope as listed on current site</p>
+    <p class="case-tile__summary">{item.summary}</p>
+    <ul class="case-tile__tags" aria-label={`Scope areas for ${item.title}`}>
+      {item.categoryLabels.map((tag) => (
+        <li>{tag}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="case-tile__footer">
+    <a class="text-link text-link--paper" href={withBase(`/work/${item.slug}`)}>
+      Read engagement scope <span class="link-arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .case-tile {
+    background: var(--glass-paper);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border-light);
+    box-shadow: var(--glass-highlight-light), var(--glass-shadow-light);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    transition: border-color var(--fast) var(--ease-out), transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out);
+  }
+
+  .case-tile:hover {
+    border-color: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .case-tile__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .case-tile__index {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent-text);
+  }
+
+  .case-tile__sector {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-secondary);
+  }
+
+  .case-tile__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(24px, 2.2vw, 30px);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0 0 10px;
+  }
+
+  .case-tile__scope-label {
+    margin: 0 0 10px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .case-tile__summary {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+  }
+
+  .case-tile__tags {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .case-tile__tags li {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-light);
+    border-radius: 3px;
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .case-tile__footer {
+    padding-top: 8px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  @media (max-width: 767px) {
+    .case-tile {
+      padding: 22px;
+    }
+  }
+</style>

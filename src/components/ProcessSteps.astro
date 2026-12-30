@@ -1,0 +1,113 @@
+---
+import { PROCESS_STEPS } from '../data/home';
+---
+
+<section class="section-paper process" id="approach" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="process__header" data-reveal>
+      <div>
+        <p class="eyebrow eyebrow--paper">{PROCESS_STEPS.eyebrow}</p>
+        <h2 id="process-title" class="chapter-h2 process__title">{PROCESS_STEPS.headline}</h2>
+      </div>
+      <p class="process__note">{PROCESS_STEPS.note}</p>
+    </div>
+
+    <ol class="process__list">
+      {PROCESS_STEPS.stages.map((stage) => (
+        <li class="process__item" data-reveal>
+          <span class="process__num" aria-hidden="true">{stage.number}</span>
+          <div class="process__body">
+            <h3 class="section-h3 process__item-title">{stage.title}</h3>
+            <p class="process__item-desc">{stage.description}</p>
+            <p class="process__item-output">{stage.output}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .process__title {
+    margin-top: 12px;
+  }
+
+  .process__note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-secondary);
+    max-width: 38ch;
+  }
+
+  .process__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    border-top: 1px solid var(--line-light);
+    padding-top: 32px;
+  }
+
+  .process__item {
+    position: relative;
+    padding-top: 16px;
+    border-top: 2px solid transparent;
+    transition: border-color var(--fast) var(--ease-out);
+  }
+
+  .process__item:hover,
+  .process__item:focus-within {
+    border-top-color: var(--accent-text);
+  }
+
+  .process__num {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent-text);
+    margin-bottom: 14px;
+  }
+
+  .process__item-title {
+    margin-bottom: 10px;
+  }
+
+  .process__item-desc {
+    margin: 0 0 14px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .process__item-output {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  @media (max-width: 960px) {
+    .process__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .process__list {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+  }
+</style>

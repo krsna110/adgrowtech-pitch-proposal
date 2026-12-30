@@ -1,0 +1,55 @@
+/* Signal / Studio design tokens — adapted from starter/tokens.css (@font-face injected via BaseLayout with base path) */
+:root {
+  /* Core palette */
+  --ink: #151714;
+  --dark: #111310;
+  --dark-surface: #1B1E19;
+  --paper: #F4F1E8;
+  --white: #FFFDFA;
+  --accent: #FF7A38;
+  --accent-hover: #FF9562;
+  --accent-text: #A33E11;
+  --text-on-dark: #F5F3ED;
+  --secondary-dark: #C1C4B9;
+  --text-secondary: #51554E;
+  --sage: #A8B09C;
+  --line-light: #D3D0C7;
+  --line-dark: #3B4037;
+  --error-light: #9E2A1C;
+  --error-dark: #FF8C7A;
+  --success-light: #1F5B3A;
+
+  /* Typography */
+  --font-display: "AG Manrope", system-ui, -apple-system, Arial, sans-serif;
+  --font-body: "AG Inter", system-ui, -apple-system, Arial, sans-serif;
+
+  /* Layout & spacing */
+  --content-max: 1280px;
+  --gutter-desktop: 64px;
+  --gutter-tablet: 36px;
+  --gutter-mobile: 20px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 180ms;
+  --medium: 300ms;
+  --reveal: 650ms;
+
+  /* Glassmorphism surfaces (preserving WCAG AA contrast) */
+  --glass-paper: rgba(255, 253, 250, 0.72);
+  --glass-dark: rgba(27, 30, 25, 0.68);
+  --glass-border-light: rgba(21, 23, 20, 0.12);
+  --glass-border-dark: rgba(245, 243, 237, 0.14);
+  --glass-highlight-light: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-highlight-dark: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow-light: 0 12px 32px rgba(21, 23, 20, 0.05);
+  --glass-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.28);
+}

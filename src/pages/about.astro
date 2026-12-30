@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import { SITE } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="About — AdGrowTech Private Redesign Proposal"
+  description="AdGrowTech studio positioning: digital marketing, product development and AI automation from Bhopal, India."
+>
+  <section class="section-paper about-hero">
+    <div class="wrap about-hero__grid">
+      <div>
+        <p class="eyebrow eyebrow--paper">About / Studio positioning</p>
+        <h1 class="display-h1 about-hero__title">One team across growth, engineering and automation.</h1>
+        <p class="body-lead about-hero__lead">
+          AdGrowTech operates from {SITE.contact.location}, combining digital marketing, custom
+          web and application development, and practical AI workflow automation. Rather than
+          splitting acquisition from product execution, both sit under one roof.
+        </p>
+      </div>
+
+      <figure class="about-hero__media">
+        <img
+          src={withBase('/assets/photos/studio-desk.webp')}
+          alt="A laptop, blank notebook and pen on a wooden table"
+          width="1000"
+          height="666"
+        />
+        <figcaption>
+          Illustrative editorial photo (CC0, Startup Stock Photos) — not AdGrowTech's actual office
+          or team.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-paper about-truth">
+    <div class="wrap about-truth__grid">
+      <div class="truth-card">
+        <h2 class="section-h3">What this pitch intentionally omits</h2>
+        <p>
+          To keep this proposal honest and ready for owner review, unverified claims from the
+          current site—such as placeholder testimonials, unattributed experience counters and
+          empty social links—have been removed.
+        </p>
+      </div>
+
+      <div class="truth-card">
+        <h2 class="section-h3">Owner approvals needed for production</h2>
+        <ul>
+          <li>Official vector logo and brand guidelines</li>
+          <li>Client-cleared project screenshots, metrics and testimonials</li>
+          <li>Authentic team/studio photography (if desired)</li>
+          <li>Verified enquiry inbox, CRM endpoint and legal review</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <EnquiryForm />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .about-hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .about-hero__title {
+    margin: 14px 0 18px;
+    font-size: clamp(38px, 5vw, 70px);
+  }
+
+  .about-hero__lead {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .about-hero__media {
+    margin: 0;
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .about-hero__media img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+  }
+
+  .about-hero__media figcaption {
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .about-truth__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .truth-card {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    padding: 28px;
+  }
+
+  .truth-card p {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .truth-card ul {
+    margin: 12px 0 0;
+    padding-left: 20px;
+    display: grid;
+    gap: 8px;
+    color: var(--text-secondary);
+  }
+
+  @media (max-width: 900px) {
+    .about-hero__grid,
+    .about-truth__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

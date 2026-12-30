@@ -1,0 +1,134 @@
+---
+import { CASES, WORK_CATEGORIES } from '../data/work';
+import WorkFeature from './WorkFeature.astro';
+---
+
+<div class="work-index">
+  <div class="work-filters" role="group" aria-label="Filter engagements by capability">
+    {WORK_CATEGORIES.map((cat, idx) => (
+      <button
+        type="button"
+        class={`filter-btn ${idx === 0 ? 'is-active' : ''}`}
+        data-filter={cat.id}
+        aria-pressed={idx === 0 ? 'true' : 'false'}
+      >
+        {cat.label}
+      </button>
+    ))}
+  </div>
+
+  <p id="work-filter-status" class="work-status" aria-live="polite">
+    Showing all {CASES.length} listed engagements.
+  </p>
+
+  <div class="work-grid" id="work-grid">
+    {CASES.map((item) => (
+      <div class="work-grid__item" data-categories={item.categories.join(',')}>
+        <WorkFeature item={item} />
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  import { filterCases } from '../lib/validation';
+
+  (function initWorkFilters() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.work-grid__item'));
+    const status = document.getElementById('work-filter-status');
+    if (buttons.length === 0 || items.length === 0) return;
+
+    const itemRecords = items.map((el, idx) => ({
+      slug: String(idx),
+      el,
+      categories: (el.dataset.categories ?? '').split(',').filter(Boolean),
+    }));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter ?? 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+
+        const visible = new Set(filterCases(itemRecords, selected).map((r) => r.slug));
+        itemRecords.forEach((record) => {
+          const show = visible.has(record.slug);
+          record.el.hidden = !show;
+        });
+
+        if (status) {
+          const label = btn.textContent?.trim() ?? 'selected';
+          status.textContent = `Showing ${visible.size} engagement${visible.size === 1 ? '' : 's'} for ${label}.`;
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .work-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .filter-btn {
+    min-height: 44px;
+    padding: 10px 18px;
+    border-radius: 4px;
+    border: 1px solid var(--line-light);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease-out), border-color var(--fast) var(--ease-out);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--ink);
+  }
+
+  .filter-btn.is-active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .work-status {
+    margin: 0 0 28px;
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .work-grid__item {
+    display: flex;
+  }
+
+  .work-grid__item > :global(*) {
+    width: 100%;
+  }
+
+  @media (max-width: 1024px) {
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

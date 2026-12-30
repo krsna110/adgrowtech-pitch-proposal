@@ -1,0 +1,370 @@
+---
+import { SITE } from '../data/site';
+---
+
+<section class="contact-band" id="contact" aria-labelledby="contact-title">
+  <div class="wrap contact-band__grid">
+    <div class="contact-band__intro">
+      <p class="eyebrow eyebrow--paper">08 / Start a conversation</p>
+      <h2 id="contact-title" class="chapter-h2 contact-band__title">
+        Let's make the next move count.
+      </h2>
+      <p class="body-lead contact-band__lead">
+        Tell us what you're trying to build, improve or automate.
+      </p>
+
+      <div class="contact-band__details">
+        <p class="contact-detail-label">Published AdGrowTech contact details</p>
+        <ul class="contact-detail-list">
+          <li><strong>Email:</strong> {SITE.contact.email}</li>
+          <li><strong>Phone:</strong> {SITE.contact.phone}</li>
+          <li><strong>Location:</strong> {SITE.contact.location}</li>
+        </ul>
+        <p class="contact-detail-note">
+          Private pitch preview: no automated outreach, external tracking or CRM submission is active here.
+        </p>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <div class="preview-notice" role="note">
+        <strong>Preview form — no message is sent.</strong>
+        <span>This form validates locally in your browser and never transmits data.</span>
+      </div>
+
+      <form id="enquiry-form" novalidate>
+        <div id="form-status" class="form-status" role="status" aria-live="polite" hidden></div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-name">Name <span class="req">*</span></label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required />
+            <p class="field-error" id="err-name" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">Email <span class="req">*</span></label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required />
+            <p class="field-error" id="err-email" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-interest">Service interest <span class="req">*</span></label>
+            <select id="f-interest" name="interest" required>
+              <option value="">Select a capability...</option>
+              <option value="growth-marketing">Growth marketing</option>
+              <option value="digital-products">Digital products (web / app / commerce)</option>
+              <option value="ai-automation">AI automation</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+            <p class="field-error" id="err-interest" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="f-company">Company (optional)</label>
+            <input id="f-company" name="company" type="text" autocomplete="organization" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="f-phone">Phone (optional)</label>
+            <input id="f-phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="f-budget">Approximate budget (optional)</label>
+            <select id="f-budget" name="budget">
+              <option value="">Prefer to discuss</option>
+              <option value="under-1l">Under ₹1L / $1.2k</option>
+              <option value="1l-3l">₹1L – ₹3L / $1.2k – $3.5k</option>
+              <option value="3l-plus">₹3L+ / $3.5k+</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="f-timeline">Target timeline (optional)</label>
+          <input id="f-timeline" name="timeline" type="text" placeholder="e.g. Next 4–6 weeks" />
+        </div>
+
+        <div class="field">
+          <label for="f-message">Project summary <span class="req">*</span></label>
+          <textarea
+            id="f-message"
+            name="message"
+            rows="4"
+            required
+            placeholder="Share what you are trying to grow, build or automate."
+          ></textarea>
+          <p class="field-error" id="err-message" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary form-submit">
+            Validate preview enquiry <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="btn-secondary" id="form-reset-btn" hidden>
+            Test another entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { validateEnquiry } from '../lib/validation';
+
+  (function initEnquiryForm() {
+    const form = document.getElementById('enquiry-form') as HTMLFormElement | null;
+    const statusBox = document.getElementById('form-status');
+    const resetBtn = document.getElementById('form-reset-btn') as HTMLButtonElement | null;
+    if (!form || !statusBox) return;
+
+    const fieldNames = ['name', 'email', 'interest', 'message'] as const;
+
+    function clearFieldErrors() {
+      fieldNames.forEach((key) => {
+        const input = form?.elements.namedItem(key) as HTMLElement | null;
+        const errEl = document.getElementById(`err-${key}`);
+        input?.removeAttribute('aria-invalid');
+        if (errEl) errEl.textContent = '';
+      });
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      clearFieldErrors();
+
+      const data = new FormData(form);
+      const result = validateEnquiry({
+        name: String(data.get('name') ?? ''),
+        email: String(data.get('email') ?? ''),
+        interest: String(data.get('interest') ?? ''),
+        message: String(data.get('message') ?? ''),
+        company: String(data.get('company') ?? ''),
+        phone: String(data.get('phone') ?? ''),
+        budget: String(data.get('budget') ?? ''),
+        timeline: String(data.get('timeline') ?? ''),
+      });
+
+      if (!result.valid) {
+        statusBox.hidden = false;
+        statusBox.className = 'form-status form-status--error';
+        statusBox.textContent = 'Please review the highlighted fields below.';
+
+        let firstInvalid: HTMLElement | null = null;
+        for (const key of fieldNames) {
+          const msg = result.errors[key];
+          if (msg) {
+            const input = form.elements.namedItem(key) as HTMLElement | null;
+            const errEl = document.getElementById(`err-${key}`);
+            input?.setAttribute('aria-invalid', 'true');
+            if (errEl) errEl.textContent = msg;
+            if (!firstInvalid && input) firstInvalid = input;
+          }
+        }
+        firstInvalid?.focus();
+        return;
+      }
+
+      statusBox.hidden = false;
+      statusBox.className = 'form-status form-status--success';
+      statusBox.textContent =
+        'Preview validated; nothing sent. In production, this enquiry will route to the owner-approved inbox.';
+      if (resetBtn) resetBtn.hidden = false;
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      form.reset();
+      clearFieldErrors();
+      statusBox.hidden = true;
+      statusBox.textContent = '';
+      resetBtn.hidden = true;
+      (form.elements.namedItem('name') as HTMLElement | null)?.focus();
+    });
+  })();
+</script>
+
+<style>
+  .contact-band {
+    background: var(--paper);
+    color: var(--ink);
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--line-light);
+  }
+
+  .contact-band__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .contact-band__title {
+    margin: 14px 0 16px;
+  }
+
+  .contact-band__lead {
+    margin: 0 0 32px;
+    color: var(--text-secondary);
+  }
+
+  .contact-band__details {
+    padding: 24px;
+    background: var(--accent);
+    color: var(--ink);
+    border-radius: 6px;
+  }
+
+  .contact-detail-label {
+    margin: 0 0 12px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  .contact-detail-list {
+    list-style: none;
+    margin: 0 0 14px;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    font-size: 15px;
+  }
+
+  .contact-detail-note {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .contact-card {
+    background: var(--glass-paper);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border-light);
+    box-shadow: var(--glass-highlight-light), var(--glass-shadow-light);
+    border-radius: 8px;
+    padding: 32px;
+  }
+
+  .preview-notice {
+    padding: 12px 14px;
+    background: var(--paper);
+    border-left: 3px solid var(--accent-text);
+    margin-bottom: 24px;
+    font-size: 13px;
+    display: grid;
+    gap: 2px;
+  }
+
+  .form-status {
+    padding: 14px 16px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .form-status--error {
+    background: #FDECE9;
+    color: var(--error-light);
+    border: 1px solid var(--error-light);
+  }
+
+  .form-status--success {
+    background: #E8F5EE;
+    color: var(--success-light);
+    border: 1px solid var(--success-light);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .field label {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .req {
+    color: var(--accent-text);
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--line-light);
+    border-radius: 4px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 15px;
+    transition: border-color var(--fast) var(--ease-out);
+  }
+
+  .field textarea {
+    min-height: 112px;
+    resize: vertical;
+  }
+
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--ink);
+  }
+
+  .field [aria-invalid="true"] {
+    border-color: var(--error-light);
+  }
+
+  .field-error {
+    margin: 0;
+    min-height: 18px;
+    font-size: 12px;
+    color: var(--error-light);
+    font-weight: 700;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 960px) {
+    .contact-band {
+      padding-block: var(--space-5);
+    }
+
+    .contact-band__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-card {
+      padding: 20px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

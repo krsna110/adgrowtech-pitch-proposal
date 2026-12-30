@@ -1,0 +1,111 @@
+---
+interface Props {
+  items: { q: string; a: string }[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const {
+  items,
+  eyebrow = '07 / Common questions',
+  heading = 'Straight answers before we start.',
+} = Astro.props;
+---
+
+<section class="section-paper faq" aria-labelledby="faq-title">
+  <div class="wrap faq__grid">
+    <div class="faq__intro" data-reveal>
+      <p class="eyebrow eyebrow--paper">{eyebrow}</p>
+      <h2 id="faq-title" class="chapter-h2 faq__title">{heading}</h2>
+    </div>
+
+    <div class="faq__list">
+      {items.map((item) => (
+        <details class="faq__item">
+          <summary class="faq__question">
+            <span>{item.q}</span>
+            <span class="faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq__answer">
+            <p>{item.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .faq__title {
+    margin-top: 12px;
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .faq__item {
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .faq__question {
+    list-style: none;
+    min-height: 56px;
+    padding-block: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.35;
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__icon {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--accent-text);
+    transition: transform var(--fast) var(--ease-out);
+    flex-shrink: 0;
+  }
+
+  .faq__item[open] .faq__icon {
+    transform: rotate(45deg);
+  }
+
+  .faq__answer {
+    padding-bottom: 20px;
+  }
+
+  .faq__answer p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    max-width: 62ch;
+  }
+
+  @media (max-width: 900px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+  }
+</style>

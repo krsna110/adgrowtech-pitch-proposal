@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceRow from '../../components/ServiceRow.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { SERVICES } from '../../data/services';
+---
+
+<BaseLayout
+  title="Services — AdGrowTech Private Redesign Proposal"
+  description="Three integrated capability pillars: growth marketing, digital products and AI automation."
+>
+  <section class="section-paper page-hero">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--paper">Capabilities / Three pillars</p>
+      <h1 class="display-h1 page-hero__title">Three ways to move forward.</h1>
+      <p class="body-lead page-hero__lead">
+        Instead of twelve overlapping service cards, offerings are grouped into three clear
+        disciplines that share strategy, engineering and measurement.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-paper services-listing">
+    <div class="wrap">
+      {SERVICES.map((service) => (
+        <ServiceRow service={service} />
+      ))}
+    </div>
+  </section>
+
+  <ProcessSteps />
+
+  <EnquiryForm />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-bottom: 32px;
+  }
+
+  .page-hero__title {
+    margin: 16px 0 20px;
+    font-size: clamp(40px, 5.5vw, 76px);
+  }
+
+  .page-hero__lead {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .services-listing {
+    padding-top: 0;
+  }
+</style>

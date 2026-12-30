@@ -1,0 +1,15 @@
+/* Proposed brand design tokens; apply in actual app, not a wholesale UI kit. */
+@font-face{font-family:AG Manrope;src:url("../public/assets/fonts/manrope-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:AG Inter;src:url("../public/assets/fonts/inter-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:AG Inter;src:url("../public/assets/fonts/inter-700.woff2") format("woff2");font-weight:700;font-display:swap}
+:root {
+ --ink:#151714; --dark:#111310; --dark-surface:#1B1E19;
+ --paper:#F4F1E8; --white:#FFFDFA; --accent:#FF7A38; --accent-text:#A33E11;
+ --text-on-dark:#F5F3ED; --secondary-dark:#C1C4B9; --text-secondary:#51554E;
+ --sage:#A8B09C; --line-light:#D3D0C7; --line-dark:#3B4037;
+ --font-display:"AG Manrope",Arial,sans-serif;
+ --font-body:"AG Inter",Arial,sans-serif;
+ --content-max:1280px; --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px;
+ --space-5:48px; --space-6:64px; --space-7:96px; --space-8:128px;
+ --ease-out:cubic-bezier(.22,1,.36,1); --fast:180ms; --medium:300ms; --reveal:650ms;
+}

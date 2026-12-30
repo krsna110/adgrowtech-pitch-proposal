@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkIndex from '../../components/WorkIndex.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+---
+
+<BaseLayout
+  title="Work — AdGrowTech Private Redesign Proposal"
+  description="Six public-source engagement summaries listed by AdGrowTech across growth marketing, brand content and web development."
+>
+  <section class="section-paper page-hero">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--paper">Work / Engagement overview</p>
+      <h1 class="display-h1 page-hero__title">Good work starts with the right problem.</h1>
+      <p class="body-lead page-hero__lead">
+        The six engagement names and scopes below are drawn directly from AdGrowTech's current
+        public website. Detailed deliverables, screenshots and verified outcomes are reserved for
+        owner approval.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-paper work-listing">
+    <div class="wrap">
+      <WorkIndex />
+    </div>
+  </section>
+
+  <EnquiryForm />
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .page-hero__title {
+    margin: 16px 0 20px;
+    font-size: clamp(40px, 5.5vw, 76px);
+  }
+
+  .page-hero__lead {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+</style>

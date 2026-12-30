@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout
+  title="Page Not Found — AdGrowTech Proposal"
+  description="The requested route could not be found in this private redesign proposal."
+>
+  <section class="section-paper not-found">
+    <div class="wrap">
+      <p class="eyebrow eyebrow--paper">404 / Route not found</p>
+      <h1 class="display-h1 not-found__title">This page isn't part of the proposal.</h1>
+      <p class="body-lead not-found__lead">
+        Use the links below to return to the homepage, inspect listed work, or explore the three
+        service pillars.
+      </p>
+      <div class="not-found__actions">
+        <a class="btn-primary" href={withBase('/')}>
+          Return home <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link text-link--paper" href={withBase('/work')}>
+          View work <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="text-link text-link--paper" href={withBase('/services')}>
+          Explore services <span class="link-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .not-found__title {
+    margin: 16px 0 20px;
+    font-size: clamp(38px, 5vw, 68px);
+  }
+
+  .not-found__lead {
+    margin: 0 0 32px;
+    color: var(--text-secondary);
+  }
+
+  .not-found__actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+</style>

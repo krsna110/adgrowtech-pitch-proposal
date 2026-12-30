@@ -1,0 +1,234 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkFeature from '../../components/WorkFeature.astro';
+import FAQ from '../../components/FAQ.astro';
+import EnquiryForm from '../../components/EnquiryForm.astro';
+import { SERVICES, type ServicePillar } from '../../data/services';
+import { getCasesByService } from '../../data/work';
+import { withBase } from '../../lib/url';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServicePillar;
+}
+
+const { service } = Astro.props;
+const relatedCases = getCasesByService(service.slug);
+---
+
+<BaseLayout
+  title={`${service.shortTitle} — AdGrowTech Private Redesign Proposal`}
+  description={service.intro}
+>
+  <section class="section-paper service-hero">
+    <div class="wrap service-hero__grid">
+      <div>
+        <a class="text-link text-link--paper back-link" href={withBase('/services')}>
+          ← All capabilities
+        </a>
+        <p class="eyebrow eyebrow--paper">{service.eyebrow}</p>
+        <h1 class="display-h1 service-hero__title">{service.headline}</h1>
+        <p class="body-lead service-hero__lead">{service.intro}</p>
+      </div>
+
+      <figure class="service-hero__media">
+        <div class="service-hero__frame">
+          <img
+            src={withBase(service.visualSrc)}
+            alt={service.visualAlt}
+            aria-hidden={service.visualDecorative ? 'true' : undefined}
+            width="1000"
+            height="666"
+          />
+        </div>
+        <figcaption>{service.visualCaption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section-paper service-detail">
+    <div class="wrap service-detail__grid">
+      <div class="detail-card">
+        <h2 class="section-h3">The problem we solve</h2>
+        <p class="detail-card__text">{service.clientProblem}</p>
+
+        <h3 class="detail-subheading">Scoped deliverables</h3>
+        <ul class="detail-list">
+          {service.deliverables.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="detail-card">
+        <h2 class="section-h3">How we approach it</h2>
+        <ol class="detail-list detail-list--ordered">
+          {service.approach.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+
+        <h3 class="detail-subheading">Honest next steps</h3>
+        <p class="detail-card__text">{service.nextSteps}</p>
+        <a class="btn-primary" href="#contact">
+          Discuss {service.shortTitle.toLowerCase()} <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {relatedCases.length > 0 && (
+    <section class="section-paper related-work" aria-labelledby="related-work-title">
+      <div class="wrap">
+        <div class="related-work__head">
+          <p class="eyebrow eyebrow--paper">Related public-source engagements</p>
+          <h2 id="related-work-title" class="chapter-h2">Listed work in this area.</h2>
+        </div>
+        <div class="related-work__grid">
+          {relatedCases.map((item) => (
+            <WorkFeature item={item} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <FAQ
+    items={service.faqs}
+    eyebrow="Service questions"
+    heading={`Questions about ${service.shortTitle.toLowerCase()}.`}
+  />
+
+  <EnquiryForm />
+</BaseLayout>
+
+<style>
+  .service-hero {
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .back-link {
+    margin-bottom: 24px;
+  }
+
+  .service-hero__grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .service-hero__title {
+    margin: 14px 0 18px;
+    font-size: clamp(38px, 4.8vw, 68px);
+  }
+
+  .service-hero__lead {
+    margin: 0;
+    color: var(--text-secondary);
+  }
+
+  .service-hero__media {
+    margin: 0;
+  }
+
+  .service-hero__frame {
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--line-light);
+    background: var(--white);
+    aspect-ratio: 3 / 2;
+  }
+
+  .service-hero__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .service-hero__media figcaption {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .service-detail__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .detail-card {
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: 6px;
+    padding: 32px;
+  }
+
+  .detail-card__text {
+    margin: 12px 0 24px;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .detail-subheading {
+    margin: 0 0 12px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--accent-text);
+  }
+
+  .detail-list {
+    margin: 0 0 24px;
+    padding-left: 20px;
+    display: grid;
+    gap: 10px;
+    line-height: 1.55;
+  }
+
+  .related-work {
+    border-top: 1px solid var(--line-light);
+  }
+
+  .related-work__head {
+    margin-bottom: 32px;
+  }
+
+  .related-work__head h2 {
+    margin-top: 12px;
+  }
+
+  .related-work__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  @media (max-width: 960px) {
+    .service-hero__grid,
+    .service-detail__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .related-work__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .detail-card {
+      padding: 22px;
+    }
+
+    .related-work__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,302 @@
+---
+import { WORKFLOW_DEMO } from '../data/home';
+---
+
+<section class="section-dark workflow" aria-labelledby="workflow-title">
+  <div class="wrap">
+    <div class="workflow__header">
+      <div>
+        <p class="eyebrow eyebrow--dark">{WORKFLOW_DEMO.eyebrow}</p>
+        <h2 id="workflow-title" class="chapter-h2 workflow__title">{WORKFLOW_DEMO.headline}</h2>
+        <p class="body-lead workflow__intro">{WORKFLOW_DEMO.intro}</p>
+      </div>
+      <p class="workflow__badge">{WORKFLOW_DEMO.badge}</p>
+    </div>
+
+    <div class="workflow__stage" data-workflow-root>
+      <div class="workflow__steps" role="group" aria-label="Example workflow stages">
+        {WORKFLOW_DEMO.steps.map((step, idx) => (
+          <button
+            type="button"
+            class={`wf-step ${idx === 0 ? 'is-active' : ''}`}
+            data-wf-step={idx}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            <span class="wf-step__num">{step.step}</span>
+            <span class="wf-step__label">{step.label}</span>
+            <span class="wf-step__actor">{step.actor}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="workflow__detail" aria-live="polite" id="workflow-detail-panel">
+        <div class="wf-detail__meta">
+          <span class="wf-detail__badge" id="wf-detail-actor">{WORKFLOW_DEMO.steps[0].actor}</span>
+          <span class="wf-detail__step" id="wf-detail-step">Stage {WORKFLOW_DEMO.steps[0].step} of 06</span>
+        </div>
+        <h3 class="section-h3 wf-detail__title" id="wf-detail-title">{WORKFLOW_DEMO.steps[0].label}</h3>
+        <p class="wf-detail__summary" id="wf-detail-summary">{WORKFLOW_DEMO.steps[0].summary}</p>
+        <div class="wf-detail__boxes">
+          <div class="wf-detail__box">
+            <span class="wf-detail__box-label">Illustrative data</span>
+            <p id="wf-detail-payload">{WORKFLOW_DEMO.steps[0].samplePayload}</p>
+          </div>
+          <div class="wf-detail__box">
+            <span class="wf-detail__box-label">Safety &amp; fallback rule</span>
+            <p id="wf-detail-fallback">{WORKFLOW_DEMO.steps[0].fallbackRule}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="workflow__controls">
+      <button type="button" class="btn-secondary workflow__next" id="wf-next-btn">
+        Advance example stage →
+      </button>
+      <p class="workflow__disclaimer">{WORKFLOW_DEMO.disclaimer}</p>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ steps: WORKFLOW_DEMO.steps }}>
+  (function initWorkflowDemo() {
+    const buttons = Array.from(document.querySelectorAll('[data-wf-step]'));
+    const nextBtn = document.getElementById('wf-next-btn');
+    const actorEl = document.getElementById('wf-detail-actor');
+    const stepEl = document.getElementById('wf-detail-step');
+    const titleEl = document.getElementById('wf-detail-title');
+    const summaryEl = document.getElementById('wf-detail-summary');
+    const payloadEl = document.getElementById('wf-detail-payload');
+    const fallbackEl = document.getElementById('wf-detail-fallback');
+    if (buttons.length === 0 || !titleEl) return;
+
+    let currentIndex = 0;
+
+    function selectStep(index) {
+      currentIndex = index % steps.length;
+      const s = steps[currentIndex];
+      buttons.forEach((btn, i) => {
+        const active = i === currentIndex;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (actorEl) actorEl.textContent = s.actor;
+      if (stepEl) stepEl.textContent = `Stage ${s.step} of 0${steps.length}`;
+      titleEl.textContent = s.label;
+      if (summaryEl) summaryEl.textContent = s.summary;
+      if (payloadEl) payloadEl.textContent = s.samplePayload;
+      if (fallbackEl) fallbackEl.textContent = s.fallbackRule;
+    }
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectStep(idx));
+    });
+
+    nextBtn?.addEventListener('click', () => selectStep(currentIndex + 1));
+  })();
+</script>
+
+<style>
+  .workflow {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .workflow::before {
+    content: "";
+    position: absolute;
+    width: 560px;
+    height: 360px;
+    right: -120px;
+    top: 40px;
+    background: radial-gradient(circle, rgba(255, 122, 56, 0.16) 0%, rgba(255, 122, 56, 0) 70%);
+    pointer-events: none;
+  }
+
+  .workflow__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+
+  .workflow__title {
+    margin: 14px 0 16px;
+  }
+
+  .workflow__intro {
+    color: var(--secondary-dark);
+    margin: 0;
+  }
+
+  .workflow__badge {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 8px 12px;
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    color: var(--accent);
+    background: var(--dark-surface);
+  }
+
+  .workflow__stage {
+    position: relative;
+    background: var(--glass-dark);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid var(--glass-border-dark);
+    box-shadow: var(--glass-highlight-dark), var(--glass-shadow-dark);
+    border-radius: 8px;
+    padding: 28px;
+    display: grid;
+    gap: 28px;
+  }
+
+  .workflow__steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .wf-step {
+    text-align: left;
+    background: var(--dark);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    padding: 16px 14px;
+    min-height: 88px;
+    cursor: pointer;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    transition: border-color var(--fast) var(--ease-out), background-color var(--fast) var(--ease-out);
+  }
+
+  .wf-step:hover {
+    border-color: var(--secondary-dark);
+  }
+
+  .wf-step.is-active {
+    border-color: var(--accent);
+    background: rgba(255, 122, 56, 0.1);
+  }
+
+  .wf-step__num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 12px;
+    color: var(--accent);
+  }
+
+  .wf-step__label {
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--text-on-dark);
+  }
+
+  .wf-step__actor {
+    font-size: 12px;
+    color: var(--secondary-dark);
+  }
+
+  .workflow__detail {
+    border-top: 1px solid var(--line-dark);
+    padding-top: 24px;
+  }
+
+  .wf-detail__meta {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--secondary-dark);
+  }
+
+  .wf-detail__badge {
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+
+  .wf-detail__title {
+    margin-bottom: 10px;
+  }
+
+  .wf-detail__summary {
+    margin: 0 0 20px;
+    color: var(--secondary-dark);
+    max-width: 64ch;
+  }
+
+  .wf-detail__boxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .wf-detail__box {
+    background: var(--dark);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
+    padding: 16px;
+  }
+
+  .wf-detail__box-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sage);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .wf-detail__box p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-on-dark);
+  }
+
+  .workflow__controls {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .workflow__disclaimer {
+    margin: 0;
+    font-size: 12px;
+    color: var(--secondary-dark);
+  }
+
+  @media (max-width: 1024px) {
+    .workflow__steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 680px) {
+    .workflow__stage {
+      padding: 20px;
+    }
+
+    .workflow__steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wf-detail__boxes {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
