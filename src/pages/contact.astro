@@ -4,35 +4,8 @@ import EnquiryForm from '../components/EnquiryForm.astro';
 ---
 
 <BaseLayout
-  title="Contact — AdGrowTech Private Redesign Proposal"
-  description="Private preview enquiry form for the AdGrowTech redesign proposal. Validates locally without transmitting data."
+  title="Discuss a project — AdGrowTech preview"
+  description="Check a sample project enquiry locally and view AdGrowTech’s published business contact details."
 >
-  <section class="section-paper contact-page-hero">
-    <div class="wrap">
-      <p class="eyebrow eyebrow--paper">Contact / Private preview</p>
-      <h1 class="display-h1 contact-page-hero__title">Start with a clear brief.</h1>
-      <p class="body-lead contact-page-hero__lead">
-        This page demonstrates the streamlined enquiry flow. In preview mode, all validation runs
-        locally in your browser and no message is sent.
-      </p>
-    </div>
-  </section>
-
-  <EnquiryForm />
+  <EnquiryForm standalone />
 </BaseLayout>
-
-<style>
-  .contact-page-hero {
-    padding-bottom: 24px;
-  }
-
-  .contact-page-hero__title {
-    margin: 14px 0 18px;
-    font-size: clamp(40px, 5.5vw, 76px);
-  }
-
-  .contact-page-hero__lead {
-    margin: 0;
-    color: var(--text-secondary);
-  }
-</style>

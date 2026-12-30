@@ -2,275 +2,92 @@
 import { PROCESS_STEPS } from '../data/home';
 ---
 
-<section class="section-paper process" id="approach" aria-labelledby="process-title">
-  <div class="wrap">
-    <div class="process__header" data-reveal>
-      <div>
-        <p class="eyebrow eyebrow--paper">{PROCESS_STEPS.eyebrow}</p>
-        <h2 id="process-title" class="chapter-h2 process__title">
-          Clear decisions. <span class="craft-word"><em class="serif-emphasis">Carefully</em><svg class="craft-underline" viewBox="0 0 160 12" fill="none" aria-hidden="true" data-svg-draw><path d="M2 9 C48 3, 112 3, 158 8" stroke="#A33E11" stroke-width="2.2" stroke-linecap="round" /></svg></span> executed.
-        </h2>
-      </div>
-      <p class="process__note">{PROCESS_STEPS.note}</p>
-    </div>
-
-    <div class="process__timeline">
-      <div class="process__progress-track" aria-hidden="true">
-        <span class="process__progress-fill" id="process-progress-fill"></span>
-      </div>
-
-      <ol class="process__list">
-        {PROCESS_STEPS.stages.map((stage, idx) => (
-          <li
-            class="process__item"
-            style={`transition-delay: ${idx * 80}ms;`}
-            data-process-item={idx}
-            data-reveal
-          >
-            <div class="process__marker" aria-hidden="true">
-              <span class="process__node-dot">
-                <span class="mono-label">{stage.number}</span>
-              </span>
-            </div>
-
-            <div class="process__body">
-              <h3 class="section-h3 process__item-title">{stage.title}</h3>
-              <p class="process__item-desc">{stage.description}</p>
-            </div>
-
-            <div class="process__output">
-              <span class="process__output-label mono-label">Output</span>
-              <span class="process__output-val">
-                {stage.output.replace(/^Proposed output:\s*/i, '')}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </div>
+<section id="approach" class="chapter wrap">
+  <p class="kicker">Proposed process</p>
+  <h2>What you review at each step</h2>
+  <ol>
+    {PROCESS_STEPS.map((s, i) => (
+      <li data-motion="rule" style={'--delay:' + i * 50 + 'ms'}>
+        <span>
+          0{i + 1} / {s.title}
+        </span>
+        <h3>{s.output}</h3>
+        <p>{s.description}</p>
+      </li>
+    ))}
+  </ol>
 </section>
-
-<script>
-  (function initProcessProgress() {
-    const section = document.getElementById('approach');
-    const fill = document.getElementById('process-progress-fill');
-    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-process-item]'));
-    if (!section || !fill) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      fill.style.transform = 'scaleX(1)';
-      items.forEach((el) => el.classList.add('is-lit'));
-      return;
-    }
-
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.55, 220);
-      const progress = Math.max(0.2, Math.min(1, raw));
-      fill.style.transform = `scaleX(${progress.toFixed(3)})`;
-      items.forEach((el, idx) => {
-        const threshold = (idx + 1) / (items.length + 0.5);
-        el.classList.toggle('is-lit', progress >= threshold - 0.12);
-      });
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    update();
-  })();
-</script>
-
 <style>
-  .process__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 48px;
-  }
-
-  .process__title {
-    margin-top: 12px;
-  }
-
-  .craft-word {
-    display: inline-block;
-    vertical-align: top;
-  }
-
-  .process__note {
-    margin: 0;
-    font-size: 13px;
-    color: var(--text-secondary);
-    max-width: 36ch;
-  }
-
-  .process__timeline {
-    position: relative;
-  }
-
-  .process__progress-track {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 20px;
-    height: 1px;
-    background: var(--line-light);
-    overflow: hidden;
-    z-index: 0;
-  }
-
-  .process__progress-fill {
-    position: absolute;
-    inset: 0;
-    background: var(--accent-text);
-    transform-origin: left center;
-    transform: scaleX(0.25);
-    transition: transform 140ms linear;
-  }
-
-  .process__list {
-    position: relative;
-    z-index: 1;
+  ol {
     list-style: none;
-    margin: 0;
+    margin: 52px 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
+    grid-template-columns: repeat(4, 1fr);
   }
-
-  .process__item {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-right: 28px;
-    padding-left: 24px;
-    border-left: 1px solid var(--line-light);
-  }
-
-  .process__item:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .process__item:last-child {
-    padding-right: 0;
-  }
-
-  .process__marker {
-    margin-bottom: 24px;
-  }
-
-  .process__node-dot {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: var(--paper);
-    border: 1px solid var(--line-light);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-secondary);
-    font-weight: 700;
-    transition: border-color 220ms var(--ease-out), background-color 220ms var(--ease-out), color 220ms var(--ease-out);
-  }
-
-  .process__item.is-lit .process__node-dot,
-  .process__item:hover .process__node-dot {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--paper);
-  }
-
-  .process__item:first-child.is-lit .process__node-dot {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--ink);
-  }
-
-  .process__body {
-    margin-bottom: 24px;
-  }
-
-  .process__item-title {
-    margin-bottom: 10px;
-  }
-
-  .process__item-desc {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.58;
-    color: var(--text-secondary);
-  }
-
-  .process__output {
-    padding-top: 14px;
+  li {
+    padding: 24px 24px 0 0;
+    position: relative;
     border-top: 1px solid var(--line-light);
-    display: grid;
-    gap: 4px;
   }
-
-  .process__output-label {
+  li:before {
+    content: '';
+    width: 48px;
+    height: 3px;
+    background: var(--accent-text);
+    position: absolute;
+    top: -2px;
+    left: 0;
+    transform-origin: left;
+  }
+  span {
+    font-weight: 700;
+    font-size: 14px;
     color: var(--accent-text);
-    font-weight: 700;
   }
-
-  .process__output-val {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink);
+  h3 {
+    font-size: clamp(22px, 1.8vw, 29px);
+    margin: 18px 0 12px;
+    letter-spacing: -0.04em;
   }
-
-  @media (max-width: 960px) {
-    .process__progress-track {
-      display: none;
+  p {
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    li.arrived:before {
+      animation: extend 0.22s var(--ease-out) var(--delay) backwards;
     }
-
-    .process__list {
-      grid-template-columns: 1fr;
-      gap: 0;
+  }
+  @keyframes extend {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @media (max-width: 940px) {
+    ol {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 36px;
+    }
+  }
+  @media (max-width: 600px) {
+    ol {
+      display: block;
+      margin-top: 30px;
+    }
+    li {
+      padding: 0 0 24px 20px;
+      border: 0;
       border-left: 1px solid var(--line-light);
-      margin-left: 20px;
     }
-
-    .process__item {
-      position: relative;
-      padding: 0 0 32px 32px;
-      border-left: 0;
-    }
-
-    .process__item:first-child {
-      padding-left: 32px;
-    }
-
-    .process__item:last-child {
-      padding-bottom: 0;
-    }
-
-    .process__marker {
-      position: absolute;
-      left: -20px;
+    li:before {
       top: 0;
-      margin-bottom: 0;
+      left: -1px;
+      width: 3px;
+      height: 24px;
     }
-
-    .process__body {
-      margin-bottom: 14px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .process__progress-fill {
-      transform: scaleX(1) !important;
-      transition: none;
+    h3 {
+      margin: 8px 0;
     }
   }
 </style>

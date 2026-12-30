@@ -4,65 +4,41 @@ export interface ServicePillar {
   shortTitle: string;
   title: string;
   homeSummary: string;
-  ctaLabel: string;
-  eyebrow: string;
-  headline: string;
-  intro: string;
-  clientProblem: string;
   deliverables: string[];
   approach: string[];
   nextSteps: string;
-  visualType: 'growth-svg' | 'photo' | 'systems-svg';
-  visualSrc: string;
-  visualAlt: string;
-  visualCaption: string;
-  visualDecorative: boolean;
   faqs: { q: string; a: string }[];
 }
-
 export const SERVICES: ServicePillar[] = [
   {
     slug: 'growth-marketing',
     number: '01',
     shortTitle: 'Growth marketing',
-    title: 'Grow demand.',
+    title: 'Help customers find us.',
     homeSummary:
-      'Plan campaigns, improve discoverability, build better customer journeys and measure what matters. Includes digital strategy, SEO/local SEO, paid search/social, content/social, email, analytics and CRO.',
-    ctaLabel: 'Explore growth marketing',
-    eyebrow: '01 / Demand generation',
-    headline: 'Grow demand with measurable channel discipline.',
-    intro:
-      'We connect search visibility, paid acquisition, social content and conversion tracking so marketing effort compounds instead of fragmenting across disconnected vendors.',
-    clientProblem:
-      'Many growing teams run ads, post on social and update their site in silos—making it hard to see which channel actually drives qualified enquiries.',
+      'Start with what people search for. Connect the words in an ad or search result to a page that answers the same question.',
     deliverables: [
-      'Digital growth strategy and channel prioritization',
-      'Technical, on-page and local SEO',
-      'Paid search and paid social campaign management',
-      'Social media and editorial content planning',
-      'Email lifecycle communication',
-      'Analytics instrumentation and conversion rate optimization (CRO)',
+      'Search and local SEO',
+      'Paid search and social campaigns',
+      'Content and social media planning',
+      'Email marketing',
+      'Analytics and conversion testing',
     ],
     approach: [
-      'Audit existing search visibility, analytics tracking and enquiry paths before increasing spend.',
-      'Align messaging across ads, landing pages and social channels around a single buyer action.',
-      'Review channel performance against qualified enquiries rather than vanity impressions.',
+      'Check how people find the site and where enquiries start.',
+      'Choose one audience and match the landing page to their search.',
+      'Compare qualified enquiries across channels before changing spend.',
     ],
     nextSteps:
-      'Share your current website, active channels and primary market. We will propose a focused diagnostic before recommending ongoing retainers.',
-    visualType: 'growth-svg',
-    visualSrc: '/assets/graphics/growth-pattern.svg',
-    visualAlt: '',
-    visualCaption: 'Capability illustration · Conceptual growth trajectory',
-    visualDecorative: true,
+      'For a first conversation, bring your current website and the market you want to reach.',
     faqs: [
       {
-        q: 'Do you manage both organic search and paid campaigns?',
-        a: 'Yes. SEO, local search, paid search and paid social are planned together so landing pages and messaging reinforce each other.',
+        q: 'How do search and paid campaigns fit together?',
+        a: 'Search terms can guide both the content on a page and the ads that lead to it. Separate channel reporting helps show which visits become enquiries.',
       },
       {
-        q: 'How is performance reported?',
-        a: 'Reporting focuses on agreed lead, traffic and conversion metrics configured in your own analytics property—never vanity screenshots.',
+        q: 'What would we measure?',
+        a: 'For a local service, a useful starting point might be completed enquiry forms and the share that become relevant conversations.',
       },
     ],
   },
@@ -70,43 +46,31 @@ export const SERVICES: ServicePillar[] = [
     slug: 'digital-products',
     number: '02',
     shortTitle: 'Digital products',
-    title: 'Build digital experiences.',
+    title: 'Build a website or app.',
     homeSummary:
-      'Create websites, e-commerce experiences and applications that are practical to use and ready to grow. Includes websites, landing pages, CMS, commerce, custom web/mobile apps and API/payment integrations.',
-    ctaLabel: 'Explore digital products',
-    eyebrow: '02 / Web & application engineering',
-    headline: 'Build digital experiences that load fast and convert clearly.',
-    intro:
-      'From focused marketing websites and online storefronts to custom web applications and integrations, we design and engineer products people can actually use.',
-    clientProblem:
-      'Slow templates, unclear navigation and brittle integrations quietly leak demand that your marketing team worked hard to earn.',
+      'Map the steps from a first visit to a purchase, booking or enquiry. Design the screens and connect the systems that support each step.',
     deliverables: [
-      'Custom marketing websites and campaign landing pages',
-      'E-commerce storefronts and product discovery UX',
-      'CMS setup for straightforward team editing',
-      'Custom web and mobile application development',
-      'Payment gateway, CRM and third-party API integrations',
+      'Websites and landing pages',
+      'E-commerce storefronts',
+      'Content management systems',
+      'Web and mobile apps',
+      'Payment and API integrations',
     ],
     approach: [
-      'Start with information architecture, content hierarchy and mobile usability before visual polish.',
-      'Build clean, semantic, accessible frontends with measurable Core Web Vitals.',
-      'Document architecture, hosting and handoff so your team owns the codebase.',
+      'Identify the most frequent customer tasks and what the team needs to edit.',
+      'Prototype a complete journey on mobile and desktop.',
+      'Test the approved build with realistic content, including errors and empty states.',
     ],
     nextSteps:
-      'Tell us whether you need a new website, an e-commerce rebuild or a custom application, and what systems it needs to connect with.',
-    visualType: 'photo',
-    visualSrc: '/assets/photos/working-detail.webp',
-    visualAlt: 'Hands using a laptop at a white desk with a plant',
-    visualCaption: 'Illustrative editorial photo · Not client work',
-    visualDecorative: false,
+      'Bring a task customers struggle with and a list of systems the product needs to connect to.',
     faqs: [
       {
-        q: 'Can you integrate with our existing CRM or payment provider?',
-        a: 'Yes. API and payment gateway integrations are scoped alongside the product build so data flows reliably from day one.',
+        q: 'Can we keep our payment provider?',
+        a: 'That depends on the platform, its integration options and the checkout requirements. Check compatibility before deciding on a rebuild.',
       },
       {
-        q: 'Will our team be able to update content after launch?',
-        a: 'Yes. We structure content and CMS collections cleanly so routine updates do not require developer intervention.',
+        q: 'Who can edit pages after launch?',
+        a: 'A CMS can give your team control over selected fields. Specify who needs editing access and which changes require review.',
       },
     ],
   },
@@ -114,48 +78,31 @@ export const SERVICES: ServicePillar[] = [
     slug: 'ai-automation',
     number: '03',
     shortTitle: 'AI automation',
-    title: 'Automate the repeated.',
+    title: 'Route enquiries to the right person.',
     homeSummary:
-      'Connect workflows, help respond to enquiries and reduce manual handoffs where appropriate. Includes AI agents/chatbots, WhatsApp lead routing, CRM integrations, document/data processing, voice AI and API automation.',
-    ctaLabel: 'Explore AI automation',
-    eyebrow: '03 / Intelligent workflows',
-    headline: 'Automate repeated handoffs with clear human oversight.',
-    intro:
-      'Practical workflow automation connects your enquiry channels, CRM and internal tools—removing repetitive copy-paste work while keeping people in control of customer commitments.',
-    clientProblem:
-      'Leads arrive across web forms, WhatsApp and email, then wait hours for manual qualification, routing and CRM entry.',
+      'Connect incoming messages to the tools your team uses. Define which details to check, where to send a request and who should approve a reply.',
     deliverables: [
-      'AI agents and bounded customer-support assistants',
-      'WhatsApp lead routing and initial qualification',
-      'CRM synchronization and pipeline updates',
-      'Document and structured data processing workflows',
-      'Voice AI and custom API automation pipelines',
+      'WhatsApp enquiry routing',
+      'AI assistants and chatbots',
+      'CRM updates',
+      'Document processing',
+      'Voice AI and API automation',
     ],
     approach: [
-      'Map the actual manual bottleneck first—only automate steps with clear inputs and fallback rules.',
-      'Build validation, human review checkpoints and audit logs into every workflow.',
-      'Test edge cases in staging before connecting live customer channels.',
+      'Trace one repetitive task from the original message to the final record.',
+      'Define approval points and the fallback for a missing or ambiguous detail.',
+      'Test with sample messages before connecting a live channel.',
     ],
-    nextSteps:
-      'Describe one repetitive workflow in your sales or operations process. We will outline where automation helps and where human review should stay.',
-    visualType: 'systems-svg',
-    visualSrc: '/assets/graphics/systems-pattern.svg',
-    visualAlt: '',
-    visualCaption: 'Capability illustration · Three-step systems flow',
-    visualDecorative: true,
+    nextSteps: 'Describe one manual handoff and the decisions a person needs to keep making.',
     faqs: [
       {
-        q: 'Do AI workflows replace human approval on client replies?',
-        a: 'Not by default. We design workflows with explicit human review and escalation paths whenever pricing, commitments or sensitive data are involved.',
+        q: 'Who approves a reply?',
+        a: 'In the proposed example, a studio lead reviews the draft. Your team can define which actions need approval.',
       },
       {
-        q: 'What channels can be connected?',
-        a: 'Web enquiry forms, WhatsApp Business, email inboxes, CRMs and internal spreadsheets or databases via documented APIs.',
+        q: 'What happens if information is missing?',
+        a: 'The workflow can ask for the missing detail or route the request to a person for review.',
       },
     ],
   },
 ];
-
-export function getServiceBySlug(slug: string): ServicePillar | undefined {
-  return SERVICES.find((s) => s.slug === slug);
-}

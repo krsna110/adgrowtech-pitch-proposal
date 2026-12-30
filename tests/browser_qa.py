@@ -1,225 +1,246 @@
-"""Browser QA suite for the built static Astro site (dist/)."""
+"""Serve and exercise the static proposal locally. No business-site requests."""
+import functools
 import os
-import pathlib
-import subprocess
-import sys
+from pathlib import Path
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from threading import Thread
+from urllib.parse import urlsplit
+
 from playwright.sync_api import sync_playwright
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "design-planning" / "after"
 DIST = ROOT / "dist"
-SHOTS = ROOT / "docs" / "qa-screenshots"
-SHOTS.mkdir(parents=True, exist_ok=True)
-
-ROUTES = [
-    "/",
-    "/work/",
-    "/work/homely-decor/",
-    "/work/janta-kumari/",
-    "/work/frozen-bottle/",
-    "/services/",
-    "/services/growth-marketing/",
-    "/services/digital-products/",
-    "/services/ai-automation/",
-    "/about/",
-    "/contact/",
-]
-
-VIEWPORTS = [
-    ("desktop-1440", 1440, 900, "no-preference"),
-    ("tablet-1024", 1024, 768, "no-preference"),
-    ("tablet-768", 768, 1024, "no-preference"),
-    ("mobile-390", 390, 844, "no-preference"),
-    ("mobile-375", 375, 812, "no-preference"),
-    ("mobile-320", 320, 640, "no-preference"),
-    ("reduced-1440", 1440, 900, "reduce"),
-    ("reduced-390", 390, 844, "reduce"),
-]
+BASE = os.environ.get("PITCH_BASE", "").rstrip("/")
+ROUTES = ["/" + str(p.relative_to(DIST)).replace(chr(92), "/").removesuffix("index.html")
+          for p in DIST.rglob("*.html")]
+WIDTHS = {1440: 900, 1024: 768, 768: 1024, 430: 932, 390: 844, 360: 800, 320: 640}
 
 
-def main():
-    if not DIST.exists():
-        raise RuntimeError(f"Build output not found at {DIST}. Run `npm run build` first.")
+class Handler(SimpleHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
 
-    server = subprocess.Popen(
-        [sys.executable, "-m", "http.server", "4321", "--bind", "127.0.0.1", "--directory", str(DIST)],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    base_url = "http://127.0.0.1:4321"
+    def handle(self):
+        # Browsers close idle keep-alive sockets when the test destroys a page.
+        try:
+            super().handle()
+        except (ConnectionResetError, ConnectionAbortedError, BrokenPipeError):
+            pass
 
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(
-                executable_path=os.environ.get("CHROMIUM_BINARY") or None,
-                args=["--no-sandbox"],
-            )
+    def log_message(self, *_):
+        pass
 
-            # 1. Route & responsive checks
-            for name, width, height, reduced in VIEWPORTS:
-                page = browser.new_page(
-                    viewport={"width": width, "height": height},
-                    device_scale_factor=1,
-                    reduced_motion=reduced,
-                )
-                errors = []
-                external_requests = []
-                page.on("pageerror", lambda err: errors.append(f"pageerror: {err}"))
-                page.on(
-                    "console",
-                    lambda msg: errors.append(f"console.{msg.type}: {msg.text}")
-                    if msg.type == "error"
-                    else None,
-                )
-                page.on(
-                    "request",
-                    lambda req: external_requests.append(req.url)
-                    if not req.url.startswith(base_url) and not req.url.startswith("data:")
-                    else None,
-                )
+    def translate_path(self, path):
+        return super().translate_path(path.removeprefix(BASE))
 
-                routes_to_check = ROUTES if name in ("desktop-1440", "mobile-390") else ["/"]
-                for route in routes_to_check:
-                    resp = page.goto(f"{base_url}{route}", wait_until="networkidle")
-                    assert resp and resp.status == 200, f"{name} {route} returned {resp.status if resp else None}"
-                    page.evaluate("document.fonts.ready")
-                    # Scroll through page so lazy-loaded images load and reveal observers fire
-                    page.evaluate("""async () => {
-                      const h = document.body.scrollHeight;
-                      for (let y = 0; y <= h; y += 600) {
-                        window.scrollTo(0, y);
-                        await new Promise(r => setTimeout(r, 40));
-                      }
-                      window.scrollTo(0, 0);
-                    }""")
-                    page.wait_for_load_state("networkidle")
-                    page.wait_for_timeout(250)
+    def send_error(self, code, message=None, explain=None):
+        if code != 404:
+            return super().send_error(code, message, explain)
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html")
+        self.send_header("Connection", "close")
+        self.end_headers()
+        self.wfile.write((DIST / "404.html").read_bytes())
 
-                    metrics = page.evaluate(
-                        """() => {
-                          const overflow = document.documentElement.scrollWidth > window.innerWidth;
-                          const imagesOk = [...document.images].every(i => i.complete && i.naturalWidth > 0);
-                          const h1Count = document.querySelectorAll('h1').length;
-                          const manrope = document.fonts.check('700 24px "AG Manrope"');
-                          const inter = document.fonts.check('400 16px "AG Inter"');
-                          const noindex = document.querySelector('meta[name="robots"]')?.getAttribute('content') || '';
-                          const emptyLinks = [...document.querySelectorAll('a')].filter(a => a.getAttribute('href') === '#').length;
-                          return { overflow, imagesOk, h1Count, manrope, inter, noindex, emptyLinks };
-                        }"""
-                    )
-                    assert not metrics["overflow"], f"Horizontal overflow on {name} {route}: {metrics}"
-                    assert metrics["imagesOk"], f"Broken image on {name} {route}: {metrics}"
-                    assert metrics["h1Count"] == 1, f"Expected 1 H1 on {name} {route}, got {metrics['h1Count']}"
-                    assert metrics["manrope"] and metrics["inter"], f"Fonts missing on {name} {route}: {metrics}"
-                    assert "noindex" in metrics["noindex"], f"Missing noindex on {name} {route}"
-                    assert metrics["emptyLinks"] == 0, f"Found # link on {name} {route}"
 
-                    if route == "/" and name in ("desktop-1440", "mobile-390", "mobile-320", "reduced-390"):
-                        canvas_vis = page.evaluate(
-                            "getComputedStyle(document.getElementById('signal-canvas')).visibility"
-                        )
-                        if reduced == "reduce":
-                            assert canvas_vis == "hidden", f"Canvas should be hidden in reduced motion on {name}"
-                        page.screenshot(path=str(SHOTS / f"home-{name}.png"), full_page=False)
-                        if name in ("desktop-1440", "mobile-390"):
-                            page.screenshot(path=str(SHOTS / f"home-{name}-full.png"), full_page=True)
+def check(browser, url, evidence):
+    errors = []
+    links = set()
+    captures = OUT / ("base" if BASE else "root") / browser.browser_type.name
+    captures.mkdir(parents=True, exist_ok=True)
+    print(browser.browser_type.name, browser.version, BASE, flush=True)
 
-                assert not errors, f"Errors on {name}: {errors}"
-                assert not external_requests, f"Unexpected external requests on {name}: {external_requests}"
-                page.close()
-                print(f"PASS viewport {name}")
+    def page_at(w, **kwargs):
+        page = browser.new_page(viewport={"width": w, "height": WIDTHS[w]}, **kwargs)
+        page.set_default_timeout(5000)
+        page.on("requestfailed", lambda r: print("Request failed",r.url,r.failure,flush=True))
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: errors.append(r.url) if r.status >= 400 and
+                not r.url.endswith("/missing/") else None)
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(url + "/")
+                   else (errors.append(r.request.url), r.abort()))
+        return page
 
-            # 2. Interactive flow tests (desktop + mobile menu)
-            page = browser.new_page(viewport={"width": 1440, "height": 900})
-            form_requests = []
-            page.on("request", lambda req: form_requests.append(req.url) if req.method != "GET" else None)
+    for w in ([] if os.getenv("FLOW_ONLY") else WIDTHS):
+        page = page_at(w, has_touch=w <= 768)
+        for path in ROUTES:
+            resp = page.goto(url + path)
+            assert resp.status == 200, (w, path)
+            page.evaluate("document.fonts.ready")
+            page.evaluate("Promise.all([...document.images].map(i=>i.decode()))")
+            assert page.locator("h1").count() == 1
+            assert "noindex" in page.locator('meta[name=robots]').get_attribute("content")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (w, path)
+            page.wait_for_function("""[...document.images].every(i=>i.naturalWidth>0)
+                && [...document.fonts].some(f=>f.family.includes('Manrope')&&f.status==='loaded')
+                && [...document.fonts].some(f=>f.family.includes('Inter')&&f.status==='loaded')""")
+            for href in page.locator("a").evaluate_all("els=>els.map(e=>e.href)"):
+                assert href and not href.endswith("#")
+                if href.startswith(url + "/"):
+                    links.add(href[len(url):])
+                else:
+                    assert href.startswith("https://www.adgrowtech.com/"), href
+            if evidence and (w in (1440, 768, 390) or path == "/"):
+                if path == "/":
+                    page.wait_for_timeout(1300)
+                    page.screenshot(path=captures / f"hero-{w}.png")
+                name = path.strip("/").replace("/", "-") or "home"
+                page.screenshot(path=captures / f"{name}-{w}.jpg", quality=91, full_page=True)
+        page.close()
+        print(w, len(ROUTES), "documents passed", flush=True)
+    page = page_at(1440)
+    for link in sorted(links):
+        parts = urlsplit(link)
+        assert parts.path in ROUTES, link
+        if parts.fragment:
+            page.goto(url + link)
+            assert page.locator("#" + parts.fragment).count() == 1, link
+    print(len(links), "local paths and fragments checked", flush=True)
+    assert page.goto(url + "/missing/").status == 404
+    assert "Page Not Found" in page.title()
+    page.goto(url + "/")
+    assert page.locator(".record").count() == 3
+    canvas = page.locator(".art canvas")
+    def snapshot():
+        return canvas.evaluate("el => el.toDataURL()")
+    def expect_movement():
+        page.wait_for_function(
+            "previous => document.querySelector('.art canvas').toDataURL() !== previous",
+            arg=snapshot(),
+        )
+    def expect_still():
+        before = snapshot()
+        page.wait_for_timeout(250)
+        assert snapshot() == before
 
-            # AI workflow demo step interaction
-            page.goto(f"{base_url}/", wait_until="networkidle")
-            page.click('[data-wf-step="2"]')
-            page.wait_for_timeout(180)
-            wf_title = page.text_content("#wf-detail-title")
-            assert wf_title == "Qualify / route", f"Unexpected workflow title: {wf_title}"
-            page.click("#wf-next-btn")
-            page.wait_for_timeout(180)
-            wf_title_next = page.text_content("#wf-detail-title")
-            assert wf_title_next == "Draft response", f"Unexpected next workflow title: {wf_title_next}"
+    expect_movement()
+    page.click(".signal-toggle")
+    expect_still()
+    page.click(".signal-toggle")
+    expect_movement()
+    page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
+    page.wait_for_timeout(350)
+    expect_still()
+    page.evaluate("window.scrollTo(0,0)")
+    expect_movement()
+    page.emulate_media(reduced_motion="reduce")
+    canvas.wait_for(state="hidden")
+    assert page.locator(".signal-field").is_visible()
+    page.emulate_media(reduced_motion="no-preference")
+    canvas.wait_for(state="visible")
+    expect_movement()
+    page.goto(url + "/")
+    print("PASS wave playback, pause, offscreen and runtime preference", flush=True)
+    if browser.browser_type.name == "webkit":
+        # Windows WebKit skips ordinary links in the default tab cycle.
+        page.locator(".skip-link").focus()
+    else:
+        page.keyboard.press("Tab")
+    assert page.locator(".skip-link").evaluate("e=>e===document.activeElement")
+    page.keyboard.press("Enter")
+    assert page.evaluate("document.activeElement.id") == "main-content"
+    for i in range(3):
+        page.locator(".discipline").nth(i).focus()
+        page.wait_for_function("""index => {
+          const values = [...document.querySelectorAll('.lane')].map(l => +getComputedStyle(l).opacity);
+          return values[index] === 1 && values.every((v,j) => j === index || v <= 0.231);
+        }""", arg=i)
+        opacity = page.locator(".lane").evaluate_all("ls=>ls.map(l=>+getComputedStyle(l).opacity)")
+        assert opacity[i] == 1 and sum(opacity) < 2, opacity
+    page.locator(".service summary").nth(1).press("Enter")
+    assert page.locator(".service details").nth(1).evaluate("d=>d.open")
+    for i in range(6):
+        page.locator("[data-wf-step]").nth(i).click()
+        assert page.inner_text("#current-step h3").startswith(f"0{i+1}")
+    page.click("#wf-next-btn")
+    assert page.inner_text("#current-step h3").startswith("01")
+    faq = page.locator("details:has(>p)").first
+    faq.locator("summary").press("Space")
+    assert faq.locator("p").is_visible()
+    page.emulate_media(reduced_motion="reduce")
+    page.wait_for_function("document.getAnimations().length===0", timeout=500)
+    page.goto(url + "/work/")
+    for i, count in enumerate([6, 4, 2, 3, 6]):
+        page.locator("[data-filter]").nth(i % 4).press("Enter")
+        assert page.locator(".record:visible").count() == count
+    page.close()
 
-            # FAQ toggle
-            first_faq = page.locator(".faq__question").first
-            first_faq.click()
-            assert first_faq.get_attribute("aria-expanded") == "true", "FAQ did not expand"
+    mobile = page_at(390, reduced_motion="reduce")
+    mobile.goto(url + "/")
+    assert mobile.evaluate("document.getAnimations().length") == 0
+    assert mobile.locator(".art canvas").is_hidden()
+    assert mobile.locator(".signal-toggle").is_hidden()
+    mobile.click(".menu-toggle")
+    assert mobile.locator("dialog").is_visible()
+    mobile.screenshot(path=captures / "menu.png")
+    for _ in range(9):
+        mobile.keyboard.press("Tab")
+        assert mobile.evaluate("document.activeElement===document.body || !!document.activeElement.closest('dialog')")
+    mobile.keyboard.press("Escape")
+    assert not mobile.locator("dialog").is_visible()
+    assert mobile.evaluate("document.activeElement.className") == "menu-toggle"
+    mobile.click(".menu-toggle")
+    mobile.click("dialog a[href$='/work/']")
+    mobile.wait_for_url(url + "/work/")
+    mobile.close()
 
-            # Horizontal Work Showcase controls
-            assert page.text_content("#showcase-counter") == "01 / 06"
-            page.click("#showcase-next")
-            page.wait_for_timeout(450)
-            assert page.text_content("#showcase-counter") == "02 / 06", "Showcase did not advance"
-            assert not page.locator("#showcase-prev").is_disabled()
+    for js in [False, True]:
+        page = page_at(390, java_script_enabled=js)
+        page.goto(url + "/")
+        if not js:
+            assert page.locator("#primary").is_visible()
+            assert page.locator(".step:visible").count() == 6
+            assert page.locator(".signal-field").is_visible()
+            page.locator("details:has(>p) summary").first.click()
+            assert page.locator("details:has(>p) p").first.is_visible()
+        for route in ["/", "/contact/"]:
+            page.goto(url + route)
+            assert page.locator("form").count() == 0
+            attempts = []
 
-            # Rapid scroll test: jump to bottom and verify no [data-reveal] stays hidden
-            page.goto(f"{base_url}/", wait_until="networkidle")
-            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(450)
-            hidden_reveals = page.evaluate(
-                """() => [...document.querySelectorAll('[data-reveal]')].filter(el => getComputedStyle(el).opacity === '0').length"""
-            )
-            assert hidden_reveals == 0, f"Found {hidden_reveals} hidden [data-reveal] after rapid scroll"
+            def intercept(r):
+                attempts.append(r.request.url)
+                r.abort()
 
-            # Work filter test
-            page.goto(f"{base_url}/work/", wait_until="networkidle")
-            page.click('[data-filter="digital-products"]')
-            visible_cards = page.locator(".work-grid__item:visible").count()
-            assert visible_cards == 2, f"Expected 2 digital-products cases, got {visible_cards}"
-
-            # Contact form validation & zero transmission
-            page.goto(f"{base_url}/contact/", wait_until="networkidle")
-            page.click(".form-submit")
-            status_err = page.text_content("#form-status")
-            assert "Please review" in (status_err or ""), f"Expected validation error, got {status_err}"
-
-            page.fill("#f-name", "Test Reviewer")
-            page.fill("#f-email", "reviewer@example.com")
-            page.select_option("#f-interest", "ai-automation")
-            page.fill("#f-message", "Reviewing local validation for the private pitch preview.")
-            page.click(".form-submit")
-            status_ok = page.text_content("#form-status")
-            assert "Preview validated; nothing sent." in (status_ok or ""), f"Unexpected success text: {status_ok}"
-            assert len(form_requests) == 0, f"Form sent non-GET request: {form_requests}"
-
-            # 404 check
-            resp_404 = page.goto(f"{base_url}/does-not-exist", wait_until="networkidle")
-            assert resp_404 and resp_404.status == 404, f"Expected 404, got {resp_404.status if resp_404 else None}"
-            page.close()
-
-            # Mobile menu open/Escape close
-            mpage = browser.new_page(viewport={"width": 390, "height": 844})
-            mpage.goto(f"{base_url}/", wait_until="networkidle")
-            mpage.click(".menu-toggle")
-            assert not mpage.locator("#mobile-nav-drawer").is_hidden()
-            mpage.keyboard.press("Escape")
-            assert mpage.locator("#mobile-nav-drawer").is_hidden()
-            mpage.close()
-
-            # JS-disabled visibility & overflow check
-            nojs_ctx = browser.new_context(java_script_enabled=False, viewport={"width": 1440, "height": 900})
-            nojs_page = nojs_ctx.new_page()
-            nojs_page.goto(f"{base_url}/", wait_until="load")
-            nojs_metrics = nojs_page.evaluate(
-                """() => ({
-                  overflow: document.documentElement.scrollWidth > window.innerWidth,
-                  hiddenReveals: [...document.querySelectorAll('[data-reveal]')].filter(el => getComputedStyle(el).opacity === '0').length,
-                  svgVisible: getComputedStyle(document.querySelector('.signal-field')).backgroundImage.includes('signal-field.svg')
-                })"""
-            )
-            assert not nojs_metrics["overflow"] and nojs_metrics["hiddenReveals"] == 0 and nojs_metrics["svgVisible"], nojs_metrics
-            nojs_ctx.close()
-
-            browser.close()
-            print("PASS all interactive, route, accessibility, and zero-transmission checks")
-    finally:
-        server.terminate()
-        server.wait(timeout=5)
+            page.route("**/*", intercept)
+            if js:
+                page.click(".form-submit")
+                assert page.locator("[aria-invalid=true]").count() == 4
+                assert page.evaluate("document.activeElement.id") == "f-name"
+                page.screenshot(path=captures / "errors.png")
+                page.fill("#f-name", "Sample")
+                page.fill("#f-email", "invalid")
+                page.select_option("#f-interest", "not-sure")
+                page.fill("#f-message", "A synthetic preview enquiry.")
+                page.press("#f-email", "Enter")
+                assert page.evaluate("document.activeElement.id") == "f-email"
+                page.fill("#f-email", "sample@example.invalid")
+                page.click(".form-submit")
+                assert page.inner_text("#form-status") == "Preview validated; nothing sent."
+                page.click("#form-reset-btn")
+                assert not page.input_value("#f-name")
+            else:
+                assert page.locator("#f-name").is_disabled()
+                assert page.locator(".form-submit").is_disabled()
+                page.keyboard.press("Enter")
+            page.wait_for_timeout(100)
+            assert page.url == url + route and not attempts, attempts
+            page.unroute("**/*", intercept)
+        page.close()
+    assert not errors, errors
+    print("PASS navigation, filters, workflow, FAQ, reduced motion, no-script and local validation", flush=True)
 
 
 if __name__ == "__main__":
-    main()
+    assert len(ROUTES) == 15, "Build all 15 pages first"
+    handler = functools.partial(Handler, directory=str(DIST))
+    ThreadingHTTPServer.request_queue_size = 128
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as pw:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            for engine in os.environ.get("ENGINES", "chromium").split(","):
+                browser = getattr(pw, engine).launch()
+                check(browser, f"http://127.0.0.1:{server.server_port}{BASE}", engine == "chromium" and not BASE)
+                browser.close()
+        finally:
+            server.shutdown()

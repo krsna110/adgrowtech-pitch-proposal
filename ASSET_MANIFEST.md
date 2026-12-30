@@ -25,6 +25,12 @@ No download from photobanks that prohibit distributing raw media templates; thes
 - starter/tokens.css: proposed color, font and timing tokens. Adjust asset paths for framework.
 - ART_DIRECTION_PREVIEW.html and docs/ART_DIRECTION_*.png: original private visual studies, NOT a finished website. Included for internal pitch development. Keep instructional labels out of the actual production layout when approved.
 
+## Concept A implementation
+
+The homepage uses an original animated 2D field in src/lib/signal.ts with inline SVG fallback in src/components/SignalField.astro. The existing Canvas starter, static field file and capability motifs remain kit references. The About photograph is the credited studio-desk.webp illustration. Inter and Manrope are the only fonts requested by the pages. The previously added Instrument Serif italic font and its OFL remain together under public/assets/fonts for provenance.
+
+The design-planning/before directory contains private comparative screenshots, including the original business website. Keep all audit and QA captures outside the published output.
+
 ## Audit evidence
 docs/audit-evidence/01-home.jpg through 06-ai-solutions.jpg: screenshots of the live AdGrowTech site captured on 30 Dec 2026, used strictly for comparative audit/reference. Do not deploy screenshots or use them as client work imagery. Source https://www.adgrowtech.com/. Keep these outside the web public folder.
 

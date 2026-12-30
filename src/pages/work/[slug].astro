@@ -1,189 +1,73 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EnquiryForm from '../../components/EnquiryForm.astro';
-import { CASES, type CaseStudy } from '../../data/work';
+import Invitation from '../../components/Invitation.astro';
+import { CASES } from '../../data/work';
 import { withBase } from '../../lib/url';
-
 export function getStaticPaths() {
-  return CASES.map((item) => ({
+  return CASES.map((item, i) => ({
     params: { slug: item.slug },
-    props: { item },
+    props: { item, next: CASES[(i + 1) % CASES.length] },
   }));
 }
-
-interface Props {
-  item: CaseStudy;
-}
-
-const { item } = Astro.props;
+const { item, next } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${item.title} — Engagement Scope | AdGrowTech Proposal`}
-  description={`${item.title} (${item.sector}): ${item.publicScope}. Public-source engagement overview in the private AdGrowTech redesign proposal.`}
+  title={item.title + ' — AdGrowTech engagement scope'}
+  description={item.title + ' · ' + item.sector + ' · ' + item.publicScope}
 >
-  <section class="section-paper case-hero">
+  <section class="dark">
     <div class="wrap">
-      <a class="text-link text-link--paper back-link" href={withBase('/work')}>
-        ← Back to all engagements
+      <a class="text-link" href={withBase('/work')}>
+        ← All engagements
       </a>
-
-      <div class="case-hero__meta">
-        <span class="eyebrow eyebrow--paper">{item.index} / {item.sector}</span>
-        <span class="concept-pill">Concept summary · Public scope only</span>
-      </div>
-
-      <h1 class="display-h1 case-hero__title">{item.title}</h1>
-      <p class="body-lead case-hero__lead">{item.summary}</p>
+      <p class="kicker">
+        {item.index} / {item.sector}
+      </p>
+      <h1>
+        {item.title}
+        <span class="punct">.</span>
+      </h1>
     </div>
   </section>
-
-  <section class="section-paper case-body">
-    <div class="wrap case-body__grid">
-      <div class="case-panel">
-        <h2 class="section-h3">Scope as listed on current site</h2>
-        <p class="case-panel__intro">{item.publicScope}</p>
-        <ul class="case-scope-list">
-          {item.scopeItems.map((scopeItem) => (
-            <li>{scopeItem}</li>
-          ))}
-        </ul>
-      </div>
-
-      <aside class="case-aside">
-        <div class="case-aside__box">
-          <h2 class="aside-heading">Source &amp; approval status</h2>
-          <p>{item.sourceNote}</p>
-          <p>
-            No fabricated metrics, stock imagery or unverified testimonials are shown here. When
-            client-approved screenshots and outcomes are provided, this template supports full visual
-            artifacts.
-          </p>
-        </div>
-
-        <div class="case-aside__box">
-          <h2 class="aside-heading">Related capability</h2>
-          <p>Explore how this engagement connects to AdGrowTech's core service pillar.</p>
-          <a class="text-link text-link--paper" href={withBase(`/services/${item.relatedServiceSlug}`)}>
-            Explore {item.relatedServiceLabel} <span class="link-arrow" aria-hidden="true">→</span>
-          </a>
-        </div>
-      </aside>
+  <section class="chapter wrap split">
+    <div>
+      <p class="kicker">Concept summary · Public scope only</p>
+      <h2>{item.publicScope}</h2>
+    </div>
+    <div>
+      <p class="intro">
+        This summary covers the services named in{' '}
+        <a href={item.source}>AdGrowTech’s work listing</a>. Project materials and results are
+        outside the scope of this preview.
+      </p>
+      <a class="text-link" href={withBase('/services/' + item.relatedServiceSlug)}>
+        Explore {item.relatedServiceLabel.toLowerCase()} <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
-
-  <EnquiryForm />
+  <div class="wrap row chapter">
+    <strong>Next engagement</strong>
+    <a class="text-link" href={withBase('/work/' + next.slug)}>
+      {next.title} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <Invitation />
 </BaseLayout>
-
 <style>
-  .case-hero {
-    padding-bottom: 40px;
-    border-bottom: 1px solid var(--line-light);
+  .dark {
+    padding: 28px 0 clamp(64px, 8vw, 120px);
   }
-
-  .back-link {
-    margin-bottom: 24px;
+  .dark .kicker {
+    margin-top: 72px;
   }
-
-  .case-hero__meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
+  .dark h1 {
+    font-size: clamp(42px, 10vw, 152px);
   }
-
-  .concept-pill {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    padding: 6px 12px;
-    border: 1px solid var(--line-light);
-    background: var(--white);
-    border-radius: 4px;
-    color: var(--text-secondary);
+  .row.chapter {
+    padding-block: 24px;
   }
-
-  .case-hero__title {
-    font-size: clamp(42px, 6vw, 84px);
-    margin-bottom: 18px;
-  }
-
-  .case-hero__lead {
-    margin: 0;
-    color: var(--text-secondary);
-  }
-
-  .case-body__grid {
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 40px;
-    align-items: start;
-  }
-
-  .case-panel {
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 6px;
-    padding: 32px;
-  }
-
-  .case-panel__intro {
-    margin: 14px 0 20px;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent-text);
-  }
-
-  .case-scope-list {
-    margin: 0;
-    padding-left: 20px;
-    display: grid;
-    gap: 12px;
-    font-size: 16px;
-    line-height: 1.55;
-  }
-
-  .case-aside {
-    display: grid;
-    gap: 20px;
-  }
-
-  .case-aside__box {
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 6px;
-    padding: 24px;
-  }
-
-  .aside-heading {
-    margin: 0 0 10px;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--accent-text);
-  }
-
-  .case-aside__box p {
-    margin: 0 0 12px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
-
-  .case-aside__box p:last-child {
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 900px) {
-    .case-body__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .case-panel {
-      padding: 24px;
-    }
+  .intro {
+    margin-top: 0;
   }
 </style>

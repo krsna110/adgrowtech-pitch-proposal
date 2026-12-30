@@ -9,17 +9,8 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
-  headerVariant?: 'dark' | 'paper';
-  canonicalPath?: string;
 }
-
-const {
-  title,
-  description,
-  headerVariant = 'paper',
-  canonicalPath = Astro.url.pathname,
-} = Astro.props;
-
+const { title, description } = Astro.props;
 const fontCss = `
 @font-face {
   font-family: "AG Manrope";
@@ -42,13 +33,6 @@ const fontCss = `
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "AG Serif";
-  src: url("${withBase('/assets/fonts/instrument-serif-400-italic.woff2')}") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
 `;
 ---
 
@@ -61,66 +45,43 @@ const fontCss = `
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={withBase('/assets/graphics/brand-slash.svg')} />
-    <link rel="preload" href={withBase('/assets/fonts/manrope-700.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={withBase('/assets/fonts/inter-400.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="canonical" href={canonicalPath} />
+    <link
+      rel="preload"
+      href={withBase('/assets/fonts/manrope-700.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href={withBase('/assets/fonts/inter-400.woff2')}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="canonical" href={Astro.url.href} />
     <style is:global set:html={fontCss}></style>
   </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="pitch-strip" role="note" aria-label="Private concept notice">
-      <div class="wrap pitch-strip__inner">
-        <span><strong>{SITE.pitchBadge}:</strong> {SITE.pitchBanner}</span>
-        <a href={SITE.liveSiteUrl} rel="noopener noreferrer" target="_blank">
-          View current live site ↗
+  <body id="top">
+    <a class="skip-link" href="#main-content">
+      Skip to content
+    </a>
+    <aside class="notice">
+      <div class="wrap">
+        <span>Redesign concept &middot; Preview only</span>
+        <a href={SITE.liveSiteUrl} rel="noreferrer" target="_blank">
+          Current site &#8599;
         </a>
       </div>
-    </div>
-    <Header variant={headerVariant} currentPath={Astro.url.pathname} />
+    </aside>
+    <Header />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <Footer />
     <script>
       import { initMotion } from '../lib/motion';
-      const cleanupMotion = initMotion();
-      window.addEventListener('pagehide', cleanupMotion, { once: true });
+      initMotion();
     </script>
   </body>
 </html>
-
-<style>
-  .pitch-strip {
-    background: var(--dark-surface);
-    color: var(--secondary-dark);
-    border-bottom: 1px solid var(--line-dark);
-    font-size: 12px;
-    line-height: 1.4;
-  }
-
-  .pitch-strip__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 8px;
-    flex-wrap: wrap;
-  }
-
-  .pitch-strip strong {
-    color: var(--text-on-dark);
-  }
-
-  .pitch-strip a {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    border-bottom: 1px solid transparent;
-  }
-
-  .pitch-strip a:hover,
-  .pitch-strip a:focus-visible {
-    border-bottom-color: var(--accent);
-  }
-</style>
