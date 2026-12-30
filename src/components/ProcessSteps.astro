@@ -7,23 +7,31 @@ import { PROCESS_STEPS } from '../data/home';
     <div class="process__header" data-reveal>
       <div>
         <p class="eyebrow eyebrow--paper">{PROCESS_STEPS.eyebrow}</p>
-        <h2 id="process-title" class="chapter-h2 process__title">{PROCESS_STEPS.headline}</h2>
+        <h2 id="process-title" class="chapter-h2 process__title">
+          Clear decisions. <em class="serif-emphasis">Carefully</em> executed.
+        </h2>
       </div>
       <p class="process__note">{PROCESS_STEPS.note}</p>
     </div>
 
     <div class="process__progress-track" aria-hidden="true">
-      <span class="process__progress-fill" id="process-progress-fill"></span>
+      <span class="process__progress-fill" id="process-progress-fill">
+        <span class="process__dither-tip"></span>
+      </span>
     </div>
 
     <ol class="process__list">
       {PROCESS_STEPS.stages.map((stage, idx) => (
         <li
           class="process__item"
-          style={`transition-delay: ${idx * 70}ms;`}
+          style={`transition-delay: ${idx * 80}ms;`}
+          data-process-item={idx}
           data-reveal
         >
-          <span class="process__num" aria-hidden="true">{stage.number}</span>
+          <span class="process__num-wrap" aria-hidden="true">
+            <span class="process__node-dot"></span>
+            <span class="process__num mono-label">{stage.number}</span>
+          </span>
           <div class="process__body">
             <h3 class="section-h3 process__item-title">{stage.title}</h3>
             <p class="process__item-desc">{stage.description}</p>
@@ -39,9 +47,11 @@ import { PROCESS_STEPS } from '../data/home';
   (function initProcessProgress() {
     const section = document.getElementById('approach');
     const fill = document.getElementById('process-progress-fill');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-process-item]'));
     if (!section || !fill) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       fill.style.transform = 'scaleX(1)';
+      items.forEach((el) => el.classList.add('is-lit'));
       return;
     }
 
@@ -53,6 +63,10 @@ import { PROCESS_STEPS } from '../data/home';
       const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.55, 220);
       const progress = Math.max(0.15, Math.min(1, raw));
       fill.style.transform = `scaleX(${progress.toFixed(3)})`;
+      items.forEach((el, idx) => {
+        const threshold = (idx + 1) / (items.length + 0.5);
+        el.classList.toggle('is-lit', progress >= threshold - 0.12);
+      });
     };
 
     const onScroll = () => {
@@ -86,7 +100,7 @@ import { PROCESS_STEPS } from '../data/home';
   }
 
   .process__progress-track {
-    height: 2px;
+    height: 4px;
     background: var(--line-light);
     position: relative;
     overflow: hidden;
@@ -95,7 +109,11 @@ import { PROCESS_STEPS } from '../data/home';
   .process__progress-fill {
     position: absolute;
     inset: 0;
-    background: var(--accent-text);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--accent-text) 0 6px,
+      var(--accent) 6px 10px
+    );
     transform-origin: left center;
     transform: scaleX(0.25);
     transition: transform 140ms linear;
@@ -117,18 +135,34 @@ import { PROCESS_STEPS } from '../data/home';
     transition: border-color var(--fast) var(--ease-out), opacity var(--reveal) var(--ease-out), transform var(--reveal) var(--ease-out);
   }
 
+  .process__item.is-lit,
   .process__item:hover,
   .process__item:focus-within {
     border-top-color: var(--accent-text);
   }
 
-  .process__num {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--accent-text);
+  .process__num-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     margin-bottom: 14px;
+  }
+
+  .process__node-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-light);
+    transition: background-color 220ms var(--ease-out);
+  }
+
+  .process__item.is-lit .process__node-dot {
+    background: var(--accent);
+  }
+
+  .process__num {
+    font-weight: 700;
+    color: var(--accent-text);
   }
 
   .process__item-title {

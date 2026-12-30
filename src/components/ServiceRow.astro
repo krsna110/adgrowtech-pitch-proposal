@@ -9,20 +9,35 @@ interface Props {
 }
 
 const { service, index = 0, stacked = false } = Astro.props;
+
+const secondaryColors: Record<string, string> = {
+  'growth-marketing': 'var(--signal-amber)',
+  'digital-products': 'var(--signal-blue)',
+  'ai-automation': 'var(--signal-violet)',
+};
+const disciplineColor = secondaryColors[service.slug] ?? 'var(--accent)';
 ---
 
 <article
   class={`service-row ${stacked ? 'service-row--stacked' : ''}`}
-  style={stacked ? `--stack-index: ${index};` : undefined}
+  style={`${stacked ? `--stack-index: ${index};` : ''} --discipline-accent: ${disciplineColor};`}
   data-reveal
 >
   <div class="service-row__num">
     <span>{service.number}</span>
+    <span class="service-row__chip mono-label">Pillar</span>
   </div>
 
   <div class="service-row__content">
-    <p class="eyebrow eyebrow--paper">{service.shortTitle}</p>
-    <h3 class="section-h3 service-row__title">{service.title}</h3>
+    <p class="eyebrow eyebrow--paper">
+      <span class="service-row__dot" aria-hidden="true"></span>
+      {service.shortTitle}
+    </p>
+    <h3 class="section-h3 service-row__title">
+      {service.slug === 'growth-marketing' && (<>Grow <em class="serif-emphasis">demand.</em></>)}
+      {service.slug === 'digital-products' && (<>Build digital <em class="serif-emphasis">experiences.</em></>)}
+      {service.slug === 'ai-automation' && (<>Automate the <em class="serif-emphasis">repeated.</em></>)}
+    </h3>
     <p class="service-row__desc">{service.homeSummary}</p>
     <a class="text-link text-link--paper" href={withBase(`/services/${service.slug}`)}>
       {service.ctaLabel} <span class="link-arrow" aria-hidden="true">→</span>
@@ -131,6 +146,24 @@ const { service, index = 0, stacked = false } = Astro.props;
     font-size: 28px;
     letter-spacing: -0.04em;
     color: var(--accent-text);
+    display: grid;
+    gap: 8px;
+    justify-items: start;
+  }
+
+  .service-row__chip {
+    padding: 3px 8px;
+    border: 1px dashed var(--line-light);
+    color: var(--text-secondary);
+    border-radius: 2px;
+  }
+
+  .service-row__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--discipline-accent);
+    display: inline-block;
   }
 
   .service-row__title {

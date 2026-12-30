@@ -22,7 +22,7 @@ const svgUrl = `url("${withBase('/assets/graphics/signal-field.svg')}")`;
       if (!field) return;
       field.classList.toggle('is-animated', !motion.matches);
     };
-    const cleanup = mountSignalField(canvas, { pointerParallax: true });
+    const cleanup = mountSignalField(canvas, { pointerParallax: true, mode: 'pixel' });
     syncFallback();
     motion.addEventListener?.('change', syncFallback);
     window.addEventListener(

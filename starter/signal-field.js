@@ -6,17 +6,72 @@ export function mountSignalField(canvas, options = {}) {
   if (!(canvas instanceof HTMLCanvasElement)) throw new TypeError('Expected canvas');
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return () => {};
-  const config = { mobileBreakpoint: 768, maxDpr: 1.5, pointerParallax: false, ...options };
+  const config = { mobileBreakpoint: 768, maxDpr: 1.5, pointerParallax: false, mode: 'dots', ...options };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let width = 0, height = 0, frame = 0, running = false, visible = true, disposed = false;
-  let pixelRatio = 1;
+  let pixelRatio = 1, startTime = 0;
   let targetPx = 0, targetPy = 0, currentPx = 0, currentPy = 0;
   // Seeded positions are coherent instead of random, decorative constellations.
-  function draw(seconds) {
+  function drawPixelSculpture(seconds) {
     ctx.clearRect(0, 0, width, height);
+    if (!startTime) startTime = seconds;
+    const elapsed = Math.max(0, seconds - startTime);
+    const settle = Math.min(1, elapsed / 0.55);
+    const mobile = width < config.mobileBreakpoint;
+    const cell = mobile ? 9 : 10;
+    const gap = mobile ? 4 : 5;
+    const step = cell + gap;
+    const cols = mobile ? 20 : 38;
+    const rows = mobile ? 14 : 26;
+    const workWidth = cols * step;
+    const workHeight = rows * step;
+    const originX = (mobile ? width * 0.06 : width - workWidth - width * 0.04) + (mobile ? 0 : currentPx * 10);
+    const originY = (mobile ? height * 0.56 : (height - workHeight) * 0.52) + (mobile ? 0 : currentPy * 8);
+    const time = seconds * 0.36;
+
+    for (let r = 0; r < rows; r++) {
+      const v = r / (rows - 1);
+      for (let c = 0; c < cols; c++) {
+        const u = c / (cols - 1);
+        // Deterministic Bayer-like 2x2 dither threshold
+        const dither = ((r & 1) * 2 + (c & 1)) * 0.12;
+        const wave = 0.52 + 0.22 * Math.sin(u * 4.2 + time) - 0.18 * u;
+        const bandDist = Math.abs(v - wave);
+        const envelope = Math.sin(Math.PI * (0.08 + u * 0.86));
+        const density = (1 - bandDist * 2.55) * envelope - dither;
+        if (density <= 0.04) continue;
+
+        // Pixel-to-clear settle on initial mount
+        const cellReveal = settle >= 1 ? 1 : Math.max(0, Math.min(1, (settle * 1.4) - (1 - u) * 0.35));
+        if (cellReveal <= 0.05) continue;
+
+        const px = Math.round(originX + c * step);
+        const py = Math.round(originY + r * step);
+        const size = Math.max(2, Math.round(cell * (0.45 + 0.55 * Math.min(1, density + 0.25)) * cellReveal));
+        const offset = Math.floor((cell - size) / 2);
+
+        if (bandDist < 0.065) {
+          ctx.fillStyle = `rgba(255,122,56,${(0.38 + 0.56 * envelope).toFixed(3)})`;
+        } else if (bandDist < 0.115 && ((r + c) % 3 === 0)) {
+          ctx.fillStyle = `rgba(242,191,102,${(0.26 + 0.44 * envelope).toFixed(3)})`;
+        } else if (bandDist < 0.16 && ((r + c) % 4 === 0)) {
+          ctx.fillStyle = `rgba(114,154,243,${(0.22 + 0.35 * envelope).toFixed(3)})`;
+        } else {
+          ctx.fillStyle = `rgba(168,176,156,${(0.10 + 0.28 * envelope).toFixed(3)})`;
+        }
+        ctx.fillRect(px + offset, py + offset, size, size);
+      }
+    }
+  }
+  function draw(seconds) {
     currentPx += (targetPx - currentPx) * 0.06;
     currentPy += (targetPy - currentPy) * 0.06;
+    if (config.mode === 'pixel') {
+      drawPixelSculpture(seconds);
+      return;
+    }
+    ctx.clearRect(0, 0, width, height);
     const mobile = width < config.mobileBreakpoint;
     const rows = mobile ? 12 : 22, cols = mobile ? 23 : 40;
     const workWidth = mobile ? width * .9 : width * .68;

@@ -1,21 +1,28 @@
 ---
 import { WORKFLOW_DEMO } from '../data/home';
+
+const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#729AF3'];
 ---
 
-<section class="section-dark workflow" aria-labelledby="workflow-title">
+<section class="section-dark workflow analog-grain" aria-labelledby="workflow-title">
+  <div class="workflow__light" aria-hidden="true"></div>
   <div class="wrap">
     <div class="workflow__header">
       <div>
         <p class="eyebrow eyebrow--dark">{WORKFLOW_DEMO.eyebrow}</p>
-        <h2 id="workflow-title" class="chapter-h2 workflow__title">{WORKFLOW_DEMO.headline}</h2>
+        <h2 id="workflow-title" class="chapter-h2 workflow__title">
+          Give repetitive work a <em class="serif-emphasis workflow__serif">better path.</em>
+        </h2>
         <p class="body-lead workflow__intro">{WORKFLOW_DEMO.intro}</p>
       </div>
-      <p class="workflow__badge">{WORKFLOW_DEMO.badge}</p>
+      <p class="workflow__badge mono-label">{WORKFLOW_DEMO.badge}</p>
     </div>
 
     <div class="workflow__stage" data-workflow-root>
       <div class="workflow__connector" aria-hidden="true">
-        <span class="workflow__connector-fill" id="wf-connector-fill"></span>
+        <span class="workflow__connector-fill" id="wf-connector-fill">
+          <span class="workflow__dither-edge"></span>
+        </span>
       </div>
 
       <div class="workflow__steps" role="group" aria-label="Example workflow stages">
@@ -25,9 +32,10 @@ import { WORKFLOW_DEMO } from '../data/home';
             class={`wf-step ${idx === 0 ? 'is-active' : ''}`}
             data-wf-step={idx}
             aria-pressed={idx === 0 ? 'true' : 'false'}
+            style={`--stage-color: ${STAGE_ACCENTS[idx]};`}
           >
             <span class="wf-step__top">
-              <span class="wf-step__num">{step.step}</span>
+              <span class="wf-step__num mono-label">{step.step}</span>
               <span class="wf-step__dot" aria-hidden="true"></span>
             </span>
             <span class="wf-step__label">{step.label}</span>
@@ -38,18 +46,18 @@ import { WORKFLOW_DEMO } from '../data/home';
 
       <div class="workflow__detail" aria-live="polite" id="workflow-detail-panel">
         <div class="wf-detail__meta">
-          <span class="wf-detail__badge" id="wf-detail-actor">{WORKFLOW_DEMO.steps[0].actor}</span>
-          <span class="wf-detail__step" id="wf-detail-step">Stage {WORKFLOW_DEMO.steps[0].step} of 06</span>
+          <span class="wf-detail__badge mono-label" id="wf-detail-actor">{WORKFLOW_DEMO.steps[0].actor}</span>
+          <span class="wf-detail__step mono-label" id="wf-detail-step">Stage {WORKFLOW_DEMO.steps[0].step} of 06</span>
         </div>
         <h3 class="section-h3 wf-detail__title" id="wf-detail-title">{WORKFLOW_DEMO.steps[0].label}</h3>
         <p class="wf-detail__summary" id="wf-detail-summary">{WORKFLOW_DEMO.steps[0].summary}</p>
         <div class="wf-detail__boxes">
           <div class="wf-detail__box">
-            <span class="wf-detail__box-label">Illustrative data</span>
+            <span class="wf-detail__box-label mono-label">Illustrative data</span>
             <p id="wf-detail-payload">{WORKFLOW_DEMO.steps[0].samplePayload}</p>
           </div>
           <div class="wf-detail__box">
-            <span class="wf-detail__box-label">Safety &amp; fallback rule</span>
+            <span class="wf-detail__box-label mono-label">Safety &amp; fallback rule</span>
             <p id="wf-detail-fallback">{WORKFLOW_DEMO.steps[0].fallbackRule}</p>
           </div>
         </div>
@@ -123,6 +131,23 @@ import { WORKFLOW_DEMO } from '../data/home';
 </script>
 
 <style>
+  .workflow {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .workflow__light {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 60% 55% at 85% 15%,
+      rgba(114, 154, 243, 0.14) 0%,
+      rgba(16, 24, 44, 0) 70%
+    );
+  }
+
   .workflow__header {
     display: flex;
     justify-content: space-between;
@@ -136,6 +161,10 @@ import { WORKFLOW_DEMO } from '../data/home';
     margin: 14px 0 16px;
   }
 
+  .workflow__serif {
+    color: var(--signal-amber);
+  }
+
   .workflow__intro {
     color: var(--secondary-dark);
     margin: 0;
@@ -143,31 +172,28 @@ import { WORKFLOW_DEMO } from '../data/home';
 
   .workflow__badge {
     margin: 0;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
     font-weight: 700;
     padding: 8px 12px;
-    border: 1px solid var(--line-dark);
-    border-radius: 4px;
+    border: 1px dashed var(--line-navy);
+    border-radius: 2px;
     color: var(--accent);
-    background: var(--dark-surface);
+    background: var(--navy-surface);
   }
 
   .workflow__stage {
-    background: var(--dark-surface);
-    border: 1px solid var(--line-dark);
-    border-radius: 4px;
+    background: var(--navy-surface);
+    border: 1px dashed var(--line-navy);
+    border-radius: 3px;
     padding: 28px;
     display: grid;
     gap: 24px;
   }
 
   .workflow__connector {
-    height: 2px;
-    background: var(--line-dark);
+    height: 4px;
+    background: var(--line-navy);
     position: relative;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .workflow__connector-fill {
@@ -176,8 +202,18 @@ import { WORKFLOW_DEMO } from '../data/home';
     top: 0;
     bottom: 0;
     width: 16.66%;
-    background: var(--accent);
-    transition: width 240ms var(--ease-out);
+    background: linear-gradient(90deg, var(--accent) 0%, var(--signal-amber) 60%, var(--signal-blue) 100%);
+    transition: width 260ms var(--ease-out);
+  }
+
+  .workflow__dither-edge {
+    position: absolute;
+    right: -10px;
+    top: -2px;
+    width: 10px;
+    height: 8px;
+    background-image:
+      linear-gradient(90deg, var(--signal-amber) 0 4px, transparent 4px 6px, var(--signal-violet) 6px 10px);
   }
 
   .workflow__steps {
@@ -188,9 +224,9 @@ import { WORKFLOW_DEMO } from '../data/home';
 
   .wf-step {
     text-align: left;
-    background: var(--dark);
-    border: 1px solid var(--line-dark);
-    border-radius: 4px;
+    background: var(--navy);
+    border: 1px solid var(--line-navy);
+    border-radius: 2px;
     padding: 16px 14px;
     min-height: 92px;
     cursor: pointer;
@@ -205,11 +241,11 @@ import { WORKFLOW_DEMO } from '../data/home';
   }
 
   .wf-step.is-complete {
-    border-color: rgba(255, 122, 56, 0.4);
+    border-color: rgba(242, 191, 102, 0.45);
   }
 
   .wf-step.is-active {
-    border-color: var(--accent);
+    border-color: var(--stage-color, var(--accent));
     background: rgba(255, 122, 56, 0.08);
   }
 
@@ -220,23 +256,21 @@ import { WORKFLOW_DEMO } from '../data/home';
   }
 
   .wf-step__num {
-    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 12px;
-    color: var(--accent);
+    color: var(--stage-color, var(--accent));
   }
 
   .wf-step__dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--line-dark);
+    background: var(--line-navy);
     transition: background-color var(--fast) var(--ease-out);
   }
 
   .wf-step.is-active .wf-step__dot,
   .wf-step.is-complete .wf-step__dot {
-    background: var(--accent);
+    background: var(--stage-color, var(--accent));
   }
 
   .wf-step__label {
@@ -252,7 +286,7 @@ import { WORKFLOW_DEMO } from '../data/home';
   }
 
   .workflow__detail {
-    border-top: 1px solid var(--line-dark);
+    border-top: 1px dashed var(--line-navy);
     padding-top: 24px;
     opacity: 1;
     transform: translateY(0);
@@ -269,15 +303,12 @@ import { WORKFLOW_DEMO } from '../data/home';
     align-items: center;
     gap: 16px;
     margin-bottom: 10px;
-    font-size: 12px;
     color: var(--secondary-dark);
   }
 
   .wf-detail__badge {
     color: var(--accent);
     font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
   }
 
   .wf-detail__title {
@@ -297,18 +328,15 @@ import { WORKFLOW_DEMO } from '../data/home';
   }
 
   .wf-detail__box {
-    background: var(--dark);
-    border: 1px solid var(--line-dark);
-    border-radius: 4px;
+    background: var(--navy);
+    border: 1px dashed var(--line-navy);
+    border-radius: 2px;
     padding: 16px;
   }
 
   .wf-detail__box-label {
     display: block;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--sage);
+    color: var(--signal-blue);
     margin-bottom: 6px;
     font-weight: 700;
   }

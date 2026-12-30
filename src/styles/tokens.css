@@ -4,11 +4,17 @@
   --ink: #151714;
   --dark: #111310;
   --dark-surface: #1B1E19;
+  --navy: #10182C;
+  --navy-surface: #162038;
+  --line-navy: #2A3859;
   --paper: #F4F1E8;
   --white: #FFFDFA;
   --accent: #FF7A38;
   --accent-hover: #FF9562;
   --accent-text: #A33E11;
+  --signal-violet: #A99AFF;
+  --signal-amber: #F2BF66;
+  --signal-blue: #729AF3;
   --text-on-dark: #F5F3ED;
   --secondary-dark: #C1C4B9;
   --text-secondary: #51554E;
@@ -22,6 +28,8 @@
   /* Typography */
   --font-display: "AG Manrope", system-ui, -apple-system, Arial, sans-serif;
   --font-body: "AG Inter", system-ui, -apple-system, Arial, sans-serif;
+  --font-serif: "AG Serif", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Layout & spacing */
   --content-max: 1280px;

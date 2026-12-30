@@ -9,12 +9,14 @@ export function initMotion(): () => void {
   const maskEls = Array.from(document.querySelectorAll<HTMLElement>('[data-mask-reveal]'));
   const settleEls = Array.from(document.querySelectorAll<HTMLElement>('[data-settle]'));
   const drawEls = Array.from(document.querySelectorAll<HTMLElement>('[data-svg-draw]'));
+  const pixelEls = Array.from(document.querySelectorAll<HTMLElement>('[data-pixel-grid]'));
 
   const showAll = () => {
     revealEls.forEach((el) => el.setAttribute('data-reveal', 'visible'));
     maskEls.forEach((el) => el.setAttribute('data-mask-reveal', 'visible'));
     settleEls.forEach((el) => el.setAttribute('data-settle', 'visible'));
     drawEls.forEach((el) => el.setAttribute('data-svg-draw', 'visible'));
+    pixelEls.forEach((el) => el.setAttribute('data-pixel-grid', 'visible'));
   };
 
   if (reduced || !('IntersectionObserver' in window)) {
@@ -44,6 +46,7 @@ export function initMotion(): () => void {
     ...maskEls.map((el) => ({ el, attr: 'data-mask-reveal' })),
     ...settleEls.map((el) => ({ el, attr: 'data-settle' })),
     ...drawEls.map((el) => ({ el, attr: 'data-svg-draw' })),
+    ...pixelEls.map((el) => ({ el, attr: 'data-pixel-grid' })),
   ];
 
   const io = new IntersectionObserver(
