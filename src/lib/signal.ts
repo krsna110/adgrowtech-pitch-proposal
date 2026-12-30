@@ -2,15 +2,13 @@
 // frame loop draws all three strips, in a fixed 740 x 570 design space.
 export function mountSignal(hero: HTMLElement) {
   const canvas = hero.querySelector('canvas');
-  const button = hero.querySelector<HTMLButtonElement>('.signal-toggle');
   const ctx = canvas?.getContext('2d');
-  if (!canvas || !ctx || !button || !window.IntersectionObserver || !window.ResizeObserver) return;
+  if (!canvas || !ctx || !window.IntersectionObserver || !window.ResizeObserver) return;
   const links = Array.from(hero.querySelectorAll<HTMLElement>('.discipline'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
-  let visible = false,
-    paused = button.dataset.paused === 'true';
+  let visible = false;
   let small = false,
     frame = 0,
     last = 0,
@@ -94,25 +92,14 @@ export function mountSignal(hero: HTMLElement) {
   }
   function sync() {
     const enabled = !reduced.matches;
-    button!.hidden = !enabled;
     canvas!.hidden = !enabled;
-    button!.dataset.paused = String(paused);
-    button!.textContent = paused ? '▶  Play motion' : 'Ⅱ  Pause motion';
-    if (enabled && visible && !paused && !document.hidden) {
+    if (enabled && visible && !document.hidden) {
       if (!frame) frame = requestAnimationFrame(tick);
     } else {
       cancelAnimationFrame(frame);
       frame = last = 0;
     }
   }
-  button.addEventListener(
-    'click',
-    () => {
-      paused = !paused;
-      sync();
-    },
-    options,
-  );
   hero.addEventListener(
     'pointermove',
     (e) => {
@@ -176,6 +163,6 @@ export function mountSignal(hero: HTMLElement) {
     io.disconnect();
     ro.disconnect();
     cancelAnimationFrame(frame);
-    canvas.hidden = button.hidden = true;
+    canvas.hidden = true;
   };
 }

@@ -42,9 +42,6 @@ const lanes = [
   </g>
 </svg>
 <canvas hidden aria-hidden="true"></canvas>
-<button type="button" class="signal-toggle" hidden>
-  Pause motion
-</button>
 <script>
   import { mountSignal } from '../lib/signal';
   const hero = document.querySelector<HTMLElement>('.hero');
@@ -68,29 +65,6 @@ const lanes = [
   .signal-field:has(+ canvas:not([hidden])) {
     visibility: hidden;
   }
-  .signal-toggle {
-    position: absolute;
-    right: 15%;
-    bottom: 5%;
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--secondary-dark);
-    font-weight: 700;
-    font-size: 12px;
-    white-space: pre;
-    letter-spacing: 0.025em;
-  }
-  .signal-toggle:hover {
-    color: var(--accent);
-  }
-  @media (max-width: 767px) {
-    .signal-toggle {
-      right: 7%;
-      bottom: 0;
-    }
-  }
-
   .signal-field {
     width: 100%;
     pointer-events: none;
