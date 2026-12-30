@@ -14,6 +14,10 @@ import { WORKFLOW_DEMO } from '../data/home';
     </div>
 
     <div class="workflow__stage" data-workflow-root>
+      <div class="workflow__connector" aria-hidden="true">
+        <span class="workflow__connector-fill" id="wf-connector-fill"></span>
+      </div>
+
       <div class="workflow__steps" role="group" aria-label="Example workflow stages">
         {WORKFLOW_DEMO.steps.map((step, idx) => (
           <button
@@ -22,7 +26,10 @@ import { WORKFLOW_DEMO } from '../data/home';
             data-wf-step={idx}
             aria-pressed={idx === 0 ? 'true' : 'false'}
           >
-            <span class="wf-step__num">{step.step}</span>
+            <span class="wf-step__top">
+              <span class="wf-step__num">{step.step}</span>
+              <span class="wf-step__dot" aria-hidden="true"></span>
+            </span>
             <span class="wf-step__label">{step.label}</span>
             <span class="wf-step__actor">{step.actor}</span>
           </button>
@@ -62,6 +69,8 @@ import { WORKFLOW_DEMO } from '../data/home';
   (function initWorkflowDemo() {
     const buttons = Array.from(document.querySelectorAll('[data-wf-step]'));
     const nextBtn = document.getElementById('wf-next-btn');
+    const detailPanel = document.getElementById('workflow-detail-panel');
+    const connectorFill = document.getElementById('wf-connector-fill');
     const actorEl = document.getElementById('wf-detail-actor');
     const stepEl = document.getElementById('wf-detail-step');
     const titleEl = document.getElementById('wf-detail-title');
@@ -72,20 +81,37 @@ import { WORKFLOW_DEMO } from '../data/home';
 
     let currentIndex = 0;
 
-    function selectStep(index) {
+    function applyStep(index) {
       currentIndex = index % steps.length;
       const s = steps[currentIndex];
       buttons.forEach((btn, i) => {
         const active = i === currentIndex;
         btn.classList.toggle('is-active', active);
+        btn.classList.toggle('is-complete', i < currentIndex);
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
+      if (connectorFill) {
+        connectorFill.style.width = `${((currentIndex + 1) / steps.length) * 100}%`;
+      }
       if (actorEl) actorEl.textContent = s.actor;
       if (stepEl) stepEl.textContent = `Stage ${s.step} of 0${steps.length}`;
       titleEl.textContent = s.label;
       if (summaryEl) summaryEl.textContent = s.summary;
       if (payloadEl) payloadEl.textContent = s.samplePayload;
       if (fallbackEl) fallbackEl.textContent = s.fallbackRule;
+    }
+
+    function selectStep(index) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !detailPanel) {
+        applyStep(index);
+        return;
+      }
+      detailPanel.classList.add('is-transitioning');
+      window.setTimeout(() => {
+        applyStep(index);
+        detailPanel.classList.remove('is-transitioning');
+      }, 100);
     }
 
     buttons.forEach((btn, idx) => {
@@ -97,22 +123,6 @@ import { WORKFLOW_DEMO } from '../data/home';
 </script>
 
 <style>
-  .workflow {
-    position: relative;
-    overflow: hidden;
-  }
-
-  .workflow::before {
-    content: "";
-    position: absolute;
-    width: 560px;
-    height: 360px;
-    right: -120px;
-    top: 40px;
-    background: radial-gradient(circle, rgba(255, 122, 56, 0.16) 0%, rgba(255, 122, 56, 0) 70%);
-    pointer-events: none;
-  }
-
   .workflow__header {
     display: flex;
     justify-content: space-between;
@@ -145,16 +155,29 @@ import { WORKFLOW_DEMO } from '../data/home';
   }
 
   .workflow__stage {
-    position: relative;
-    background: var(--glass-dark);
-    backdrop-filter: blur(18px) saturate(1.15);
-    -webkit-backdrop-filter: blur(18px) saturate(1.15);
-    border: 1px solid var(--glass-border-dark);
-    box-shadow: var(--glass-highlight-dark), var(--glass-shadow-dark);
-    border-radius: 8px;
+    background: var(--dark-surface);
+    border: 1px solid var(--line-dark);
+    border-radius: 4px;
     padding: 28px;
     display: grid;
-    gap: 28px;
+    gap: 24px;
+  }
+
+  .workflow__connector {
+    height: 2px;
+    background: var(--line-dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .workflow__connector-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 16.66%;
+    background: var(--accent);
+    transition: width 240ms var(--ease-out);
   }
 
   .workflow__steps {
@@ -169,7 +192,7 @@ import { WORKFLOW_DEMO } from '../data/home';
     border: 1px solid var(--line-dark);
     border-radius: 4px;
     padding: 16px 14px;
-    min-height: 88px;
+    min-height: 92px;
     cursor: pointer;
     display: grid;
     gap: 6px;
@@ -181,9 +204,19 @@ import { WORKFLOW_DEMO } from '../data/home';
     border-color: var(--secondary-dark);
   }
 
+  .wf-step.is-complete {
+    border-color: rgba(255, 122, 56, 0.4);
+  }
+
   .wf-step.is-active {
     border-color: var(--accent);
-    background: rgba(255, 122, 56, 0.1);
+    background: rgba(255, 122, 56, 0.08);
+  }
+
+  .wf-step__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .wf-step__num {
@@ -191,6 +224,19 @@ import { WORKFLOW_DEMO } from '../data/home';
     font-weight: 700;
     font-size: 12px;
     color: var(--accent);
+  }
+
+  .wf-step__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--line-dark);
+    transition: background-color var(--fast) var(--ease-out);
+  }
+
+  .wf-step.is-active .wf-step__dot,
+  .wf-step.is-complete .wf-step__dot {
+    background: var(--accent);
   }
 
   .wf-step__label {
@@ -208,6 +254,14 @@ import { WORKFLOW_DEMO } from '../data/home';
   .workflow__detail {
     border-top: 1px solid var(--line-dark);
     padding-top: 24px;
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+
+  .workflow__detail.is-transitioning {
+    opacity: 0;
+    transform: translateY(4px);
   }
 
   .wf-detail__meta {

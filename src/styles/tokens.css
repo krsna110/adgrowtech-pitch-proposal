@@ -42,14 +42,4 @@
   --fast: 180ms;
   --medium: 300ms;
   --reveal: 650ms;
-
-  /* Glassmorphism surfaces (preserving WCAG AA contrast) */
-  --glass-paper: rgba(255, 253, 250, 0.72);
-  --glass-dark: rgba(27, 30, 25, 0.68);
-  --glass-border-light: rgba(21, 23, 20, 0.12);
-  --glass-border-dark: rgba(245, 243, 237, 0.14);
-  --glass-highlight-light: inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --glass-highlight-dark: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --glass-shadow-light: 0 12px 32px rgba(21, 23, 20, 0.05);
-  --glass-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.28);
 }

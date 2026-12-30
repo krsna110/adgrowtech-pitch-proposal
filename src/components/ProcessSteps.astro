@@ -12,9 +12,17 @@ import { PROCESS_STEPS } from '../data/home';
       <p class="process__note">{PROCESS_STEPS.note}</p>
     </div>
 
+    <div class="process__progress-track" aria-hidden="true">
+      <span class="process__progress-fill" id="process-progress-fill"></span>
+    </div>
+
     <ol class="process__list">
-      {PROCESS_STEPS.stages.map((stage) => (
-        <li class="process__item" data-reveal>
+      {PROCESS_STEPS.stages.map((stage, idx) => (
+        <li
+          class="process__item"
+          style={`transition-delay: ${idx * 70}ms;`}
+          data-reveal
+        >
           <span class="process__num" aria-hidden="true">{stage.number}</span>
           <div class="process__body">
             <h3 class="section-h3 process__item-title">{stage.title}</h3>
@@ -27,6 +35,35 @@ import { PROCESS_STEPS } from '../data/home';
   </div>
 </section>
 
+<script>
+  (function initProcessProgress() {
+    const section = document.getElementById('approach');
+    const fill = document.getElementById('process-progress-fill');
+    if (!section || !fill) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      fill.style.transform = 'scaleX(1)';
+      return;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const raw = (vh * 0.78 - rect.top) / Math.max(rect.height * 0.55, 220);
+      const progress = Math.max(0.15, Math.min(1, raw));
+      fill.style.transform = `scaleX(${progress.toFixed(3)})`;
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  })();
+</script>
+
 <style>
   .process__header {
     display: flex;
@@ -34,7 +71,7 @@ import { PROCESS_STEPS } from '../data/home';
     align-items: flex-end;
     gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
 
   .process__title {
@@ -48,22 +85,36 @@ import { PROCESS_STEPS } from '../data/home';
     max-width: 38ch;
   }
 
+  .process__progress-track {
+    height: 2px;
+    background: var(--line-light);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .process__progress-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent-text);
+    transform-origin: left center;
+    transform: scaleX(0.25);
+    transition: transform 140ms linear;
+  }
+
   .process__list {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 32px 0 0;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 24px;
-    border-top: 1px solid var(--line-light);
-    padding-top: 32px;
   }
 
   .process__item {
     position: relative;
     padding-top: 16px;
     border-top: 2px solid transparent;
-    transition: border-color var(--fast) var(--ease-out);
+    transition: border-color var(--fast) var(--ease-out), opacity var(--reveal) var(--ease-out), transform var(--reveal) var(--ease-out);
   }
 
   .process__item:hover,
@@ -108,6 +159,13 @@ import { PROCESS_STEPS } from '../data/home';
     .process__list {
       grid-template-columns: 1fr;
       gap: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .process__progress-fill {
+      transform: scaleX(1) !important;
+      transition: none;
     }
   }
 </style>

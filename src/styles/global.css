@@ -258,7 +258,7 @@ textarea {
 
 .js-motion [data-reveal="pending"] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
 }
 
 .js-motion [data-reveal="visible"] {
@@ -267,6 +267,20 @@ textarea {
   transition:
     opacity var(--reveal) var(--ease-out),
     transform var(--reveal) var(--ease-out);
+}
+
+/* Editorial image mask reveal */
+[data-mask-reveal] {
+  clip-path: inset(0 0 0 0);
+}
+
+.js-motion [data-mask-reveal="pending"] {
+  clip-path: inset(0 0 100% 0);
+}
+
+.js-motion [data-mask-reveal="visible"] {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 720ms var(--ease-out);
 }
 
 /* Screen-reader only */
@@ -293,8 +307,10 @@ textarea {
     scroll-behavior: auto !important;
   }
 
-  .js-motion [data-reveal="pending"] {
+  .js-motion [data-reveal="pending"],
+  .js-motion [data-mask-reveal="pending"] {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 }

@@ -36,23 +36,19 @@ const { item, featuredLayout = false } = Astro.props;
 
 <style>
   .case-tile {
-    background: var(--glass-paper);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid var(--glass-border-light);
-    box-shadow: var(--glass-highlight-light), var(--glass-shadow-light);
-    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: 4px;
     padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 24px;
-    transition: border-color var(--fast) var(--ease-out), transform var(--fast) var(--ease-out), box-shadow var(--fast) var(--ease-out);
+    transition: border-color var(--fast) var(--ease-out), transform var(--fast) var(--ease-out);
   }
 
   .case-tile:hover {
     border-color: var(--ink);
-    transform: translateY(-2px);
   }
 
   .case-tile__top {

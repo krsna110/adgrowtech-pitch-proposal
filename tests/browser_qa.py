@@ -29,6 +29,7 @@ VIEWPORTS = [
     ("tablet-1024", 1024, 768, "no-preference"),
     ("tablet-768", 768, 1024, "no-preference"),
     ("mobile-390", 390, 844, "no-preference"),
+    ("mobile-375", 375, 812, "no-preference"),
     ("mobile-320", 320, 640, "no-preference"),
     ("reduced-1440", 1440, 900, "reduce"),
     ("reduced-390", 390, 844, "reduce"),
@@ -135,16 +136,34 @@ def main():
             # AI workflow demo step interaction
             page.goto(f"{base_url}/", wait_until="networkidle")
             page.click('[data-wf-step="2"]')
+            page.wait_for_timeout(180)
             wf_title = page.text_content("#wf-detail-title")
             assert wf_title == "Qualify / route", f"Unexpected workflow title: {wf_title}"
             page.click("#wf-next-btn")
+            page.wait_for_timeout(180)
             wf_title_next = page.text_content("#wf-detail-title")
             assert wf_title_next == "Draft response", f"Unexpected next workflow title: {wf_title_next}"
 
             # FAQ toggle
-            first_faq = page.locator(".faq__item summary").first
+            first_faq = page.locator(".faq__question").first
             first_faq.click()
-            assert page.locator(".faq__item").first.get_attribute("open") is not None
+            assert first_faq.get_attribute("aria-expanded") == "true", "FAQ did not expand"
+
+            # Horizontal Work Showcase controls
+            assert page.text_content("#showcase-counter") == "01 / 06"
+            page.click("#showcase-next")
+            page.wait_for_timeout(150)
+            assert page.text_content("#showcase-counter") == "02 / 06", "Showcase did not advance"
+            assert not page.locator("#showcase-prev").is_disabled()
+
+            # Rapid scroll test: jump to bottom and verify no [data-reveal] stays hidden
+            page.goto(f"{base_url}/", wait_until="networkidle")
+            page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            page.wait_for_timeout(200)
+            hidden_reveals = page.evaluate(
+                """() => [...document.querySelectorAll('[data-reveal]')].filter(el => getComputedStyle(el).opacity === '0').length"""
+            )
+            assert hidden_reveals == 0, f"Found {hidden_reveals} hidden [data-reveal] after rapid scroll"
 
             # Work filter test
             page.goto(f"{base_url}/work/", wait_until="networkidle")
@@ -180,6 +199,20 @@ def main():
             mpage.keyboard.press("Escape")
             assert mpage.locator("#mobile-nav-drawer").is_hidden()
             mpage.close()
+
+            # JS-disabled visibility & overflow check
+            nojs_ctx = browser.new_context(java_script_enabled=False, viewport={"width": 1440, "height": 900})
+            nojs_page = nojs_ctx.new_page()
+            nojs_page.goto(f"{base_url}/", wait_until="load")
+            nojs_metrics = nojs_page.evaluate(
+                """() => ({
+                  overflow: document.documentElement.scrollWidth > window.innerWidth,
+                  hiddenReveals: [...document.querySelectorAll('[data-reveal]')].filter(el => getComputedStyle(el).opacity === '0').length,
+                  svgVisible: getComputedStyle(document.querySelector('.signal-field')).backgroundImage.includes('signal-field.svg')
+                })"""
+            )
+            assert not nojs_metrics["overflow"] and nojs_metrics["hiddenReveals"] == 0 and nojs_metrics["svgVisible"], nojs_metrics
+            nojs_ctx.close()
 
             browser.close()
             print("PASS all interactive, route, accessibility, and zero-transmission checks")

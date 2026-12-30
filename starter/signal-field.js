@@ -6,18 +6,22 @@ export function mountSignalField(canvas, options = {}) {
   if (!(canvas instanceof HTMLCanvasElement)) throw new TypeError('Expected canvas');
   const ctx = canvas.getContext('2d', { alpha: true });
   if (!ctx) return () => {};
-  const config = { mobileBreakpoint: 768, maxDpr: 1.5, ...options };
+  const config = { mobileBreakpoint: 768, maxDpr: 1.5, pointerParallax: false, ...options };
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let width = 0, height = 0, frame = 0, running = false, visible = true, disposed = false;
   let pixelRatio = 1;
+  let targetPx = 0, targetPy = 0, currentPx = 0, currentPy = 0;
   // Seeded positions are coherent instead of random, decorative constellations.
   function draw(seconds) {
     ctx.clearRect(0, 0, width, height);
+    currentPx += (targetPx - currentPx) * 0.06;
+    currentPy += (targetPy - currentPy) * 0.06;
     const mobile = width < config.mobileBreakpoint;
     const rows = mobile ? 12 : 22, cols = mobile ? 23 : 40;
     const workWidth = mobile ? width * .9 : width * .68;
-    const originX = mobile ? width * .07 : width * .33;
-    const originY = height * .50;
+    const originX = (mobile ? width * .07 : width * .33) + (mobile ? 0 : currentPx * 10);
+    const originY = height * .50 + (mobile ? 0 : currentPy * 8);
     for (let row = 0; row < rows; row++) {
       const v = row / (rows - 1), spread = (v - .5) * height * .53;
       for (let col = 0; col < cols; col++) {
@@ -29,10 +33,10 @@ export function mountSignalField(canvas, options = {}) {
         const fade = Math.max(0, Math.min(1, u * 2.5)) * (1 - .55 * Math.pow(Math.abs(v - .5) * 2, 2));
         const isAccent = Math.abs(v - (.53 + .12 * Math.sin(u * 3.4))) < .055;
         ctx.fillStyle = isAccent
-          ? 'rgba(255,122,56,' + (.18 + .62 * fade * envelope).toFixed(3) + ')'
-          : 'rgba(182,185,174,' + (.055 + .26 * fade * envelope).toFixed(3) + ')';
+          ? 'rgba(255,122,56,' + (.22 + .68 * fade * envelope).toFixed(3) + ')'
+          : 'rgba(168,176,156,' + (.075 + .30 * fade * envelope).toFixed(3) + ')';
         ctx.beginPath();
-        ctx.arc(x, y, (isAccent ? 1.65 : 1.0) * (.66 + .40 * u), 0, 2 * Math.PI);
+        ctx.arc(x, y, (isAccent ? 1.75 : 1.05) * (.66 + .40 * u), 0, 2 * Math.PI);
         ctx.fill();
       }
     }
@@ -63,9 +67,17 @@ export function mountSignalField(canvas, options = {}) {
   const intersectionObserver = 'IntersectionObserver' in window
     ? new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; reconcile(); }, { threshold: 0.01 })
     : null;
+  const onPointerMove = (e) => {
+    if (!config.pointerParallax || !finePointer.matches || motion.matches || width < config.mobileBreakpoint) return;
+    const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    targetPx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    targetPy = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+  };
   resizeObserver?.observe(canvas);
   intersectionObserver?.observe(canvas);
   window.addEventListener('resize', resize, { passive: true });
+  if (config.pointerParallax) window.addEventListener('pointermove', onPointerMove, { passive: true });
   document.addEventListener('visibilitychange', reconcile);
   motion.addEventListener?.('change', reconcile);
   resize();
@@ -77,6 +89,7 @@ export function mountSignalField(canvas, options = {}) {
     resizeObserver?.disconnect();
     intersectionObserver?.disconnect();
     window.removeEventListener('resize', resize);
+    if (config.pointerParallax) window.removeEventListener('pointermove', onPointerMove);
     document.removeEventListener('visibilitychange', reconcile);
     motion.removeEventListener?.('change', reconcile);
     ctx.clearRect(0, 0, width, height);

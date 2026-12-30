@@ -2,17 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { withBase } from '../lib/url';
 import Hero from '../components/Hero.astro';
-import WorkFeature from '../components/WorkFeature.astro';
+import WorkShowcase from '../components/WorkShowcase.astro';
 import ServiceRow from '../components/ServiceRow.astro';
 import WorkflowDemo from '../components/WorkflowDemo.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import FAQ from '../components/FAQ.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import { HOME_FAQS, PROOF_STRIP } from '../data/home';
-import { CASES } from '../data/work';
 import { SERVICES } from '../data/services';
-
-const featuredCases = CASES.filter((c) => c.featured);
 ---
 
 <BaseLayout
@@ -57,11 +54,7 @@ const featuredCases = CASES.filter((c) => c.featured);
         </a>
       </div>
 
-      <div class="work-preview__grid">
-        {featuredCases.map((item) => (
-          <WorkFeature item={item} featuredLayout={true} />
-        ))}
-      </div>
+      <WorkShowcase />
     </div>
   </section>
 
@@ -79,9 +72,9 @@ const featuredCases = CASES.filter((c) => c.featured);
         </a>
       </div>
 
-      <div class="services-list">
-        {SERVICES.map((service) => (
-          <ServiceRow service={service} />
+      <div class="services-stack">
+        {SERVICES.map((service, idx) => (
+          <ServiceRow service={service} index={idx} stacked={true} />
         ))}
       </div>
     </div>
@@ -110,8 +103,8 @@ const featuredCases = CASES.filter((c) => c.featured);
         </a>
       </div>
 
-      <div class="editorial-photos" data-reveal>
-        <figure class="editorial-photo editorial-photo--wide">
+      <div class="editorial-photos">
+        <figure class="editorial-photo editorial-photo--wide" data-mask-reveal>
           <img
             src={withBase('/assets/photos/studio-desk.webp')}
             alt="A laptop, blank notebook and pen on a wooden table"
@@ -124,7 +117,7 @@ const featuredCases = CASES.filter((c) => c.featured);
             Thoughtful planning, careful execution.
           </figcaption>
         </figure>
-        <figure class="editorial-photo">
+        <figure class="editorial-photo editorial-photo--offset" data-mask-reveal>
           <img
             src={withBase('/assets/photos/quiet-concrete.webp')}
             alt="Long shadows across a concrete wall"
@@ -206,34 +199,37 @@ const featuredCases = CASES.filter((c) => c.featured);
     border-bottom: 1px solid var(--line-light);
   }
 
-  .work-preview__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 24px;
-  }
-
   .studio-note {
     border-top: 1px solid var(--line-light);
   }
 
   .editorial-photos {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 24px;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 28px;
+    align-items: start;
   }
 
   .editorial-photo {
     margin: 0;
     background: var(--white);
     border: 1px solid var(--line-light);
-    border-radius: 6px;
+    border-radius: 4px;
     overflow: hidden;
+  }
+
+  .editorial-photo--offset {
+    margin-top: 48px;
   }
 
   .editorial-photo img {
     width: 100%;
-    height: 280px;
+    height: 320px;
     object-fit: cover;
+  }
+
+  .editorial-photo--offset img {
+    height: 240px;
   }
 
   .editorial-photo figcaption {
@@ -252,19 +248,17 @@ const featuredCases = CASES.filter((c) => c.featured);
     margin-bottom: 4px;
   }
 
-  @media (max-width: 1024px) {
-    .work-preview__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
   @media (max-width: 767px) {
-    .work-preview__grid,
     .editorial-photos {
       grid-template-columns: 1fr;
     }
 
-    .editorial-photo img {
+    .editorial-photo--offset {
+      margin-top: 0;
+    }
+
+    .editorial-photo img,
+    .editorial-photo--offset img {
       height: 220px;
     }
   }
