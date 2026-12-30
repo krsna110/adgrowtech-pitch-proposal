@@ -16,7 +16,14 @@ import SignalField from './SignalField.astro';
 
       <h1 id="hero-title" class="display-h1 hero__title">
         <span class="line-mask"><span class="line-rise line-rise--1">{HERO_COPY.headlineLine1}</span></span>
-        <span class="line-mask"><span class="line-rise line-rise--2 hero__accent">{HERO_COPY.headlineLine2}</span></span>
+        <span class="line-mask">
+          <span class="line-rise line-rise--2 hero__accent">
+            {HERO_COPY.headlineLine2}
+            <svg class="craft-underline hero__stroke" viewBox="0 0 260 14" fill="none" aria-hidden="true" data-svg-draw>
+              <path d="M2 10 C68 3, 178 2, 256 8" stroke="#FF7A38" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </span>
+        </span>
       </h1>
 
       <p class="body-lead hero__lead">{HERO_COPY.lead}</p>
@@ -95,6 +102,12 @@ import SignalField from './SignalField.astro';
 
   .hero__accent {
     color: var(--accent);
+    display: inline-block;
+  }
+
+  .hero__stroke {
+    max-width: 320px;
+    margin-top: 6px;
   }
 
   .hero__lead {

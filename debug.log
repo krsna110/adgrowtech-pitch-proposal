@@ -39,3 +39,7 @@
 [1230/161924.034:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
 [1230/161934.044:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
 [1230/161954.051:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
+[1230/162210.332:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
+[1230/162215.336:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
+[1230/162225.353:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.
+[1230/162245.365:WARNING:net\dns\dns_config_service_win.cc:609] Failed to read DnsConfig.

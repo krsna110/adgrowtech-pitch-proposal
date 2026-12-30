@@ -7,7 +7,7 @@ import { SITE } from '../data/site';
     <div class="contact-band__intro" data-reveal>
       <p class="eyebrow eyebrow--paper">08 / Start a conversation</p>
       <h2 id="contact-title" class="chapter-h2 contact-band__title">
-        Let's make the <em class="serif-emphasis">next move</em> count.
+        Let's make the <span class="craft-word"><em class="serif-emphasis">next move</em><svg class="craft-underline" viewBox="0 0 180 12" fill="none" aria-hidden="true" data-svg-draw><path d="M2 9 C52 3, 126 3, 178 8" stroke="#A33E11" stroke-width="2.2" stroke-linecap="round" /></svg></span> count.
       </h2>
       <p class="body-lead contact-band__lead">
         Tell us what you're trying to build, improve or automate.
@@ -203,6 +203,11 @@ import { SITE } from '../data/site';
 
   .contact-band__title {
     margin: 14px 0 16px;
+  }
+
+  .craft-word {
+    display: inline-block;
+    vertical-align: top;
   }
 
   .contact-band__lead {

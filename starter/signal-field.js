@@ -27,9 +27,9 @@ export function mountSignalField(canvas, options = {}) {
 
     // Three coherent rising paths (Marketing, Digital Products, AI Automation) with fine 2-3px print particles
     const paths = [
-      { offset: -0.06, freq: 3.1, amp: 0.055, color: 'rgba(168,176,156,', maxAlpha: 0.62, size: 2 },
-      { offset: 0.0, freq: 3.6, amp: 0.075, color: 'rgba(255,122,56,', maxAlpha: 0.95, size: 3 },
-      { offset: 0.06, freq: 2.7, amp: 0.045, color: 'rgba(245,243,237,', maxAlpha: 0.42, size: 2 },
+      { offset: -0.06, freq: 3.1, amp: 0.055, color: 'rgba(168,176,156,', maxAlpha: 0.75, size: 2 },
+      { offset: 0.0, freq: 3.6, amp: 0.075, color: 'rgba(255,122,56,', maxAlpha: 0.98, size: 3 },
+      { offset: 0.06, freq: 2.7, amp: 0.045, color: 'rgba(245,243,237,', maxAlpha: 0.56, size: 2 },
     ];
 
     const cols = mobile ? 72 : 130;
