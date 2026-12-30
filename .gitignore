@@ -3,4 +3,7 @@ dist/
 .astro/
 .env
 docs/qa-screenshots/
+docs/ART_DIRECTION_*.png
+design-planning/after/**/*.png
+design-planning/after/**/*.jpg
 npm-debug.log*
