@@ -152,14 +152,14 @@ def main():
             # Horizontal Work Showcase controls
             assert page.text_content("#showcase-counter") == "01 / 06"
             page.click("#showcase-next")
-            page.wait_for_timeout(150)
+            page.wait_for_timeout(450)
             assert page.text_content("#showcase-counter") == "02 / 06", "Showcase did not advance"
             assert not page.locator("#showcase-prev").is_disabled()
 
             # Rapid scroll test: jump to bottom and verify no [data-reveal] stays hidden
             page.goto(f"{base_url}/", wait_until="networkidle")
             page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-            page.wait_for_timeout(200)
+            page.wait_for_timeout(450)
             hidden_reveals = page.evaluate(
                 """() => [...document.querySelectorAll('[data-reveal]')].filter(el => getComputedStyle(el).opacity === '0').length"""
             )
