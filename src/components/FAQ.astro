@@ -20,20 +20,46 @@ const {
     </div>
 
     <div class="faq__list">
-      {items.map((item) => (
-        <details class="faq__item">
-          <summary class="faq__question">
+      {items.map((item, idx) => (
+        <div class="faq__item">
+          <button
+            type="button"
+            class="faq__question"
+            aria-expanded="false"
+            aria-controls={`faq-panel-${idx}`}
+            id={`faq-btn-${idx}`}
+          >
             <span>{item.q}</span>
             <span class="faq__icon" aria-hidden="true">+</span>
-          </summary>
-          <div class="faq__answer">
-            <p>{item.a}</p>
+          </button>
+          <div
+            class="faq__answer-wrap"
+            id={`faq-panel-${idx}`}
+            role="region"
+            aria-labelledby={`faq-btn-${idx}`}
+          >
+            <div class="faq__answer">
+              <p>{item.a}</p>
+            </div>
           </div>
-        </details>
+        </div>
       ))}
     </div>
   </div>
 </section>
+
+<script>
+  (function initFaq() {
+    const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.faq__question'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        btn.parentElement?.classList.toggle('is-open', !expanded);
+      });
+    });
+  })();
+</script>
 
 <style>
   .faq {
@@ -60,9 +86,12 @@ const {
   }
 
   .faq__question {
-    list-style: none;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 0;
     min-height: 56px;
-    padding-block: 18px;
+    padding: 18px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -74,28 +103,37 @@ const {
     line-height: 1.35;
   }
 
-  .faq__question::-webkit-details-marker {
-    display: none;
-  }
-
   .faq__icon {
     font-size: 22px;
     line-height: 1;
     color: var(--accent-text);
-    transition: transform var(--fast) var(--ease-out);
+    transition: transform 220ms var(--ease-out);
     flex-shrink: 0;
   }
 
-  .faq__item[open] .faq__icon {
+  .faq__item.is-open .faq__icon {
     transform: rotate(45deg);
   }
 
+  .faq__answer-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 240ms var(--ease-out), opacity 200ms var(--ease-out);
+  }
+
+  .faq__item.is-open .faq__answer-wrap {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
   .faq__answer {
-    padding-bottom: 20px;
+    overflow: hidden;
   }
 
   .faq__answer p {
     margin: 0;
+    padding-bottom: 20px;
     font-size: 15px;
     line-height: 1.65;
     color: var(--text-secondary);

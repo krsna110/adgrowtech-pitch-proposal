@@ -20,9 +20,9 @@ const svgUrl = `url("${withBase('/assets/graphics/signal-field.svg')}")`;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const syncFallback = () => {
       if (!field) return;
-      field.classList.toggle('is-static', motion.matches);
+      field.classList.toggle('is-animated', !motion.matches);
     };
-    const cleanup = mountSignalField(canvas);
+    const cleanup = mountSignalField(canvas, { pointerParallax: true, mode: 'pixel' });
     syncFallback();
     motion.addEventListener?.('change', syncFallback);
     window.addEventListener(
@@ -44,7 +44,7 @@ const svgUrl = `url("${withBase('/assets/graphics/signal-field.svg')}")`;
     background: var(--signal-svg) center / cover no-repeat;
   }
 
-  .signal-field:not(.is-static) {
+  .signal-field.is-animated {
     background-image: none;
   }
 

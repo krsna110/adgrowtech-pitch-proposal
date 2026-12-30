@@ -4,10 +4,10 @@ import { SITE } from '../data/site';
 
 <section class="contact-band" id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-band__grid">
-    <div class="contact-band__intro">
+    <div class="contact-band__intro" data-reveal>
       <p class="eyebrow eyebrow--paper">08 / Start a conversation</p>
       <h2 id="contact-title" class="chapter-h2 contact-band__title">
-        Let's make the next move count.
+        Let's make the <em class="serif-emphasis">next move</em> count.
       </h2>
       <p class="body-lead contact-band__lead">
         Tell us what you're trying to build, improve or automate.
@@ -241,12 +241,9 @@ import { SITE } from '../data/site';
   }
 
   .contact-card {
-    background: var(--glass-paper);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border-light);
-    box-shadow: var(--glass-highlight-light), var(--glass-shadow-light);
-    border-radius: 8px;
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    border-radius: 4px;
     padding: 32px;
   }
 
