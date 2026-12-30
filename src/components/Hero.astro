@@ -168,15 +168,33 @@ import SignalField from './SignalField.astro';
 
   @media (max-width: 767px) {
     .hero {
-      min-height: 640px;
+      min-height: 600px;
+    }
+
+    .hero__inner {
+      min-height: 600px;
+      padding: 36px 0 28px;
+    }
+
+    .hero__eyebrow {
+      margin-bottom: 20px;
     }
 
     .hero__title {
       font-size: clamp(46px, 13.5vw, 64px);
+      margin-bottom: 18px;
+    }
+
+    .hero__lead {
+      margin-bottom: 24px;
     }
 
     .hero__actions {
       gap: 16px;
+    }
+
+    .signal-caption {
+      margin-top: 140px;
     }
   }
 
