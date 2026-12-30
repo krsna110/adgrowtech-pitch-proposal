@@ -113,10 +113,7 @@ def check(browser, url, evidence):
         page.wait_for_timeout(250)
         assert snapshot() == before
 
-    expect_movement()
-    page.click(".signal-toggle")
-    expect_still()
-    page.click(".signal-toggle")
+    assert page.locator(".signal-toggle").count() == 0
     expect_movement()
     page.evaluate("window.scrollTo(0,document.body.scrollHeight)")
     page.wait_for_timeout(350)
@@ -130,7 +127,7 @@ def check(browser, url, evidence):
     canvas.wait_for(state="visible")
     expect_movement()
     page.goto(url + "/")
-    print("PASS wave playback, pause, offscreen and runtime preference", flush=True)
+    print("PASS wave playback, offscreen and runtime preference", flush=True)
     if browser.browser_type.name == "webkit":
         # Windows WebKit skips ordinary links in the default tab cycle.
         page.locator(".skip-link").focus()
@@ -169,7 +166,7 @@ def check(browser, url, evidence):
     mobile.goto(url + "/")
     assert mobile.evaluate("document.getAnimations().length") == 0
     assert mobile.locator(".art canvas").is_hidden()
-    assert mobile.locator(".signal-toggle").is_hidden()
+    assert mobile.locator(".signal-toggle").count() == 0
     mobile.click(".menu-toggle")
     assert mobile.locator("dialog").is_visible()
     mobile.screenshot(path=captures / "menu.png")
