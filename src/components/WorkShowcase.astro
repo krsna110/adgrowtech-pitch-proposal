@@ -2,7 +2,7 @@
 import { CASES } from '../data/work';
 import { withBase } from '../lib/url';
 
-const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
+const PIXEL_CELLS = Array.from({ length: 32 }, (_, i) => i);
 ---
 
 <div class="showcase" data-work-showcase>
@@ -35,23 +35,6 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
     </div>
   </div>
 
-  <!-- Metro-inspired signal connector with circular nodes and pixel-dither edge -->
-  <div class="showcase__connector" aria-hidden="true">
-    <svg class="showcase__connector-svg" viewBox="0 0 1200 24" preserveAspectRatio="none">
-      <line x1="0" y1="12" x2="1200" y2="12" stroke="#D3D0C7" stroke-width="1" />
-      <line x1="0" y1="12" x2="480" y2="12" stroke="#FF7A38" stroke-width="2" />
-      <rect x="480" y="9" width="6" height="6" fill="#FF7A38" />
-      <rect x="488" y="9" width="4" height="6" fill="#F2BF66" />
-      <rect x="494" y="10" width="4" height="4" fill="#A99AFF" />
-      <circle cx="12" cy="12" r="4" fill="#FF7A38" />
-      <circle cx="240" cy="12" r="4" fill="#151714" />
-      <circle cx="480" cy="12" r="4" fill="#A33E11" />
-      <circle cx="720" cy="12" r="3.5" fill="#729AF3" />
-      <circle cx="960" cy="12" r="3.5" fill="#A99AFF" />
-      <circle cx="1188" cy="12" r="3.5" fill="#151714" />
-    </svg>
-  </div>
-
   <div
     class="showcase__rail"
     id="showcase-rail"
@@ -61,94 +44,95 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
   >
     {CASES.map((item, idx) => (
       <article class="showcase__panel" data-panel-index={idx} data-reveal>
-        <div class="showcase__content">
-          <div class="showcase__meta">
-            <span class="showcase__num">{item.index}</span>
-            <span class="showcase__node" aria-hidden="true"></span>
-            <span class="showcase__sector mono-label">{item.sector}</span>
-          </div>
-
-          <h3 class="showcase__title">{item.title}</h3>
-          <p class="showcase__scope-label mono-label">Scope as listed on current site</p>
-          <p class="showcase__summary">{item.summary}</p>
-
-          <ul class="showcase__tags" aria-label={`Scope areas for ${item.title}`}>
-            {item.categoryLabels.map((tag) => (
-              <li>{tag}</li>
-            ))}
-          </ul>
-
-          <div class="showcase__cta">
-            <a class="text-link text-link--paper" href={withBase(`/work/${item.slug}`)}>
-              Read engagement scope <span class="link-arrow" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <figure class="showcase__visual" data-pixel-grid>
-          <div class="showcase__motif">
+        <figure class="showcase__artwork" data-pixel-grid>
+          <div class="showcase__canvas">
             {idx === 0 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <rect x="24" y="24" width="312" height="192" stroke="#D3D0C7" stroke-width="1" />
-                <rect x="44" y="44" width="132" height="152" stroke="#151714" stroke-width="1.5" />
-                <rect x="196" y="44" width="120" height="68" stroke="#729AF3" stroke-width="1.5" />
-                <rect x="196" y="128" width="120" height="68" stroke="#A33E11" stroke-width="1.5" />
-                <circle cx="110" cy="120" r="24" stroke="#FF7A38" stroke-width="1.5" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#151714" />
+                <rect x="44" y="44" width="260" height="312" fill="#F4F1E8" />
+                <rect x="328" y="44" width="268" height="192" fill="#1B1E19" stroke="#3B4037" />
+                <rect x="328" y="256" width="268" height="100" fill="#FF7A38" />
+                <path d="M96 356 V196 A78 78 0 0 1 252 196 V356" fill="#151714" />
+                <circle cx="174" cy="196" r="26" fill="#FF7A38" />
+                <line x1="360" y1="108" x2="540" y2="108" stroke="#F5F3ED" stroke-width="2" />
+                <line x1="360" y1="136" x2="486" y2="136" stroke="#A8B09C" stroke-width="2" />
+                <line x1="360" y1="164" x2="512" y2="164" stroke="#51554E" stroke-width="2" />
               </svg>
             )}
             {idx === 1 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <line x1="28" y1="196" x2="332" y2="196" stroke="#D3D0C7" stroke-width="1" />
-                <circle cx="120" cy="120" r="64" stroke="#151714" stroke-width="1.5" />
-                <circle cx="196" cy="120" r="64" stroke="#A99AFF" stroke-width="1.5" />
-                <circle cx="248" cy="72" r="8" fill="#FF7A38" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#F4F1E8" />
+                <rect x="0" y="0" width="320" height="400" fill="#111310" />
+                <circle cx="320" cy="200" r="132" fill="#FF7A38" />
+                <circle cx="320" cy="200" r="76" fill="#F4F1E8" />
+                <circle cx="320" cy="200" r="22" fill="#111310" />
+                <line x1="48" y1="64" x2="176" y2="64" stroke="#F5F3ED" stroke-width="2" />
+                <line x1="464" y1="336" x2="592" y2="336" stroke="#151714" stroke-width="2" />
               </svg>
             )}
             {idx === 2 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <path d="M32 184 L104 148 L168 158 L236 92 L324 56" stroke="#151714" stroke-width="1.75" />
-                <path d="M32 198 L104 176 L168 182 L236 138 L324 114" stroke="#729AF3" stroke-width="1.25" stroke-dasharray="4 4" />
-                <circle cx="236" cy="92" r="5" fill="#FF7A38" />
-                <circle cx="324" cy="56" r="5" fill="#F2BF66" />
-                <line x1="32" y1="204" x2="328" y2="204" stroke="#D3D0C7" stroke-width="1" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#111310" />
+                <path d="M0 320 L140 264 L260 284 L410 156 L530 176 L640 72 L640 400 L0 400 Z" fill="#1B1E19" />
+                <path d="M40 308 L156 254 L268 274 L412 146 L528 164 L616 76" stroke="#FF7A38" stroke-width="3.5" />
+                <path d="M40 338 L156 300 L268 312 L412 224 L528 236 L616 172" stroke="#A8B09C" stroke-width="1.5" />
+                <circle cx="412" cy="146" r="7" fill="#F4F1E8" />
+                <circle cx="616" cy="76" r="7" fill="#FF7A38" />
               </svg>
             )}
             {idx === 3 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <rect x="40" y="40" width="84" height="160" stroke="#151714" stroke-width="1.5" />
-                <rect x="138" y="64" width="84" height="136" stroke="#729AF3" stroke-width="1.5" />
-                <rect x="236" y="92" width="84" height="108" stroke="#A33E11" stroke-width="1.5" />
-                <line x1="40" y1="200" x2="320" y2="200" stroke="#151714" stroke-width="1.5" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#F4F1E8" />
+                <rect x="48" y="256" width="112" height="96" fill="#151714" />
+                <rect x="184" y="192" width="112" height="160" fill="#A8B09C" />
+                <rect x="320" y="128" width="112" height="224" fill="#151714" />
+                <rect x="456" y="56" width="136" height="296" fill="#FF7A38" />
+                <circle cx="524" cy="124" r="24" fill="#151714" />
               </svg>
             )}
             {idx === 4 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <path d="M40 180 C110 180, 120 64, 180 64 C240 64, 250 180, 320 180" stroke="#151714" stroke-width="1.5" />
-                <path d="M40 140 C110 140, 120 96, 180 96 C240 96, 250 140, 320 140" stroke="#A99AFF" stroke-width="1.5" />
-                <circle cx="180" cy="64" r="5" fill="#FF7A38" />
-                <line x1="28" y1="196" x2="332" y2="196" stroke="#D3D0C7" stroke-width="1" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#151714" />
+                <path d="M0 320 C160 320, 180 120, 320 120 C460 120, 480 320, 640 320" stroke="#F4F1E8" stroke-width="2.5" />
+                <path d="M0 280 C160 280, 180 168, 320 168 C460 168, 480 280, 640 280" stroke="#FF7A38" stroke-width="2.5" />
+                <path d="M0 240 C160 240, 180 208, 320 208 C460 208, 480 240, 640 240" stroke="#A8B09C" stroke-width="1.5" />
+                <circle cx="320" cy="120" r="8" fill="#FF7A38" />
               </svg>
             )}
             {idx === 5 && (
-              <svg viewBox="0 0 360 240" fill="none" aria-hidden="true">
-                <polygon points="180,38 308,194 52,194" stroke="#151714" stroke-width="1.5" />
-                <polygon points="180,82 264,194 96,194" stroke="#F2BF66" stroke-width="1.5" />
-                <circle cx="180" cy="38" r="5" fill="#FF7A38" />
+              <svg viewBox="0 0 640 400" fill="none" aria-hidden="true">
+                <rect width="640" height="400" fill="#111310" />
+                <polygon points="320,56 544,336 96,336" fill="#1B1E19" stroke="#3B4037" stroke-width="1.5" />
+                <polygon points="320,118 468,336 172,336" fill="#FF7A38" />
+                <polygon points="320,188 396,336 244,336" fill="#F4F1E8" />
+                <circle cx="320" cy="56" r="7" fill="#FF7A38" />
               </svg>
             )}
 
-            <!-- Pixel-cell reveal overlay -->
             <div class="pixel-grid" aria-hidden="true">
               {PIXEL_CELLS.map((cell) => (
                 <span
                   class="pixel-grid__cell"
-                  style={`transition-delay: ${((cell % 6) * 45 + Math.floor(cell / 6) * 35)}ms;`}
+                  style={`transition-delay: ${((cell % 8) * 32 + Math.floor(cell / 8) * 28)}ms;`}
                 />
               ))}
             </div>
           </div>
-          <figcaption class="mono-label">Conceptual motif · Public scope only</figcaption>
+          <figcaption class="showcase__caption mono-label">
+            <span>{item.index} / {item.sector}</span>
+            <span>Conceptual editorial graphic · Public scope only</span>
+          </figcaption>
         </figure>
+
+        <div class="showcase__info">
+          <div class="showcase__head">
+            <h3 class="showcase__title">{item.title}</h3>
+            <a class="text-link text-link--paper" href={withBase(`/work/${item.slug}`)}>
+              View scope <span class="link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <p class="showcase__scope">{item.publicScope} — {item.summary}</p>
+        </div>
       </article>
     ))}
   </div>
@@ -235,7 +219,7 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
 <style>
   .showcase {
     display: grid;
-    gap: 16px;
+    gap: 20px;
   }
 
   .showcase__toolbar {
@@ -261,7 +245,7 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
 
   .showcase__track-bar {
     flex: 1;
-    height: 2px;
+    height: 1px;
     background: var(--line-light);
     position: relative;
     overflow: hidden;
@@ -285,7 +269,7 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
   .showcase__btn {
     width: 44px;
     height: 44px;
-    border-radius: 3px;
+    border-radius: 2px;
     border: 1px solid var(--line-light);
     background: var(--white);
     color: var(--ink);
@@ -309,156 +293,53 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
     cursor: not-allowed;
   }
 
-  .showcase__connector {
-    height: 24px;
-  }
-
-  .showcase__connector-svg {
-    width: 100%;
-    height: 24px;
-    display: block;
-  }
-
   .showcase__rail {
     display: flex;
-    gap: 24px;
+    gap: 28px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
     padding-bottom: 12px;
     scrollbar-width: thin;
     scrollbar-color: var(--line-light) transparent;
   }
 
   .showcase__panel {
-    flex: 0 0 min(80%, 760px);
+    flex: 0 0 min(64%, 640px);
     scroll-snap-align: start;
-    background: var(--white);
-    border: 1px solid var(--line-light);
-    border-radius: 3px;
-    padding: 36px;
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 32px;
-    align-items: stretch;
-    transition: border-color var(--fast) var(--ease-out);
+    gap: 18px;
   }
 
-  .showcase__panel:hover {
-    border-color: var(--ink);
-  }
-
-  .showcase__content {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .showcase__meta {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--line-light);
-    margin-bottom: 20px;
-  }
-
-  .showcase__num {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 20px;
-    letter-spacing: -0.04em;
-    color: var(--accent-text);
-  }
-
-  .showcase__node {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .showcase__sector {
-    margin-left: auto;
-    color: var(--text-secondary);
-  }
-
-  .showcase__title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: clamp(28px, 2.8vw, 38px);
-    letter-spacing: -0.045em;
-    line-height: 1.08;
-    margin: 0 0 10px;
-  }
-
-  .showcase__scope-label {
-    margin: 0 0 10px;
-    color: var(--accent-text);
-    font-weight: 700;
-  }
-
-  .showcase__summary {
-    margin: 0 0 20px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-  }
-
-  .showcase__tags {
-    list-style: none;
-    margin: 0 0 24px;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .showcase__tags li {
-    font-size: 12px;
-    padding: 4px 10px;
-    border: 1px dashed var(--line-light);
-    border-radius: 2px;
-    background: var(--paper);
-  }
-
-  .showcase__cta {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid var(--line-light);
-  }
-
-  .showcase__visual {
+  .showcase__artwork {
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    background: var(--paper);
     border: 1px solid var(--line-light);
-    border-radius: 3px;
+    border-radius: 2px;
+    overflow: hidden;
+    background: var(--white);
+  }
+
+  .showcase__canvas {
+    position: relative;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
   }
 
-  .showcase__motif {
-    position: relative;
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 16px;
+  .showcase__canvas svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    transition: transform var(--medium) var(--ease-out);
   }
 
-  .showcase__motif svg {
-    width: 100%;
-    height: auto;
-    max-height: 210px;
+  .showcase__panel:hover .showcase__canvas svg {
+    transform: scale(1.02);
   }
 
   .pixel-grid {
     position: absolute;
     inset: 0;
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(8, 1fr);
     grid-template-rows: repeat(4, 1fr);
     pointer-events: none;
   }
@@ -466,52 +347,74 @@ const PIXEL_CELLS = Array.from({ length: 24 }, (_, i) => i);
   .pixel-grid__cell {
     background: var(--paper);
     opacity: 0;
-    transition: opacity 280ms var(--ease-out);
+    transition: opacity 260ms var(--ease-out);
   }
 
   .js-motion [data-pixel-grid="pending"] .pixel-grid__cell {
     opacity: 1;
   }
 
-  .js-motion [data-pixel-grid="pending"] .pixel-grid__cell:nth-child(4n) {
+  .js-motion [data-pixel-grid="pending"] .pixel-grid__cell:nth-child(5n) {
     background: var(--ink);
-  }
-
-  .js-motion [data-pixel-grid="pending"] .pixel-grid__cell:nth-child(7n) {
-    background: var(--accent);
   }
 
   .js-motion [data-pixel-grid="visible"] .pixel-grid__cell {
     opacity: 0;
   }
 
-  .showcase__visual figcaption {
+  .showcase__caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
     padding: 10px 14px;
     border-top: 1px solid var(--line-light);
-    background: var(--white);
     color: var(--text-secondary);
+  }
+
+  .showcase__info {
+    display: grid;
+    gap: 8px;
+  }
+
+  .showcase__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .showcase__title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(26px, 2.4vw, 34px);
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  .showcase__scope {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+    max-width: 56ch;
   }
 
   @media (max-width: 820px) {
     .showcase__panel {
       flex: 0 0 88%;
-      grid-template-columns: 1fr;
-      padding: 24px;
-      gap: 20px;
-    }
-
-    .showcase__visual {
-      order: -1;
-    }
-
-    .showcase__motif svg {
-      max-height: 150px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .pixel-grid {
       display: none;
+    }
+
+    .showcase__panel:hover .showcase__canvas svg {
+      transform: none;
     }
   }
 </style>

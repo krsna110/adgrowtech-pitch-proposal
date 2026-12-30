@@ -1,11 +1,8 @@
 ---
 import { WORKFLOW_DEMO } from '../data/home';
-
-const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#729AF3'];
 ---
 
 <section class="section-dark workflow analog-grain" aria-labelledby="workflow-title">
-  <div class="workflow__light" aria-hidden="true"></div>
   <div class="wrap">
     <div class="workflow__header">
       <div>
@@ -18,48 +15,47 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
       <p class="workflow__badge mono-label">{WORKFLOW_DEMO.badge}</p>
     </div>
 
-    <div class="workflow__stage" data-workflow-root>
-      <div class="workflow__connector" aria-hidden="true">
-        <span class="workflow__connector-fill" id="wf-connector-fill">
-          <span class="workflow__dither-edge"></span>
-        </span>
+    <div class="workflow__diagram" data-workflow-root>
+      <div class="workflow__track" aria-hidden="true">
+        <span class="workflow__track-fill" id="wf-connector-fill"></span>
       </div>
 
-      <div class="workflow__steps" role="group" aria-label="Example workflow stages">
+      <div class="workflow__nodes" role="group" aria-label="Example workflow stages">
         {WORKFLOW_DEMO.steps.map((step, idx) => (
           <button
             type="button"
-            class={`wf-step ${idx === 0 ? 'is-active' : ''}`}
+            class={`wf-node ${idx === 0 ? 'is-active' : ''}`}
             data-wf-step={idx}
             aria-pressed={idx === 0 ? 'true' : 'false'}
-            style={`--stage-color: ${STAGE_ACCENTS[idx]};`}
           >
-            <span class="wf-step__top">
-              <span class="wf-step__num mono-label">{step.step}</span>
-              <span class="wf-step__dot" aria-hidden="true"></span>
+            <span class="wf-node__circle" aria-hidden="true">
+              <span class="wf-node__num mono-label">{step.step}</span>
             </span>
-            <span class="wf-step__label">{step.label}</span>
-            <span class="wf-step__actor">{step.actor}</span>
+            <span class="wf-node__label">{step.label}</span>
+            <span class="wf-node__actor mono-label">{step.actor}</span>
           </button>
         ))}
       </div>
+    </div>
 
-      <div class="workflow__detail" aria-live="polite" id="workflow-detail-panel">
+    <div class="workflow__detail" aria-live="polite" id="workflow-detail-panel">
+      <div class="wf-detail__left">
         <div class="wf-detail__meta">
           <span class="wf-detail__badge mono-label" id="wf-detail-actor">{WORKFLOW_DEMO.steps[0].actor}</span>
           <span class="wf-detail__step mono-label" id="wf-detail-step">Stage {WORKFLOW_DEMO.steps[0].step} of 06</span>
         </div>
         <h3 class="section-h3 wf-detail__title" id="wf-detail-title">{WORKFLOW_DEMO.steps[0].label}</h3>
         <p class="wf-detail__summary" id="wf-detail-summary">{WORKFLOW_DEMO.steps[0].summary}</p>
-        <div class="wf-detail__boxes">
-          <div class="wf-detail__box">
-            <span class="wf-detail__box-label mono-label">Illustrative data</span>
-            <p id="wf-detail-payload">{WORKFLOW_DEMO.steps[0].samplePayload}</p>
-          </div>
-          <div class="wf-detail__box">
-            <span class="wf-detail__box-label mono-label">Safety &amp; fallback rule</span>
-            <p id="wf-detail-fallback">{WORKFLOW_DEMO.steps[0].fallbackRule}</p>
-          </div>
+      </div>
+
+      <div class="wf-detail__right">
+        <div class="wf-detail__item">
+          <span class="wf-detail__item-label mono-label">Illustrative input</span>
+          <p id="wf-detail-payload">{WORKFLOW_DEMO.steps[0].samplePayload}</p>
+        </div>
+        <div class="wf-detail__item">
+          <span class="wf-detail__item-label mono-label">Safety &amp; fallback rule</span>
+          <p id="wf-detail-fallback">{WORKFLOW_DEMO.steps[0].fallbackRule}</p>
         </div>
       </div>
     </div>
@@ -99,7 +95,8 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
         btn.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       if (connectorFill) {
-        connectorFill.style.width = `${((currentIndex + 1) / steps.length) * 100}%`;
+        const pct = (currentIndex / (steps.length - 1)) * 100;
+        connectorFill.style.width = `${pct}%`;
       }
       if (actorEl) actorEl.textContent = s.actor;
       if (stepEl) stepEl.textContent = `Stage ${s.step} of 0${steps.length}`;
@@ -132,20 +129,8 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
 
 <style>
   .workflow {
-    background: var(--navy);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .workflow__light {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(
-      ellipse 60% 55% at 85% 15%,
-      rgba(114, 154, 243, 0.14) 0%,
-      rgba(16, 24, 44, 0) 70%
-    );
+    background: var(--dark);
+    border-top: 1px solid var(--line-dark);
   }
 
   .workflow__header {
@@ -154,7 +139,7 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
     align-items: flex-end;
     gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 40px;
+    margin-bottom: 48px;
   }
 
   .workflow__title {
@@ -162,7 +147,7 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
   }
 
   .workflow__serif {
-    color: var(--signal-amber);
+    color: var(--accent);
   }
 
   .workflow__intro {
@@ -172,122 +157,113 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
 
   .workflow__badge {
     margin: 0;
-    font-weight: 700;
-    padding: 8px 12px;
-    border: 1px dashed var(--line-navy);
-    border-radius: 2px;
-    color: var(--accent);
-    background: var(--navy-surface);
+    color: var(--secondary-dark);
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line-dark);
   }
 
-  .workflow__stage {
-    background: var(--navy-surface);
-    border: 1px dashed var(--line-navy);
-    border-radius: 3px;
-    padding: 28px;
-    display: grid;
-    gap: 24px;
-  }
-
-  .workflow__connector {
-    height: 4px;
-    background: var(--line-navy);
+  .workflow__diagram {
     position: relative;
-    overflow: visible;
+    padding-block: 8px 36px;
   }
 
-  .workflow__connector-fill {
+  .workflow__track {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    top: 30px;
+    height: 1px;
+    background: var(--line-dark);
+    z-index: 0;
+  }
+
+  .workflow__track-fill {
     position: absolute;
     left: 0;
     top: 0;
     bottom: 0;
-    width: 16.66%;
-    background: linear-gradient(90deg, var(--accent) 0%, var(--signal-amber) 60%, var(--signal-blue) 100%);
+    width: 0%;
+    background: var(--accent);
     transition: width 260ms var(--ease-out);
   }
 
-  .workflow__dither-edge {
-    position: absolute;
-    right: -10px;
-    top: -2px;
-    width: 10px;
-    height: 8px;
-    background-image:
-      linear-gradient(90deg, var(--signal-amber) 0 4px, transparent 4px 6px, var(--signal-violet) 6px 10px);
-  }
-
-  .workflow__steps {
+  .workflow__nodes {
+    position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 12px;
+    gap: 16px;
   }
 
-  .wf-step {
+  .wf-node {
+    background: transparent;
+    border: 0;
+    padding: 0;
     text-align: left;
-    background: var(--navy);
-    border: 1px solid var(--line-navy);
-    border-radius: 2px;
-    padding: 16px 14px;
-    min-height: 92px;
     cursor: pointer;
     display: grid;
-    gap: 6px;
+    gap: 10px;
     align-content: start;
+    min-height: 44px;
+  }
+
+  .wf-node__circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--dark);
+    border: 1px solid var(--line-dark);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     transition: border-color var(--fast) var(--ease-out), background-color var(--fast) var(--ease-out);
   }
 
-  .wf-step:hover {
-    border-color: var(--secondary-dark);
-  }
-
-  .wf-step.is-complete {
-    border-color: rgba(242, 191, 102, 0.45);
-  }
-
-  .wf-step.is-active {
-    border-color: var(--stage-color, var(--accent));
-    background: rgba(255, 122, 56, 0.08);
-  }
-
-  .wf-step__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .wf-step__num {
+  .wf-node__num {
+    color: var(--secondary-dark);
     font-weight: 700;
-    color: var(--stage-color, var(--accent));
   }
 
-  .wf-step__dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--line-navy);
-    transition: background-color var(--fast) var(--ease-out);
+  .wf-node:hover .wf-node__circle {
+    border-color: var(--text-on-dark);
   }
 
-  .wf-step.is-active .wf-step__dot,
-  .wf-step.is-complete .wf-step__dot {
-    background: var(--stage-color, var(--accent));
+  .wf-node.is-complete .wf-node__circle {
+    border-color: var(--accent);
   }
 
-  .wf-step__label {
+  .wf-node.is-complete .wf-node__num {
+    color: var(--accent);
+  }
+
+  .wf-node.is-active .wf-node__circle {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .wf-node.is-active .wf-node__num {
+    color: var(--ink);
+  }
+
+  .wf-node__label {
+    font-family: var(--font-display);
     font-weight: 700;
-    font-size: 14px;
+    font-size: 15px;
     line-height: 1.25;
     color: var(--text-on-dark);
   }
 
-  .wf-step__actor {
-    font-size: 12px;
+  .wf-node__actor {
     color: var(--secondary-dark);
   }
 
   .workflow__detail {
-    border-top: 1px dashed var(--line-navy);
-    padding-top: 24px;
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    padding-block: 32px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
     opacity: 1;
     transform: translateY(0);
     transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
@@ -302,7 +278,7 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     color: var(--secondary-dark);
   }
 
@@ -316,39 +292,38 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
   }
 
   .wf-detail__summary {
-    margin: 0 0 20px;
+    margin: 0;
     color: var(--secondary-dark);
-    max-width: 64ch;
+    max-width: 56ch;
   }
 
-  .wf-detail__boxes {
+  .wf-detail__right {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
+    gap: 20px;
+    align-content: start;
   }
 
-  .wf-detail__box {
-    background: var(--navy);
-    border: 1px dashed var(--line-navy);
-    border-radius: 2px;
-    padding: 16px;
+  .wf-detail__item {
+    padding-left: 16px;
+    border-left: 1px solid var(--line-dark);
   }
 
-  .wf-detail__box-label {
+  .wf-detail__item-label {
     display: block;
-    color: var(--signal-blue);
+    color: var(--sage);
     margin-bottom: 6px;
     font-weight: 700;
   }
 
-  .wf-detail__box p {
+  .wf-detail__item p {
     margin: 0;
     font-size: 14px;
+    line-height: 1.55;
     color: var(--text-on-dark);
   }
 
   .workflow__controls {
-    margin-top: 20px;
+    margin-top: 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -362,23 +337,25 @@ const STAGE_ACCENTS = ['#FF7A38', '#F2BF66', '#729AF3', '#A99AFF', '#FF7A38', '#
     color: var(--secondary-dark);
   }
 
-  @media (max-width: 1024px) {
-    .workflow__steps {
+  @media (max-width: 960px) {
+    .workflow__track {
+      display: none;
+    }
+
+    .workflow__nodes {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px 16px;
+    }
+
+    .workflow__detail {
+      grid-template-columns: 1fr;
+      gap: 24px;
     }
   }
 
-  @media (max-width: 680px) {
-    .workflow__stage {
-      padding: 20px;
-    }
-
-    .workflow__steps {
+  @media (max-width: 600px) {
+    .workflow__nodes {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .wf-detail__boxes {
-      grid-template-columns: 1fr;
     }
   }
 </style>

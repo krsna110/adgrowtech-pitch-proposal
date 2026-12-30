@@ -100,7 +100,7 @@ import { PROCESS_STEPS } from '../data/home';
   }
 
   .process__progress-track {
-    height: 4px;
+    height: 1px;
     background: var(--line-light);
     position: relative;
     overflow: hidden;
@@ -109,11 +109,7 @@ import { PROCESS_STEPS } from '../data/home';
   .process__progress-fill {
     position: absolute;
     inset: 0;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--accent-text) 0 6px,
-      var(--accent) 6px 10px
-    );
+    background: var(--accent-text);
     transform-origin: left center;
     transform: scaleX(0.25);
     transition: transform 140ms linear;

@@ -17,50 +17,49 @@ export function mountSignalField(canvas, options = {}) {
     ctx.clearRect(0, 0, width, height);
     if (!startTime) startTime = seconds;
     const elapsed = Math.max(0, seconds - startTime);
-    const settle = Math.min(1, elapsed / 0.55);
+    const settle = Math.min(1, elapsed / 0.45);
     const mobile = width < config.mobileBreakpoint;
-    const cell = mobile ? 9 : 10;
-    const gap = mobile ? 4 : 5;
-    const step = cell + gap;
-    const cols = mobile ? 20 : 38;
-    const rows = mobile ? 14 : 26;
-    const workWidth = cols * step;
-    const workHeight = rows * step;
-    const originX = (mobile ? width * 0.06 : width - workWidth - width * 0.04) + (mobile ? 0 : currentPx * 10);
-    const originY = (mobile ? height * 0.56 : (height - workHeight) * 0.52) + (mobile ? 0 : currentPy * 8);
-    const time = seconds * 0.36;
+    const startX = (mobile ? width * 0.06 : width * 0.42) + (mobile ? 0 : currentPx * 8);
+    const spanX = mobile ? width * 0.88 : width * 0.54;
+    const baseY = (mobile ? height * 0.78 : height * 0.72) + (mobile ? 0 : currentPy * 6);
+    const riseY = mobile ? height * 0.24 : height * 0.48;
+    const time = seconds * 0.26;
 
-    for (let r = 0; r < rows; r++) {
-      const v = r / (rows - 1);
+    // Three coherent rising paths (Marketing, Digital Products, AI Automation) with fine 2-3px print particles
+    const paths = [
+      { offset: -0.09, freq: 3.1, amp: 0.075, color: 'rgba(168,176,156,', maxAlpha: 0.55, size: 2 },
+      { offset: 0.0, freq: 3.6, amp: 0.095, color: 'rgba(255,122,56,', maxAlpha: 0.92, size: 3 },
+      { offset: 0.09, freq: 2.7, amp: 0.065, color: 'rgba(245,243,237,', maxAlpha: 0.36, size: 2 },
+    ];
+
+    const cols = mobile ? 72 : 130;
+    const scatterRows = 9;
+
+    for (let pIdx = 0; pIdx < paths.length; pIdx++) {
+      const p = paths[pIdx];
       for (let c = 0; c < cols; c++) {
         const u = c / (cols - 1);
-        // Deterministic Bayer-like 2x2 dither threshold
-        const dither = ((r & 1) * 2 + (c & 1)) * 0.12;
-        const wave = 0.52 + 0.22 * Math.sin(u * 4.2 + time) - 0.18 * u;
-        const bandDist = Math.abs(v - wave);
-        const envelope = Math.sin(Math.PI * (0.08 + u * 0.86));
-        const density = (1 - bandDist * 2.55) * envelope - dither;
-        if (density <= 0.04) continue;
+        if (u > settle) continue;
+        const envelope = Math.sin(Math.PI * (0.06 + u * 0.88));
+        const x = startX + u * spanX;
+        const curveY = baseY - u * riseY + Math.sin(u * p.freq + time + pIdx * 0.8) * height * p.amp + p.offset * height * (1 - u * 0.45);
 
-        // Pixel-to-clear settle on initial mount
-        const cellReveal = settle >= 1 ? 1 : Math.max(0, Math.min(1, (settle * 1.4) - (1 - u) * 0.35));
-        if (cellReveal <= 0.05) continue;
+        // Core fine particle on the path
+        const coreAlpha = (0.14 + p.maxAlpha * envelope).toFixed(3);
+        ctx.fillStyle = p.color + coreAlpha + ')';
+        ctx.fillRect(Math.round(x), Math.round(curveY), p.size, p.size);
 
-        const px = Math.round(originX + c * step);
-        const py = Math.round(originY + r * step);
-        const size = Math.max(2, Math.round(cell * (0.45 + 0.55 * Math.min(1, density + 0.25)) * cellReveal));
-        const offset = Math.floor((cell - size) / 2);
-
-        if (bandDist < 0.065) {
-          ctx.fillStyle = `rgba(255,122,56,${(0.38 + 0.56 * envelope).toFixed(3)})`;
-        } else if (bandDist < 0.115 && ((r + c) % 3 === 0)) {
-          ctx.fillStyle = `rgba(242,191,102,${(0.26 + 0.44 * envelope).toFixed(3)})`;
-        } else if (bandDist < 0.16 && ((r + c) % 4 === 0)) {
-          ctx.fillStyle = `rgba(114,154,243,${(0.22 + 0.35 * envelope).toFixed(3)})`;
-        } else {
-          ctx.fillStyle = `rgba(168,176,156,${(0.10 + 0.28 * envelope).toFixed(3)})`;
+        // Fine print-dithered micro-particles flanking the path
+        for (let s = 1; s < scatterRows; s++) {
+          const hash = Math.sin(c * 12.9898 + s * 78.233 + pIdx * 37.719) * 43758.5453;
+          const frac = hash - Math.floor(hash);
+          if (frac > 0.42 - s * 0.035) continue;
+          const dy = ((s % 2 === 0 ? 1 : -1) * (s * 4.5 + frac * 10)) * (1 - u * 0.25);
+          const dx = (frac - 0.5) * 6;
+          const subAlpha = Math.max(0.04, (p.maxAlpha * envelope * (1 - s / scatterRows) * 0.55)).toFixed(3);
+          ctx.fillStyle = p.color + subAlpha + ')';
+          ctx.fillRect(Math.round(x + dx), Math.round(curveY + dy), 2, 2);
         }
-        ctx.fillRect(px + offset, py + offset, size, size);
       }
     }
   }
