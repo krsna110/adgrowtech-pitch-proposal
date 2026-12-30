@@ -189,15 +189,8 @@ body {
 .notice .wrap {
   min-height: 32px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 8px;
 }
-.notice a {
-  white-space: nowrap;
-  text-underline-offset: 3px;
-}
-.notice,
 .dark {
   --focus: var(--white);
 }

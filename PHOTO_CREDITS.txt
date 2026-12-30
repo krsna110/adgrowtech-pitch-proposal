@@ -1,0 +1,20 @@
+Illustrative photography in public/assets/photos
+
+quiet-concrete.webp
+Lindie Botes, Concrete wall in Kyoto
+https://commons.wikimedia.org/wiki/File:Concrete_wall_in_Kyoto_(Unsplash).jpg
+
+studio-desk.webp
+Eric Bailey / Startup Stock Photos, Laptop-notebook-clean-hero
+https://commons.wikimedia.org/wiki/File:Laptop-notebook-clean-hero_(23699770333).jpg
+The Commons page lists CC0. Embedded metadata also references CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+working-detail.webp
+NordWood Themes, Work space
+https://commons.wikimedia.org/wiki/File:Work_space_(Unsplash).jpg
+
+All three Commons listings identify CC0 1.0.
+https://creativecommons.org/publicdomain/zero/1.0/
+The supplied previews were resized to 1000 by 666 pixels and converted to WebP.
+These images do not depict AdGrowTech projects, premises or employees.

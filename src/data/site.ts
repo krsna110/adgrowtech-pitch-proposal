@@ -5,7 +5,6 @@ export interface NavItem {
 
 export const SITE = {
   brandName: 'AdGrowTech',
-  liveSiteUrl: 'https://www.adgrowtech.com/',
   livePrivacyUrl: 'https://www.adgrowtech.com/privacy-policy/',
   liveTermsUrl: 'https://www.adgrowtech.com/terms/',
   contact: {
